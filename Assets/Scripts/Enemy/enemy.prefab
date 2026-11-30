@@ -512,7 +512,7 @@ MonoBehaviour:
   suspiciousLoopFadeInTime: 0.5
   suspiciousLoopFadeOutTime: 3
   aggroSound: {fileID: 11400000, guid: 5e13462d8ec74fbc8051a08cf055de2b, type: 2}
-  lostSuspicionSound: {fileID: 11400000, guid: b5dcabacd3e44802bf072ad8aea8a1ed, type: 2}
+  lostSuspicionSound: {fileID: 0}
   viewDistance: 20
   viewAngle: 90
   playerDetectMask:
@@ -527,6 +527,7 @@ MonoBehaviour:
   staggerTime: 1.5
   stoppingDistance: 1.4
   personalSpaceDistance: 1.5
+  attackReachMargin: 0.3
   enemyAttackVisual: {fileID: 422090884714988860}
   detectionPoints: {fileID: 0}
   pointsNeededForAggro: 4
