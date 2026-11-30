@@ -162,6 +162,21 @@ public class VisionTurningSE : MonoBehaviour
         }
     }
 
+    public void EndTurnNow()
+    {
+        if (!isTurning)
+            return;
+
+        playerController.SetPitchFromExternal(
+            Mathf.DeltaAngle(0f, playerController.playerCamera.localEulerAngles.x));
+        playerController.SetVisionZoom(0f);
+        playerController.SetControlsLocked(false);
+        if (playerInteractor != null)
+            playerInteractor.SetControlsLocked(false);
+        isReturning = false;
+        isTurning = false;
+    }
+
     private void ApplyProgress(float turnProgress, float zoomProgress)
     {
         playerController.transform.rotation =

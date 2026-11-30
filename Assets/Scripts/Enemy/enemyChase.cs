@@ -292,7 +292,7 @@ public class enemyChase : MonoBehaviour
 
     private void TryKillPlayerAtCloseRange()
     {
-        if (player == null || eyePoint == null)
+        if (player == null || eyePoint == null || isStaggered)
             return;
 
         const float killRange = 0.5f;

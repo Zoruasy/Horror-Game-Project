@@ -37,6 +37,7 @@ namespace CharacterController
         [Tooltip("VisionTurningSE turn duration when an enemy attacks. Keep it short: the hit lands ~0.8s after the attack starts.")]
         public float faceAttackerDuration = 0.6f;
         private bool parryAllowedWhileLocked;
+        private bool parryQueued;
         private Inventory inventory;
         public bool HasWeapon => inventory && inventory.Has<WeaponPickup>();
 
@@ -80,6 +81,8 @@ namespace CharacterController
         public Transform groundCheck;
         public LayerMask groundMask; // ceiling
         public TMP_Text WeaponAvailableUIText;
+        [Tooltip("Shown while an enemy attacks and the player has a weapon to parry with.")]
+        public TMP_Text parryPromptText;
 
         [Header("Headbob Settings")]
         public float walkingBobSpeed = 10f;
@@ -168,6 +171,7 @@ namespace CharacterController
             visionTurning = GetComponent<VisionTurningSE>();
             if (visionTurning == null)
                 visionTurning = gameObject.AddComponent<VisionTurningSE>();
+            ShowParryPrompt(false);
             interactor = GetComponent<PlayerInteractor>();
             cam = playerCamera.GetComponent<Camera>();
             if (screenShake == null)
@@ -210,8 +214,12 @@ namespace CharacterController
         {
             if (controlsLocked)
             {
-                if (parryAllowedWhileLocked && input != null && input.attack)
-                    Attack();
+                if (parryAllowedWhileLocked && !parryQueued && input != null && input.attack && OpenParryWindow())
+                {
+                    parryQueued = true;
+                    ShowParryPrompt(false);
+                    Debug.Log("Parry sucess.");
+                }
                 UpdateVisuals();
                 return;
             }
@@ -291,6 +299,8 @@ namespace CharacterController
         public void FaceAttacker(Transform attacker)
         {
             parryAllowedWhileLocked = true;
+            parryQueued = false;
+            ShowParryPrompt(HasWeapon);
             visionTurning.TurnTo(attacker.position, faceAttackerDuration);
         }
 
@@ -308,7 +318,17 @@ namespace CharacterController
         {
             controlsLocked = locked;
             if (!locked)
+            {
                 parryAllowedWhileLocked = false;
+                parryQueued = false;
+                ShowParryPrompt(false);
+            }
+        }
+
+        private void ShowParryPrompt(bool show)
+        {
+            if (parryPromptText != null)
+                parryPromptText.gameObject.SetActive(show);
         }
 
         public void SetMovementLocked(bool locked)
@@ -386,8 +406,6 @@ namespace CharacterController
 
         public void Attack()
         {
-
-            OpenParryWindow();
             if (Time.time < nextAttackTime) return;
             nextAttackTime = Time.time + attackCooldown;
 
@@ -407,19 +425,19 @@ namespace CharacterController
 
                     float dot = Vector3.Dot(myForward.normalized, enemyForward.normalized);
 
-if (dot >= backstabThreshold &&
-    HasWeapon &&
-    !enemy.IsPlayerDetected &&
-    !enemy.IsStaggered)
-{
-    // Bloed eerst spawnen, voordat de enemy eventueel vernietigd wordt
-    BloodSpatterScript blood = hit.collider.GetComponentInParent<BloodSpatterScript>();
-    if (blood != null)
-        blood.SpawnBlood(hit.point, hit.normal);
+                    if (dot >= backstabThreshold &&
+                        HasWeapon &&
+                        !enemy.IsPlayerDetected &&
+                        !enemy.IsStaggered)
+                    {
+                        // Bloed eerst spawnen, voordat de enemy eventueel vernietigd wordt
+                        BloodSpatterScript blood = hit.collider.GetComponentInParent<BloodSpatterScript>();
+                        if (blood != null)
+                            blood.SpawnBlood(hit.point, hit.normal);
 
-    enemy.KillEnemy();
-    inventory.Consume(inventory.Get<WeaponPickup>());
-}
+                        enemy.KillEnemy();
+                        inventory.Consume(inventory.Get<WeaponPickup>());
+                    }
                     else
                     {
                         Debug.Log("No backstab, dot = " + dot);
@@ -432,19 +450,21 @@ if (dot >= backstabThreshold &&
 
 
 
-        private void OpenParryWindow()
+        private bool OpenParryWindow()
         {
+            if (!HasWeapon)
+                return false;
 
             if (isParryOnCooldown == false)
             {
                 PlayPlayerSound(attackGruntSound);
                 PlayPlayerSound(clothesRufflingSound);
                 parryCoroutine = StartCoroutine(ParryWindow());
+                return true;
             }
-            else
-            {
+
             Debug.Log("parry is on cooldown");
-            }
+            return false;
         }
 
         private IEnumerator ParryWindow()
@@ -467,7 +487,10 @@ if (dot >= backstabThreshold &&
 
         public void HitByEnemyAttack(enemyChase enemyThatHitsPlayer)
         {
-            if (isParryWindowOpen == true)
+            ShowParryPrompt(false);
+            bool parried = isParryWindowOpen || parryQueued;
+            parryQueued = false;
+            if (parried)
             {
                 triggerParry(enemyThatHitsPlayer);
             }
@@ -485,6 +508,7 @@ if (dot >= backstabThreshold &&
             // stagger enemy functionality on the correct enemy that attacks you
             Debug.Log("will stagger the attacking enemy rn:) ( after attack is implemented");
             enemyThatHitsPlayer.StaggerByPlayerParry();
+            visionTurning.EndTurnNow();
         }
 
         private void PlayPlayerSound(SoundCue cue)
