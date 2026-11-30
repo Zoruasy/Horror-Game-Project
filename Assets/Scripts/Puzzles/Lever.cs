@@ -11,9 +11,9 @@ using UnityEngine.InputSystem;
 public class Lever : Interactable
 {
     [Header("Breakpoints")]
-    [SerializeField, Min(2)] int breakpoints = 7;
+    [SerializeField, Min(2)] protected int breakpoints = 7;
     [Tooltip("Starting breakpoint (0 = bottom)")]
-    [SerializeField] int startStep = 0;
+    [SerializeField] protected int startStep = 0;
 
     [Header("Handle")]
     [Tooltip("Part that slides. Empty = this object. Its scene position = start step")]
@@ -40,6 +40,8 @@ public class Lever : Interactable
 
     public int CurrentStep { get; private set; }
     public int MaxStep => breakpoints - 1;
+    public int Breakpoints => breakpoints;
+
     public float Ratio => (float)CurrentStep / MaxStep;
     public bool IsDragging { get; private set; }
 
@@ -126,7 +128,7 @@ public class Lever : Interactable
 
     public override void StopInteract(GameObject interactor) => Release();
 
-    void Release()
+    protected void Release()
     {
         if (!IsDragging) return;
         IsDragging = false;
@@ -142,7 +144,7 @@ public class Lever : Interactable
         else player.SetMovementLocked(locked);
     }
 
-    public void SetStep(int step)
+    public virtual void SetStep(int step)
     {
         step = Mathf.Clamp(step, 0, MaxStep);
         if (step == CurrentStep) return;

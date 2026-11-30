@@ -123,7 +123,7 @@ public class VialPuzzleManager : MonoBehaviour
             PuzzleLever lever = levers[i];
             status += lever == null
                 ? $" Button {i + 1}=MISSING"
-                : $" {lever.name}={lever.CurrentStep + 1}/{lever.breakpoints} (index {lever.CurrentStep}, adds [{lever.GetContribution(0):0.##}, {lever.GetContribution(1):0.##}, {lever.GetContribution(2):0.##}])";
+                : $" {lever.name}={lever.CurrentStep + 1}/{lever.Breakpoints} (index {lever.CurrentStep}, adds [{lever.GetContribution(0):0.##}, {lever.GetContribution(1):0.##}, {lever.GetContribution(2):0.##}])";
         }
 
         return status;
