@@ -371,6 +371,7 @@ namespace CharacterController
 
         public void Attack()
         {
+            if (!HasWeapon) return;
 
             OpenParryWindow();
             if (Time.time < nextAttackTime) return;
@@ -393,7 +394,6 @@ namespace CharacterController
                     float dot = Vector3.Dot(myForward.normalized, enemyForward.normalized);
 
 if (dot >= backstabThreshold &&
-    HasWeapon &&
     !enemy.IsPlayerDetected &&
     !enemy.IsStaggered)
 {
