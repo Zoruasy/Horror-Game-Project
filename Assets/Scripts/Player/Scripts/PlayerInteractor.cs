@@ -153,7 +153,10 @@ public class PlayerInteractor : MonoBehaviour
         if (!current.CanInteract(gameObject)) return true;
 
         if (current.GetHoldTime() <= 0f)
+        {
+            active = current;
             current.Interact(gameObject);
+        }
         else
         {
             isHolding = true;
