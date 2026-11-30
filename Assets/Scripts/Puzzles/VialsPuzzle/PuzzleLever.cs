@@ -1,30 +1,13 @@
 using UnityEngine;
-using UnityEngine.Events;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 /// <summary>
-/// Een sleepbare hendel met breakpoints (standen).
-/// De speler klikt met de linkermuisknop op de hendel, houdt ingedrukt en sleept omhoog/omlaag.
-/// De hendel springt per breakpoint 'stepDistance' units (standaard 0.2) omhoog of omlaag.
-/// Elke stand telt 'amountPerStep' op bij de waarde van elke vial.
-/// Bijv. 7 breakpoints = stand 0 t/m 6 = 6 sprongen omhoog.
-///
-/// De hendel heeft een Collider nodig om aangeklikt te kunnen worden.
+/// Sliding lever for the vial puzzle: each step adds 'amountPerStep' to each vial.
+/// E.g. 7 breakpoints = steps 0 to 6.
 /// </summary>
-public class PuzzleLever : MonoBehaviour
+public class PuzzleLever : Lever
 {
-    /// <summary>True zolang de speler ergens een hendel vasthoudt. Handig om je camera-look uit te zetten.</summary>
-    public static bool IsAnyLeverDragged { get; private set; }
-
-    [Header("Breakpoints")]
-    [Min(2)] public int breakpoints = 7;
-    [Tooltip("Stand waarmee de hendel begint (0 = onderin).")]
-    public int startStep = 0;
-
-    [Header("Effect op de vials")]
-    [Tooltip("Per vial: hoeveel de waarde verandert per stand (bijv. 1 of 0.5). Zelfde volgorde als de vials in de VialPuzzleManager. Mag negatief.")]
+    [Header("Vials")]
+    [Tooltip("Per vial: value change per step (e.g. 1 or 0.5). Same order as the vials in VialPuzzleManager. Can be negative.")]
     public float[] amountPerStep = new float[3];
 
     [Header("Hendel (met Collider!)")]
@@ -208,141 +191,4 @@ public class PuzzleLever : MonoBehaviour
         if (vialIndex < 0 || vialIndex >= amountPerStep.Length) return 0f;
         return CurrentStep * amountPerStep[vialIndex];
     }
-
-    void UpdateHandlePosition()
-    {
-        if (handle == null) return;
-        Vector3 target = handleStartPos + slideDirection.normalized * stepDistance * CurrentStep;
-        handle.localPosition = slideSpeed <= 0f
-            ? target
-            : Vector3.Lerp(handle.localPosition, target, slideSpeed * Time.deltaTime);
-    }
-
-    // ---------------- Input-helpers (werkt met oude én nieuwe Input System) ----------------
-
-    static bool LeftMouseDown()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-#else
-        return Input.GetMouseButtonDown(0);
-#endif
-    }
-
-    static bool LeftMouseHeld()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.isPressed;
-#else
-        return Input.GetMouseButton(0);
-#endif
-    }
-
-    static float MouseDeltaY()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null ? Mouse.current.delta.ReadValue().y : 0f;
-#else
-        // "Mouse Y" is standaard 0.1 per pixel, dus x10 geeft ongeveer pixels.
-        return Input.GetAxisRaw("Mouse Y") * 10f;
-#endif
-    }
-
-    static Vector2 MouseScreenPosition()
-    {
-#if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null ? Mouse.current.position.ReadValue() : Vector2.zero;
-#else
-        return Input.mousePosition;
-#endif
-    }
 }
-
-/* using System;
-using UnityEngine;
-
-/// <summary>
-/// A handle with a couple breakpoints
-/// Every step up or down changes the value with 'amountPerVial' (cant be negative or 0.).
-/// For example. 7 breakpoints = 6 clicks up from lowest point.
-///
-/// put this script on an object with a collider (for example the handle) if you want to use the mouse.
-/// Otherwise use StepUp() / StepDown().
-/// </summary>
-public class PuzzleLever : MonoBehaviour
-{
-    [Header("breakpoints")]
-    [Min(2)] public int breakpoints = 7;
-    [Tooltip("What breakpoint the handle starts at (0 = bottom).")]
-    public int startIndex = 0;
-
-    [Header("Effect per breakpoint")]
-    [Tooltip("How much every vial changes, in the hierarchy of the vials in the mmanager. for example 1 of 0.5")]
-    public float[] amountPerVial = new float[3];
-
-    [Header("visual")]
-    [Tooltip("part that moves up and down")]
-    public Transform handle;
-
-    [Tooltip("Afstand tussen twee breakpoints in units.")]
-    public float stepSize = 0.1f;
-    public float slideSpeed = 10f;
-
-    [Header("Bediening")]
-    [Tooltip("Linkermuisknop = omhoog, rechtermuisknop = omlaag (alleen met het oude Input Manager).")]
-    public bool useMouseInput = true;
-
-    public event Action Changed;
-    public int CurrentIndex { get; private set; }
-
-    Vector3 handleStartPos;
-
-    void Awake()
-    {
-        CurrentIndex = Mathf.Clamp(startIndex, 0, breakpoints - 1);
-        if (handle != null)
-        {
-            handleStartPos = handle.localPosition;
-            handle.localPosition = TargetHandlePosition();
-        }
-    }
-
-    void Update()
-    {
-        if (handle == null) return;
-        float t = 1f - Mathf.Exp(-slideSpeed * Time.deltaTime);
-        handle.localPosition = Vector3.Lerp(handle.localPosition, TargetHandlePosition(), t);
-    }
-
-    Vector3 TargetHandlePosition()
-    {
-        return handleStartPos + Vector3.up * (CurrentIndex * stepSize);
-    }
-
-    //How much the lever contributes to a vial
-    public float GetContribution(int vialIndex)
-    {
-        if (vialIndex < 0 || vialIndex >= amountPerVial.Length) return 0f;
-        return CurrentIndex * amountPerVial[vialIndex];
-    }
-
-    public void StepUp() => SetIndex(CurrentIndex + 1);
-    public void StepDown() => SetIndex(CurrentIndex - 1);
-
-    void SetIndex(int index)
-    {
-        index = Mathf.Clamp(index, 0, breakpoints - 1);
-        if (index == CurrentIndex) return;
-        CurrentIndex = index;
-        Changed?.Invoke();
-    }
-
-#if ENABLE_LEGACY_INPUT_MANAGER
-    void OnMouseOver()
-    {
-        if (!useMouseInput) return;
-        if (Input.GetMouseButtonDown(0)) StepUp();
-        else if (Input.GetMouseButtonDown(1)) StepDown();
-    }
-#endif
-}*/

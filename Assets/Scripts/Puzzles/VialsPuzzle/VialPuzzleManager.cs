@@ -7,6 +7,8 @@ using UnityEngine.Events;
 /// </summary>
 public class VialPuzzleManager : MonoBehaviour
 {
+    [SerializeField] string progressionId = "vials";
+
     public Vial[] vials;
     public PuzzleLever[] levers;
 
