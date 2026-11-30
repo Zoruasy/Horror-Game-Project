@@ -182,6 +182,7 @@ public class enemyChase : MonoBehaviour
     private IEnumerator AttackVisualSequence()
     {
         isAttacking = true;
+        firstPersonController.FaceAttacker(transform);
         enemyAttackVisual.SetActive(true);
         enemyAttackVisual.GetComponent<Renderer>().material.color = Color.blue;
         yield return new WaitForSeconds(0.4f);

@@ -34,6 +34,9 @@ namespace CharacterController
         public float attackCooldown = 0.5f;
         private float nextAttackTime;
         public float backstabThreshold = 0.3f;
+        [Tooltip("VisionTurningSE turn duration when an enemy attacks. Keep it short: the hit lands ~0.8s after the attack starts.")]
+        public float faceAttackerDuration = 0.6f;
+        private bool parryAllowedWhileLocked;
         private Inventory inventory;
         public bool HasWeapon => inventory && inventory.Has<WeaponPickup>();
 
@@ -163,6 +166,8 @@ namespace CharacterController
         private void Awake()
         {
             visionTurning = GetComponent<VisionTurningSE>();
+            if (visionTurning == null)
+                visionTurning = gameObject.AddComponent<VisionTurningSE>();
             interactor = GetComponent<PlayerInteractor>();
             cam = playerCamera.GetComponent<Camera>();
             if (screenShake == null)
@@ -205,6 +210,8 @@ namespace CharacterController
         {
             if (controlsLocked)
             {
+                if (parryAllowedWhileLocked && input != null && input.attack)
+                    Attack();
                 UpdateVisuals();
                 return;
             }
@@ -281,6 +288,12 @@ namespace CharacterController
             playerCamera.localRotation = Quaternion.Euler(xRotation, 0, currentTilt);
         }
 
+        public void FaceAttacker(Transform attacker)
+        {
+            parryAllowedWhileLocked = true;
+            visionTurning.TurnTo(attacker.position, faceAttackerDuration);
+        }
+
         public void SetPitchFromExternal(float pitch)
         {
             xRotation = pitch;
@@ -294,6 +307,8 @@ namespace CharacterController
         public void SetControlsLocked(bool locked)
         {
             controlsLocked = locked;
+            if (!locked)
+                parryAllowedWhileLocked = false;
         }
 
         public void SetMovementLocked(bool locked)
