@@ -527,6 +527,7 @@ MonoBehaviour:
   staggerTime: 1.5
   stoppingDistance: 1.4
   personalSpaceDistance: 1.5
+  attackReachMargin: 0.3
   enemyAttackVisual: {fileID: 422090884714988860}
   detectionPoints: {fileID: 0}
   pointsNeededForAggro: 4
@@ -577,7 +578,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 9070480319735437360, guid: 15b4827d941482b789c673a4a121b1c1, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2f00b3f19daffec4ab87cb533c36bd7f, type: 3}
+  m_Resource: {fileID: 8300000, guid: a2bf311707e183b4c9ab3e823b3f1ec0, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
