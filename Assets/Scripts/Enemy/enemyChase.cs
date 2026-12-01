@@ -205,7 +205,7 @@ public class enemyChase : MonoBehaviour
         enemyAttackVisual.GetComponent<Renderer>().material.color = Color.red;
 
         yield return new WaitForSeconds(0.02f);
-        firstPersonController.HitByEnemyAttack(this);
+        firstPersonController?.HitByEnemyAttack(this);
         yield return new WaitForSeconds(0.02f);
 
         enemyAttackVisual.GetComponent<Renderer>().material.color = Color.green;
