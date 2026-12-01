@@ -103,6 +103,21 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private Transform patrolPoints;
     [SerializeField] private BoxCollider visionBox;
 
+    [Header("Keep Watch")]
+    [Tooltip("Instead of patrolling, the enemy stays where it starts, looks in its original direction and slowly turns around 180 degrees every few seconds. It still investigates and chases like normal, and walks back to its post afterwards.")]
+    [SerializeField] private bool keepWatch = false;
+    [Tooltip("Degrees per second the enemy turns while keeping watch.")]
+    [SerializeField] private float watchRotationSpeed = 45f;
+    [Tooltip("Seconds the enemy looks in one direction before turning around.")]
+    [SerializeField] private float watchTurnInterval = 4f;
+    private Vector3 watchPostPosition; //where the enemy started, it returns here after investigating
+    private float watchPostYaw; //the direction it looked in at the start
+    private bool isKeepingWatch = false; //keep watch logic is running (walking back to the post or standing at it)
+    private bool isAtWatchPost = false;
+    private float watchCurrentYaw;
+    private float watchTargetYaw;
+    private float watchTimer;
+
     private Transform[] patrolPointsArray; //will be filled in start
     private Transform cachedPlayer;
     private Collider[] playerColliders;
@@ -407,9 +422,14 @@ public class enemyChase : MonoBehaviour
             }
         }
 
-        
+       
 
-        patrolPointsArray = new Transform[patrolPoints.childCount]; // CANNOT use GetComponentsInChildren, because that also contains the parent.
+        // CANNOT use GetComponentsInChildren, because that also contains the parent.
+        //a keep watch enemy doesn't need patrol points
+        patrolPointsArray = patrolPoints != null ? new Transform[patrolPoints.childCount] : new Transform[0];
+
+        watchPostPosition = transform.position;
+        watchPostYaw = transform.eulerAngles.y;
 
         StartCoroutine(enemyMovement());
         keepSuspicionTimer = keepSuspicionTimerInit;
@@ -424,7 +444,8 @@ public class enemyChase : MonoBehaviour
         Vector3 lastSeenPlayerPosition = default;
         bool hasLastSeenPlayerPosition = false;
 
-        for (int i = 0; i < patrolPointsArray.Length;)
+        int i = 0;
+        while (true)
         {
             if (isStaggered)
             {
@@ -433,7 +454,10 @@ public class enemyChase : MonoBehaviour
             }
 
             yield return null; //run once per frame, so Time.deltaTime matches the time since the last run and the timers stay accurate
-            patrolPointsArray[i] = patrolPoints.GetChild(i); //fill the array with the children
+
+            bool hasPatrolPoint = i < patrolPointsArray.Length;
+            if (hasPatrolPoint)
+                patrolPointsArray[i] = patrolPoints.GetChild(i); //fill the array with the children
 
             // walk fast when aggro
             if (isAggro)
@@ -465,10 +489,11 @@ public class enemyChase : MonoBehaviour
             }
 
 
-            if (patrolPointsArray[i] != null) //just a check
+            if (keepWatch || (hasPatrolPoint && patrolPointsArray[i] != null)) //just a check
             {
                 if ((seesPlayer || keepsSuspiciousForABit) && hasLastSeenPlayerPosition) //sees a player, is suspicious
                 {
+                    StopKeepingWatch();
                     keepsSuspiciousForABit = true;
                     navMeshAgent.SetDestination(lastSeenPlayerPosition); // walk to the last seen/heard player location
 
@@ -524,9 +549,17 @@ public class enemyChase : MonoBehaviour
                     keepSuspicionTimer = keepSuspicionTimerInit;
                     aggroBuildUp = 0f;
 
-                    navMeshAgent.SetDestination(patrolPointsArray[i].position);
+                    if (keepWatch)
+                    {
+                        KeepWatch();
+                    }
+                    else
+                    {
+                        StopKeepingWatch(); //in case keep watch was turned off while playing
+                        navMeshAgent.SetDestination(patrolPointsArray[i].position);
+                    }
 
-                    if (navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance && !navMeshAgent.pathPending)
+                    if (!keepWatch && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance && !navMeshAgent.pathPending)
                     {
                         const float patrolPauseDuration = 2f;
                         bool wasUpdatingRotation = navMeshAgent.updateRotation;
@@ -569,6 +602,70 @@ public class enemyChase : MonoBehaviour
             //the NavMeshAgent ignores the player's collider, so check the real distance to the player ourselves
             HoldPositionNearPlayer(isAggro || seesPlayer);
         }
+    }
+
+    //keep watch: walk back to the post if needed, then face the original direction and turn 180 degrees every watchTurnInterval seconds.
+    //runs once per frame (no waiting inside), so the enemy keeps looking for the player the whole time.
+    private void KeepWatch()
+    {
+        if (!isKeepingWatch)
+        {
+            isKeepingWatch = true;
+            isAtWatchPost = false;
+        }
+
+        if (!isAtWatchPost)
+        {
+            const float arriveDistance = 0.5f;
+            navMeshAgent.stoppingDistance = 0.1f; //the normal stopping distance is too far to get back onto the post
+            navMeshAgent.updateRotation = true;
+            navMeshAgent.SetDestination(watchPostPosition);
+
+            Vector3 toPost = watchPostPosition - transform.position;
+            toPost.y = 0f;
+            bool arrived = toPost.sqrMagnitude <= arriveDistance * arriveDistance ||
+                           (!navMeshAgent.pathPending && navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance);
+            if (!arrived)
+                return;
+
+            //at the post: first turn (the short way) back to the original direction
+            isAtWatchPost = true;
+            navMeshAgent.ResetPath();
+            watchCurrentYaw = transform.eulerAngles.y;
+            watchTargetYaw = watchCurrentYaw + Mathf.DeltaAngle(watchCurrentYaw, watchPostYaw);
+            watchTimer = watchTurnInterval;
+        }
+
+        navMeshAgent.updateRotation = false; //we rotate the enemy ourselves while standing at the post
+
+        if (!Mathf.Approximately(watchCurrentYaw, watchTargetYaw))
+        {
+            //turning
+            watchCurrentYaw = Mathf.MoveTowards(watchCurrentYaw, watchTargetYaw, watchRotationSpeed * Time.deltaTime);
+            Vector3 euler = transform.eulerAngles;
+            transform.rotation = Quaternion.Euler(euler.x, watchCurrentYaw, euler.z);
+            return;
+        }
+
+        //looking: wait, then turn around (always the same way, so it doesn't look like it hesitates)
+        watchTimer -= Time.deltaTime;
+        if (watchTimer <= 0f)
+        {
+            watchTargetYaw += 180f;
+            watchTimer = watchTurnInterval;
+        }
+    }
+
+    //gives the NavMeshAgent its normal settings back when the enemy leaves its post (to investigate, chase or patrol)
+    private void StopKeepingWatch()
+    {
+        if (!isKeepingWatch)
+            return;
+
+        isKeepingWatch = false;
+        isAtWatchPost = false;
+        navMeshAgent.stoppingDistance = stoppingDistance;
+        navMeshAgent.updateRotation = true;
     }
 
     //how many seconds of seeing the whole player it takes to become aggro: timeToAggroAtZeroRange up close, timeToAggroAtMaxRange at the view distance
