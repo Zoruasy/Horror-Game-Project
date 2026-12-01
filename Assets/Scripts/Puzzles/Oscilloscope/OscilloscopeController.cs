@@ -125,6 +125,12 @@ public class OscilloscopeController : MonoBehaviour
         foreach (Target target in targets)
             if (!target.issueFixed) CheckSolved(target, amplitudeRatio, frequencyRatio);
 
+        if (Completed)
+        {
+            if (amplitudeLever) amplitudeLever.SetInteractionLocked(true);
+            if (frequencyLever) frequencyLever.SetInteractionLocked(true);
+        }
+
         UpdateScreen();
     }
 

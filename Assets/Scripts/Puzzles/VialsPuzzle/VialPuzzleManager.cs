@@ -52,6 +52,9 @@ public class VialPuzzleManager : MonoBehaviour
         if (solved != IsSolved)
         {
             IsSolved = solved;
+            foreach (var lever in levers)
+                if (lever != null) lever.SetInteractionLocked(solved);
+
             if (solved)
             {
                 if (vials.Length > 0) PuzzleProgressionManager.MarkCompleted(progressionId);
