@@ -18341,6 +18341,10 @@ PrefabInstance:
       propertyPath: eye
       value: 
       objectReference: {fileID: 353978393}
+    - target: {fileID: 3041333042423563317, guid: 3fee55a5c153a1c4c99e547d538177a7, type: 3}
+      propertyPath: glitch
+      value: 
+      objectReference: {fileID: 1335986048}
     - target: {fileID: 5599251138983035092, guid: 3fee55a5c153a1c4c99e547d538177a7, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -78951,6 +78955,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5551368274654980849, guid: bbdffec9273cddc4298d16697173d766, type: 3}
   m_PrefabInstance: {fileID: 1334879777}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1335986048 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4432470138040653303, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
+  m_PrefabInstance: {fileID: 696844667}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ced20858dbafdf428d327dbd055ce20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlitchEffects
 --- !u!43 &1339508705
 Mesh:
   m_ObjectHideFlags: 0
