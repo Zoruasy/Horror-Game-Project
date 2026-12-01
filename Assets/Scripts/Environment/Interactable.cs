@@ -17,4 +17,6 @@ public abstract class Interactable : MonoBehaviour
     public virtual void OnLoseFocus() { }
 
     public virtual float GetHoldTime() => 0f;
+
+    public virtual void OnInteractFailed(GameObject interactor) { }
 }
