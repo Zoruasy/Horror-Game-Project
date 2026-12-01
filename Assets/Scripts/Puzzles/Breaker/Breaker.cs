@@ -19,5 +19,8 @@ public class Breaker : Lever
     void UpdateBreaker()
     {
         breakerOn = CurrentStep == MaxStep;
+        SetInteractionLocked(breakerOn);
     }
+
+    public override bool CanInteract(GameObject interactor) => !breakerOn && base.CanInteract(interactor);
 }

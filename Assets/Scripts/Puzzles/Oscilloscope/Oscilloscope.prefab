@@ -245,7 +245,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2578100051362658139}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1209,6 +1209,7 @@ GameObject:
   - component: {fileID: 2776603352288880350}
   - component: {fileID: 2037890215521524099}
   - component: {fileID: 8564405943837006151}
+  - component: {fileID: 765432109876543210}
   - component: {fileID: 3918365404063656029}
   m_Layer: 0
   m_Name: LevierEcart
@@ -1577,6 +1578,27 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!65 &765432109876543210
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6524703879268149937}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.1, z: 0.2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &3918365404063656029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1593,7 +1615,7 @@ MonoBehaviour:
   breakpoints: 11
   startStep: 0
   handle: {fileID: 50340203670052047}
-  slideDirection: {x: 0, y: 0, z: 1}
+  slideDirection: {x: 0, y: 0, z: -1}
   stepDistance: 0.2
   slideSpeed: 0
   isGazeLock: 0
