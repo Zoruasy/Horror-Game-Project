@@ -90,6 +90,9 @@ public static class SaveSystem
     // Captures every loaded scene then writes to disk.
     public static void Save()
     {
+        string active = SceneManager.GetActiveScene().name;
+        if (active != MainMenu.SceneName) Set(MainMenu.SaveFile, MainMenu.SceneKey, active);
+
         for (int i = 0; i < SceneManager.sceneCount; i++)
         {
             Scene scene = SceneManager.GetSceneAt(i);
