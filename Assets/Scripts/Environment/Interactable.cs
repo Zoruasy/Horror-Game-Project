@@ -8,6 +8,8 @@ public abstract class Interactable : MonoBehaviour
 
     public virtual bool CanInteract(GameObject interactor) => true;
 
+    public virtual bool KeepActiveWhileInteracting => false;
+
     public abstract void Interact(GameObject interactor);
 
     public virtual void StopInteract(GameObject interactor) { }

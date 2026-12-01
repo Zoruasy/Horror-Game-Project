@@ -42,6 +42,7 @@ public class Lever : Interactable
     public int MaxStep => breakpoints - 1;
     public float Ratio => (float)CurrentStep / MaxStep;
     public bool IsDragging { get; private set; }
+    public override bool KeepActiveWhileInteracting => true;
 
     Vector3 handleStartPos;
     float dragAccumulator;
