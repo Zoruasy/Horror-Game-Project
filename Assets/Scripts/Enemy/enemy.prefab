@@ -476,7 +476,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.8
-  m_Speed: 1.5
+  m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 240
@@ -500,9 +500,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2163863e55b5ba43b99c49a6e0c3182, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemyChase
-  player: {fileID: 9156347144040445546, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
+  player: {fileID: 0}
   eyePoint: {fileID: 8789581727772367481}
-  firstPersonController: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
+  firstPersonController: {fileID: 0}
   visionLight: {fileID: 7178472238589079188}
   normalVisionColor: {r: 1, g: 1, b: 1, a: 1}
   spottedVisionColor: {r: 1, g: 0.9841288, b: 0.3254717, a: 1}
@@ -527,7 +527,6 @@ MonoBehaviour:
   staggerTime: 1.5
   stoppingDistance: 1.4
   personalSpaceDistance: 1.5
-  attackReachMargin: 0.3
   enemyAttackVisual: {fileID: 422090884714988860}
   detectionPoints: {fileID: 0}
   pointsNeededForAggro: 4
@@ -565,7 +564,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d1420bffd98de4478bbd184600cad80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeLight
-  eye: {fileID: 2786271665765526723, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
+  eye: {fileID: 0}
   eyeLight: {fileID: 7178472238589079188}
 --- !u!82 &7676415683765142751
 AudioSource:

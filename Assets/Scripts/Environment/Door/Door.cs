@@ -25,15 +25,7 @@ public class Door : Interactable, ILockableDoor
     [SerializeField] Key requiredKey; //only for item locks
     [SerializeField] string lockedPrompt = "locked";
 
-    [Header("Audio")]
-    [SerializeField] AudioSource audioSource;
-    [SerializeField] AudioClip openSound;
-    [SerializeField] AudioClip closeSound;
-    [SerializeField] AudioClip lockedSound;
-    [SerializeField] float lockedSoundCooldown = 0.5f;
-
     bool locked;
-    float lastLockedSoundTime = -999f;
 
     public string RequiredCode => requiredCode;
     public bool IsLocked => locked;
@@ -79,7 +71,6 @@ public class Door : Interactable, ILockableDoor
 
         SetOpen(!isOpen);
     }
-    public override void OnInteractFailed(GameObject interactor) => PlayLockedSound();
 
     public bool TryOpenWithCode(string code)
     {
@@ -110,23 +101,6 @@ public class Door : Interactable, ILockableDoor
             animation = StartCoroutine(RotateAll(false));   // DoorSlide: MoveAll(false)
         }
         locked = true;
-    }
-
-    public void PlayLockedSound()
-    {
-        if (Time.time - lastLockedSoundTime < lockedSoundCooldown) return;
-        lastLockedSoundTime = Time.time;
-        PlaySound(lockedSound);
-    }
-
-    void PlaySound(AudioClip clip)
-    {
-        if (!clip) return;
-
-        if (audioSource)
-            audioSource.PlayOneShot(clip);
-        else
-            AudioSource.PlayClipAtPoint(clip, transform.position);
     }
 
     bool HasKey(GameObject interactor)
