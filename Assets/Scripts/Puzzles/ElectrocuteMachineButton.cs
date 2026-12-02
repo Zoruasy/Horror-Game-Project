@@ -5,12 +5,19 @@ public class ElectrocuteMachineButton : Interactable
 {
     [SerializeField] Color inactiveColor = Color.red;
     [SerializeField] Color readyColor = Color.green;
+    [SerializeField] Renderer[] cableRenderers = System.Array.Empty<Renderer>();
+    [SerializeField, ColorUsage(false, true)] Color cableEmission = new Color(3f, 2.4f, 0f);
     [SerializeField] UnityEvent onPressed = new UnityEvent();
 
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     static readonly int ColorId = Shader.PropertyToID("_Color");
 
+    static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
+
     MaterialPropertyBlock propertyBlock;
+    Material[] originalCableMaterials;
+    Material[] glowingCableMaterials;
+    bool cablesPowered;
 
     VialPuzzleManager vialPuzzle;
     Breaker breaker;
@@ -27,6 +34,8 @@ public class ElectrocuteMachineButton : Interactable
     void Awake()
     {
         propertyBlock = new MaterialPropertyBlock();
+        originalCableMaterials = new Material[cableRenderers.Length];
+        glowingCableMaterials = new Material[cableRenderers.Length];
         ResolveReferences();
         SetRendererColor(buttonRenderer, inactiveColor);
     }
@@ -74,6 +83,8 @@ public class ElectrocuteMachineButton : Interactable
         bool breakerOn = breaker && breaker.breakerOn;
         bool oscilloscopeSolved = oscilloscope && oscilloscope.Completed;
 
+        SetCablesPowered(vialSolved && breakerOn && oscilloscopeSolved);
+
         if (hasAppliedColors && vialLightRenderer && breakerLightRenderer && oscilloscopeLightRenderer
             && vialSolved == lastVialSolved
             && breakerOn == lastBreakerOn && oscilloscopeSolved == lastOscilloscopeSolved)
@@ -87,6 +98,51 @@ public class ElectrocuteMachineButton : Interactable
         lastBreakerOn = breakerOn;
         lastOscilloscopeSolved = oscilloscopeSolved;
         hasAppliedColors = true;
+    }
+
+    void SetCablesPowered(bool powered)
+    {
+        if (cablesPowered == powered) return;
+        cablesPowered = powered;
+
+        for (int i = 0; i < cableRenderers.Length; i++)
+        {
+            Renderer cable = cableRenderers[i];
+            if (!cable) continue;
+
+            if (!powered)
+            {
+                if (glowingCableMaterials[i] && cable.sharedMaterial == glowingCableMaterials[i])
+                    cable.sharedMaterial = originalCableMaterials[i];
+                continue;
+            }
+
+            if (!glowingCableMaterials[i])
+            {
+                Material original = cable.sharedMaterial;
+                if (!original || !original.HasProperty(EmissionColorId)) continue;
+
+                originalCableMaterials[i] = original;
+                var glowing = new Material(original);
+                glowing.EnableKeyword("_EMISSION");
+                glowing.SetColor(EmissionColorId, cableEmission);
+                glowingCableMaterials[i] = glowing;
+            }
+
+            cable.sharedMaterial = glowingCableMaterials[i];
+        }
+    }
+
+    void OnDisable()
+    {
+        SetCablesPowered(false);
+    }
+
+    void OnDestroy()
+    {
+        if (glowingCableMaterials == null) return;
+        foreach (Material material in glowingCableMaterials)
+            if (material) Destroy(material);
     }
 
     void SetRendererColor(Renderer target, Color color)
