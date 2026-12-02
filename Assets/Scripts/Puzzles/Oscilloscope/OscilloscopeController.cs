@@ -172,6 +172,12 @@ public class OscilloscopeController : MonoBehaviour
         target.solved = target.matchTimer >= holdDuration;
     }
 
+    internal void CompleteForDebug()
+    {
+        foreach (Target target in targets)
+            if (!target.issueFixed) Fix(target);
+    }
+
     void Fix(Target target)
     {
         target.issueFixed = true;

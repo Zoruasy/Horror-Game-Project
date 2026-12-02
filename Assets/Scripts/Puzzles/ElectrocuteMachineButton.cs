@@ -12,6 +12,9 @@ public class ElectrocuteMachineButton : Interactable
     [SerializeField, ColorUsage(false, true)] Color cableGlowColor = new Color(1f, 0.72f, 0.08f);
     [SerializeField] UnityEvent onPressed = new UnityEvent();
 
+    const float PressDepth = 0.075f;
+    const float PressDuration = 0.18f;
+
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     static readonly int ColorId = Shader.PropertyToID("_Color");
 
@@ -27,6 +30,8 @@ public class ElectrocuteMachineButton : Interactable
     Renderer breakerLightRenderer;
     Renderer oscilloscopeLightRenderer;
     bool hasAppliedColors;
+    Vector3 releasedPosition;
+    float releaseTime;
     bool lastVialSolved;
     bool lastBreakerOn;
     bool lastOscilloscopeSolved;
@@ -49,6 +54,15 @@ public class ElectrocuteMachineButton : Interactable
     {
         ResolveReferences();
         UpdateIndicatorLights();
+
+        if (releaseTime > 0f && Time.time >= releaseTime)
+            ReleaseButton();
+    }
+
+    public override string GetPrompt(GameObject interactor)
+    {
+        if (!CanInteract(interactor)) return "Requires three green lights";
+        return string.IsNullOrWhiteSpace(prompt) ? "Press button" : prompt;
     }
 
     public override bool CanInteract(GameObject interactor)
@@ -60,8 +74,12 @@ public class ElectrocuteMachineButton : Interactable
 
     public override void Interact(GameObject interactor)
     {
-        if (CanInteract(interactor))
-            onPressed?.Invoke();
+        if (!CanInteract(interactor) || releaseTime > 0f) return;
+
+        releasedPosition = transform.localPosition;
+        transform.localPosition = releasedPosition + transform.localRotation * Vector3.down * PressDepth;
+        releaseTime = Time.time + PressDuration;
+        onPressed?.Invoke();
     }
 
     void ResolveReferences()
@@ -85,11 +103,12 @@ public class ElectrocuteMachineButton : Interactable
         breakerCable.SetPowered(breakerOn, cableGlowShader, cableGlowColor);
         oscilloscopeCable.SetPowered(oscilloscopeSolved, cableGlowShader, cableGlowColor);
 
-        if (hasAppliedColors && vialLightRenderer && breakerLightRenderer && oscilloscopeLightRenderer
+        if (hasAppliedColors && buttonRenderer && vialLightRenderer && breakerLightRenderer && oscilloscopeLightRenderer
             && vialSolved == lastVialSolved
             && breakerOn == lastBreakerOn && oscilloscopeSolved == lastOscilloscopeSolved)
             return;
 
+        SetRendererColor(buttonRenderer, vialSolved && breakerOn && oscilloscopeSolved ? readyColor : inactiveColor);
         SetRendererColor(vialLightRenderer, vialSolved ? readyColor : inactiveColor);
         SetRendererColor(breakerLightRenderer, breakerOn ? readyColor : inactiveColor);
         SetRendererColor(oscilloscopeLightRenderer, oscilloscopeSolved ? readyColor : inactiveColor);
@@ -100,8 +119,15 @@ public class ElectrocuteMachineButton : Interactable
         hasAppliedColors = true;
     }
 
+    void ReleaseButton()
+    {
+        transform.localPosition = releasedPosition;
+        releaseTime = 0f;
+    }
+
     void OnDisable()
     {
+        if (releaseTime > 0f) ReleaseButton();
         vialCable.SetPowered(false, cableGlowShader, cableGlowColor);
         breakerCable.SetPowered(false, cableGlowShader, cableGlowColor);
         oscilloscopeCable.SetPowered(false, cableGlowShader, cableGlowColor);

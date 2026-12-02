@@ -208,6 +208,9 @@ namespace CharacterController
             currentState = states.Grounded();
             currentState?.EnterState();
             RefreshWeaponUi();
+
+            if ((Application.isEditor || Debug.isDebugBuild) && !TryGetComponent<GodModeHotkeys>(out _))
+                gameObject.AddComponent<GodModeHotkeys>();
         }
 
         private void Update()
@@ -298,6 +301,8 @@ namespace CharacterController
 
         public void FaceAttacker(Transform attacker)
         {
+            if (GodMode.Protects(this)) return;
+
             parryAllowedWhileLocked = true;
             parryQueued = false;
             ShowParryPrompt(HasWeapon);
@@ -490,6 +495,12 @@ namespace CharacterController
             ShowParryPrompt(false);
             bool parried = isParryWindowOpen || parryQueued;
             parryQueued = false;
+            if (GodMode.Protects(this))
+            {
+                visionTurning.EndTurnNow();
+                return;
+            }
+
             if (parried)
             {
                 triggerParry(enemyThatHitsPlayer);

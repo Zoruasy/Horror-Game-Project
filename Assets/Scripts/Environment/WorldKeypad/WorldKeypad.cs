@@ -33,15 +33,7 @@ public sealed class WorldKeypad : MonoBehaviour
 
         if (key == "OK")
         {
-            Accepted = entry.Length > 0 && TrySubmit();
-            rejected = !Accepted;
-            entry = "";
-            Show(Accepted ? "OPEN" : "ERROR", Accepted ? Color.green : Color.red);
-            if (Accepted)
-            {
-                if (!puzzleLock) PuzzleProgressionManager.MarkCompleted(progressionId);
-                onAccepted.Invoke();
-            }
+            UpdateSubmission(entry.Length > 0 && TrySubmit(entry));
             return;
         }
 
@@ -56,11 +48,33 @@ public sealed class WorldKeypad : MonoBehaviour
         Show(entry, Color.white);
     }
 
-    bool TrySubmit()
+    internal void CompleteForDebug()
     {
-        if (puzzleLock) return puzzleLock.TrySubmit(entry);
-        if (codeDoor) return codeDoor.TryOpenWithCode(entry);
-        return entry == code;
+        if (Accepted) return;
+        string solution = codeDoor ? codeDoor.RequiredCode : code;
+        bool accepted = puzzleLock ? puzzleLock.CompleteForDebug()
+            : !string.IsNullOrEmpty(solution) && TrySubmit(solution);
+        if (accepted) UpdateSubmission(true);
+    }
+
+    bool TrySubmit(string candidate)
+    {
+        if (puzzleLock) return puzzleLock.TrySubmit(candidate);
+        if (codeDoor) return codeDoor.TryOpenWithCode(candidate);
+        return candidate == code;
+    }
+
+    void UpdateSubmission(bool accepted)
+    {
+        Accepted = accepted;
+        rejected = !Accepted;
+        entry = "";
+        Show(Accepted ? "OPEN" : "ERROR", Accepted ? Color.green : Color.red);
+        if (Accepted)
+        {
+            if (!puzzleLock) PuzzleProgressionManager.MarkCompleted(progressionId);
+            onAccepted.Invoke();
+        }
     }
 
     void Show(string value, Color color)
