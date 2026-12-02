@@ -430,10 +430,8 @@ namespace CharacterController
 
                     float dot = Vector3.Dot(myForward.normalized, enemyForward.normalized);
 
-                    if (dot >= backstabThreshold &&
-                        HasWeapon &&
-                        !enemy.IsPlayerDetected &&
-                        !enemy.IsStaggered)
+                    bool canBackstab = dot >= backstabThreshold && !enemy.IsPlayerDetected;
+                    if (HasWeapon && (canBackstab || enemy.IsStaggered))
                     {
                         // Bloed eerst spawnen, voordat de enemy eventueel vernietigd wordt
                         BloodSpatterScript blood = hit.collider.GetComponentInParent<BloodSpatterScript>();
