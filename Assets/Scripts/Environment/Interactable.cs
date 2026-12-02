@@ -8,6 +8,8 @@ public abstract class Interactable : MonoBehaviour
 
     public virtual bool CanInteract(GameObject interactor) => true;
 
+    public virtual bool KeepActiveWhileInteracting => false;
+
     public abstract void Interact(GameObject interactor);
 
     public virtual void StopInteract(GameObject interactor) { }
@@ -17,4 +19,6 @@ public abstract class Interactable : MonoBehaviour
     public virtual void OnLoseFocus() { }
 
     public virtual float GetHoldTime() => 0f;
+
+    public virtual void OnInteractFailed(GameObject interactor) { }
 }

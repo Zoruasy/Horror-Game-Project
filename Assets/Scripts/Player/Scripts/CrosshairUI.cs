@@ -21,7 +21,7 @@ public class CrosshairUI : MonoBehaviour
 
     [Header("Size (pixels)")]
     [SerializeField] Vector2 defaultSize = new Vector2(10f, 10f);
-    [SerializeField] Vector2 interactSize = new Vector2(36f, 36f);
+    [SerializeField] Vector2 interactSize = new Vector2(64f, 64f);
     [Tooltip("How fast the hand 'pops' in. Higher = faster.")]
     [SerializeField] float popSpeed = 18f;
 

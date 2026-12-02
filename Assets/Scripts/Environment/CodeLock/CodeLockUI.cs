@@ -23,7 +23,7 @@ public class CodeLockUI : MonoBehaviour
     [SerializeField] Color wrongColor = Color.red;
     [SerializeField] float wrongFlashTime = 0.5f;
 
-    [Header("Disable While the Code Lock Is Open")]
+    [Header("Uitzetten zolang de codelock open is")]
     [Tooltip("Player movement, camera look en de interact-script")]
     [SerializeField] Behaviour[] disableWhileOpen;
 
