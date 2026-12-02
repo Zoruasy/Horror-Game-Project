@@ -478,7 +478,7 @@ NavMeshAgent:
   m_Radius: 0.8
   m_Speed: 1.5
   m_Acceleration: 8
-  avoidancePriority: 50
+  avoidancePriority: 0
   m_AngularSpeed: 240
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
@@ -523,7 +523,7 @@ MonoBehaviour:
   timeToAggroAtMaxRange: 3
   aggroTimerInit: 3
   passiveMoveSpeed: 1
-  alertedMoveSpeed: 3
+  alertedMoveSpeed: 2
   staggerTime: 1.5
   stoppingDistance: 1.4
   personalSpaceDistance: 1.5
@@ -533,6 +533,9 @@ MonoBehaviour:
   pointsNeededForAggro: 4
   patrolPoints: {fileID: 0}
   visionBox: {fileID: 2124708284970205995}
+  keepWatch: 0
+  watchRotationSpeed: 45
+  watchTurnInterval: 4
 --- !u!114 &4611535094917764238
 MonoBehaviour:
   m_ObjectHideFlags: 0
