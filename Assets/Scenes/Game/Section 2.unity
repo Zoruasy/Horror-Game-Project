@@ -11215,7 +11215,7 @@ PrefabInstance:
     - target: {fileID: 6459915021856764591, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: firstPersonController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 696844666}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39794,6 +39794,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
+--- !u!114 &696844666 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1082238698148290200, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
+  m_PrefabInstance: {fileID: 696844667}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2922308556bc98e4898cb3309250e781, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!114 &696844668 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4971918105494913001, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
@@ -58652,7 +58663,7 @@ PrefabInstance:
     - target: {fileID: 6459915021856764591, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: firstPersonController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 696844666}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -143403,7 +143414,7 @@ PrefabInstance:
     - target: {fileID: 6459915021856764591, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: firstPersonController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 696844666}
     - target: {fileID: 6773146012890813173, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
@@ -143529,7 +143540,7 @@ PrefabInstance:
     - target: {fileID: 6459915021856764591, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: firstPersonController
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 696844666}
     - target: {fileID: 6773146012890813173, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
