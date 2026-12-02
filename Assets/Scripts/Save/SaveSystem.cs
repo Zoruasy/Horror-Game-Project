@@ -16,6 +16,8 @@ public static class SaveSystem
 
     public const string SettingsFile = "settings";
 
+    const string Section2Path = "Assets/Scenes/Game/Section 2.unity";
+
     public static readonly JsonSerializerSettings Settings = new()
     {
         Formatting = Formatting.Indented,
@@ -53,6 +55,14 @@ public static class SaveSystem
     static public void ResetLevel()
     {
         Scene activeScene = SceneManager.GetActiveScene();
+#if UNITY_EDITOR
+        if (activeScene.buildIndex < 0 && activeScene.path == Section2Path)
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
+                activeScene.path, new LoadSceneParameters(LoadSceneMode.Single));
+            return;
+        }
+#endif
         SceneManager.LoadScene(activeScene.buildIndex);
     }
 
@@ -98,9 +108,11 @@ public static class SaveSystem
         Flush();
     }
 
-    // Call before unloading a scene to keep its state in memory until the next Save.
+    // Call before unloading a scene to keep its state in memory until the next save.
     public static void CaptureScene(Scene scene)
     {
+        if (scene.path == Section2Path) return;
+
         foreach (SaveableEntity entity in FindEntities(scene))
         {
             string fileName = entity.GetFile(scene);
@@ -111,6 +123,8 @@ public static class SaveSystem
 
     public static void RestoreScene(Scene scene)
     {
+        if (scene.path == Section2Path) return;
+
         foreach (SaveableEntity entity in FindEntities(scene))
         {
             if (GetFile(entity.GetFile(scene)).entities.TryGetValue(entity.Id, out EntityRecord record))
