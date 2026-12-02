@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
+  m_AmbientSkyColor: {r: 0, g: 0, b: 0, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -9221,7 +9221,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3951287702322759735, guid: f027d7bec3f790b41b48226a3faaf2df, type: 3}
       propertyPath: code
-      value: 1222
+      value: 1221
       objectReference: {fileID: 0}
     - target: {fileID: 3951287702322759735, guid: f027d7bec3f790b41b48226a3faaf2df, type: 3}
       propertyPath: codeDoor
@@ -54434,7 +54434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5086528032093165493, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: requiredCode
-      value: 1222
+      value: 1221
       objectReference: {fileID: 0}
     - target: {fileID: 5086528032093165493, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: leaves.Array.data[0].openAngle
@@ -59018,9 +59018,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4121942676374554951, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 483699099}
-    - targetCorrespondingSourceObject: {fileID: 1204791585645434752, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
 --- !u!4 &2862777136811164280 stripped
 Transform:
