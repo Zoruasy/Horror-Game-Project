@@ -125,6 +125,12 @@ public class OscilloscopeController : MonoBehaviour
         foreach (Target target in targets)
             if (!target.issueFixed) CheckSolved(target, amplitudeRatio, frequencyRatio);
 
+        if (Completed)
+        {
+            if (amplitudeLever) amplitudeLever.SetInteractionLocked(true);
+            if (frequencyLever) frequencyLever.SetInteractionLocked(true);
+        }
+
         UpdateScreen();
     }
 
@@ -157,13 +163,22 @@ public class OscilloscopeController : MonoBehaviour
             if (target.line) target.line.gameObject.SetActive(!showText && !target.issueFixed);
     }
 
-    void CheckSolved(Target target, float amplitudeRatio, float frequencyRatio)
+        void CheckSolved(Target target, float amplitudeRatio, float frequencyRatio)
     {
         bool matched = Mathf.Abs(amplitudeRatio - target.amplitudeRatio) <= tolerance
                     && Mathf.Abs(frequencyRatio - target.frequencyRatio) <= tolerance;
-        if (target.solved && !matched && target.correctButton == null) Fix(target);
+
         target.matchTimer = matched ? target.matchTimer + Time.deltaTime : 0f;
         target.solved = target.matchTimer >= holdDuration;
+
+        if (target.solved && target.correctButton == null)
+            Fix(target);
+    }
+
+    internal void CompleteForDebug()
+    {
+        foreach (Target target in targets)
+            if (!target.issueFixed) Fix(target);
     }
 
     void Fix(Target target)

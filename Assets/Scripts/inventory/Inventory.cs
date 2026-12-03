@@ -51,6 +51,8 @@ public class Inventory : MonoBehaviour, ISaveable<Inventory.State>
         var state = new State();
         foreach (Item item in items)
         {
+            if (!item.PersistsAcrossSceneLoads) continue;
+
             string id = item.SaveId;
             if (string.IsNullOrEmpty(id)) Debug.LogWarning($"[Save] item {item.name} has no SaveableEntity id, not saved", item);
             else state.items.Add(id);
@@ -67,8 +69,10 @@ public class Inventory : MonoBehaviour, ISaveable<Inventory.State>
         {
             SaveableEntity entity = SaveSystem.FindEntity(id);
             Item item = entity ? entity.GetComponent<Item>() : null;
-            if (item) items.Add(item);
-            else unresolvedItemIds.Add(id);
+            if (!item)
+                unresolvedItemIds.Add(id);
+            else if (item.PersistsAcrossSceneLoads)
+                items.Add(item);
         }
         Changed?.Invoke();
     }

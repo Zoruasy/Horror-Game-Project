@@ -150,12 +150,18 @@ public class PlayerInteractor : MonoBehaviour
 
         SetCurrent(FindTarget());
         if (!current) return false;
-        if (!current.CanInteract(gameObject)) return true;
-
-        if (current.GetHoldTime() <= 0f)
+        Interactable target = current;
+        if (!target.CanInteract(gameObject))
         {
-            active = current;
-            current.Interact(gameObject);
+            target.OnInteractFailed(gameObject);
+            return true;
+        }
+
+        if (target.GetHoldTime() <= 0f)
+        {
+            target.Interact(gameObject);
+            if (target.KeepActiveWhileInteracting)
+                active = target;
         }
         else
         {

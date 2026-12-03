@@ -9,7 +9,7 @@ public class OscilloscopeButton : Interactable
         if (!controller) controller = GetComponentInParent<OscilloscopeController>();
     }
 
-    public override bool CanInteract(GameObject interactor) => controller;
+    public override bool CanInteract(GameObject interactor) => controller && !controller.Completed;
 
     public override void Interact(GameObject interactor) => controller.Press(this);
 }

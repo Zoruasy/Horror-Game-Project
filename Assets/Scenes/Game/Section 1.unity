@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 1, g: 1, b: 1, a: 1}
+  m_AmbientSkyColor: {r: 0, g: 0, b: 0, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -59018,9 +59018,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4121942676374554951, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 483699099}
-    - targetCorrespondingSourceObject: {fileID: 1204791585645434752, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
 --- !u!4 &2862777136811164280 stripped
 Transform:

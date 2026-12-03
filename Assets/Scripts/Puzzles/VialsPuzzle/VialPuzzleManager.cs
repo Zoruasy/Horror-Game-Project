@@ -49,15 +49,32 @@ public class VialPuzzleManager : MonoBehaviour
         foreach (var vial in vials)
             if (!vial.IsCorrect) { solved = false; break; }
 
-        if (solved != IsSolved)
+        SetSolved(solved);
+    }
+
+    internal void CompleteForDebug()
+    {
+        if (IsSolved || vials.Length == 0) return;
+
+        foreach (var vial in vials)
+            vial.SetLevel(vial.targetLevel);
+
+        SetSolved(true);
+    }
+
+    void SetSolved(bool solved)
+    {
+        if (solved == IsSolved) return;
+
+        IsSolved = solved;
+        foreach (var lever in levers)
+            if (lever != null) lever.SetInteractionLocked(solved);
+
+        if (solved)
         {
-            IsSolved = solved;
-            if (solved)
-            {
-                if (vials.Length > 0) PuzzleProgressionManager.MarkCompleted(progressionId);
-                onSolved?.Invoke();
-            }
-            else onUnsolved?.Invoke();
+            if (vials.Length > 0) PuzzleProgressionManager.MarkCompleted(progressionId);
+            onSolved?.Invoke();
         }
+        else onUnsolved?.Invoke();
     }
 }

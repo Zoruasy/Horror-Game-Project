@@ -23,6 +23,8 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+        if (amount > 0f && GodMode.Protects(this)) return;
+
         currentHealth = Mathf.Clamp(Current - amount, 0, maxHealth);
         OnHealthChanged?.Invoke(currentHealth / maxHealth);
     }

@@ -197,6 +197,7 @@ public class enemyChase : MonoBehaviour
     private IEnumerator AttackVisualSequence()
     {
         isAttacking = true;
+        firstPersonController.FaceAttacker(transform);
         enemyAttackVisual.SetActive(true);
         enemyAttackVisual.GetComponent<Renderer>().material.color = Color.blue;
         yield return new WaitForSeconds(0.4f);
@@ -205,7 +206,7 @@ public class enemyChase : MonoBehaviour
         enemyAttackVisual.GetComponent<Renderer>().material.color = Color.red;
 
         yield return new WaitForSeconds(0.02f);
-        firstPersonController.HitByEnemyAttack(this);
+        firstPersonController?.HitByEnemyAttack(this);
         yield return new WaitForSeconds(0.02f);
 
         enemyAttackVisual.GetComponent<Renderer>().material.color = Color.green;
@@ -306,7 +307,7 @@ public class enemyChase : MonoBehaviour
 
     private void TryKillPlayerAtCloseRange()
     {
-        if (player == null || eyePoint == null)
+        if (player == null || eyePoint == null || isStaggered)
             return;
 
         const float killRange = 0.5f;
@@ -422,7 +423,7 @@ public class enemyChase : MonoBehaviour
             }
         }
 
-        
+       
 
         // CANNOT use GetComponentsInChildren, because that also contains the parent.
         //a keep watch enemy doesn't need patrol points

@@ -42,6 +42,9 @@ public class Lever : Interactable
     public int MaxStep => breakpoints - 1;
     public float Ratio => (float)CurrentStep / MaxStep;
     public bool IsDragging { get; private set; }
+    public override bool KeepActiveWhileInteracting => true;
+
+    bool interactionLocked;
 
     Vector3 handleStartPos;
     float dragAccumulator;
@@ -57,6 +60,9 @@ public class Lever : Interactable
 
     void Update()
     {
+        if (interactionLocked && IsDragging)
+            Release();
+
         if (IsDragging) Drag();
 
         Vector3 target = handleStartPos + slideDirection.normalized * stepDistance * CurrentStep;
@@ -113,7 +119,7 @@ public class Lever : Interactable
 
     public override void Interact(GameObject interactor)
     {
-        if (IsDragging) return;
+        if (interactionLocked || IsDragging) return;
         IsDragging = true;
         if (isGazeLock) dragAccumulator = 0f;
         else cam = Camera.main;
@@ -125,6 +131,14 @@ public class Lever : Interactable
     }
 
     public override void StopInteract(GameObject interactor) => Release();
+
+    public override bool CanInteract(GameObject interactor) => !interactionLocked;
+
+    public void SetInteractionLocked(bool locked)
+    {
+        interactionLocked = locked;
+        if (locked) Release();
+    }
 
     void Release()
     {
