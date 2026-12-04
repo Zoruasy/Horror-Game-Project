@@ -1388,3 +1388,16 @@ MonoBehaviour:
   requiredCode: 1234
   requiredKey: {fileID: 0}
   lockedPrompt: locked
+  openSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lockedSound:
+    _entity: {fileID: 11400000, guid: 9dbefe7d7e089ad34a7f8594e56819a6, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lockedSoundCooldown: 0.5

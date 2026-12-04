@@ -11648,12 +11648,20 @@ MonoBehaviour:
   normalVisionColor: {r: 1, g: 1, b: 1, a: 1}
   spottedVisionColor: {r: 1, g: 0.9841288, b: 0.3254717, a: 1}
   aggroVisionColor: {r: 1, g: 0, b: 0, a: 1}
-  alertAudioSource: {fileID: 741472336}
-  suspiciousLoopSound: {fileID: 0}
+  suspiciousLoopSound:
+    _entity: {fileID: 11400000, guid: 58656e7af5c3279e590114b92b8f1cd1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
   suspiciousLoopFadeInTime: 0.5
   suspiciousLoopFadeOutTime: 3
-  aggroSound: {fileID: 11400000, guid: 22d7473041ac422184fc440b9b165530, type: 2}
-  lostSuspicionSound: {fileID: 11400000, guid: b5dcabacd3e44802bf072ad8aea8a1ed, type: 2}
+  aggroSound:
+    _entity: {fileID: 11400000, guid: eeefba73c2ee73d2b90d235f6e9f76ce, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lostSuspicionSound:
+    _entity: {fileID: 11400000, guid: eb868932a2b48d9458ddcd8bda372f6a, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
   viewDistance: 20
   viewAngle: 90
   playerDetectMask:
@@ -21667,9 +21675,10 @@ MonoBehaviour:
   cooldown: 1
   detectionHeight: 0.5
   player: {fileID: 0}
-  audioSource: {fileID: 0}
-  crunchSound: {fileID: 8300000, guid: 1647b298ed75fd340bfb30b0748fefad, type: 3}
-  crunchVolume: 1
+  crunchSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!65 &1576711052
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -33922,10 +33931,6 @@ PrefabInstance:
       value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
-      propertyPath: attackGruntSound
-      value: 
-      objectReference: {fileID: 11400000, guid: 07ff7940c12048aabe44cdfed73db4c8, type: 2}
-    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: backstabThreshold
       value: 0.1
       objectReference: {fileID: 0}
@@ -33934,17 +33939,9 @@ PrefabInstance:
       value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
-      propertyPath: clothesRufflingSound
-      value: 
-      objectReference: {fileID: 11400000, guid: af9e2fa63704470cb187be1a4bebd54b, type: 2}
-    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: standingCameraHeight
       value: 1.5
       objectReference: {fileID: 0}
-    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
-      propertyPath: successfulParrySound
-      value: 
-      objectReference: {fileID: 11400000, guid: 6b6c12467a17418d9c5cacc87658c0b9, type: 2}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: WeaponAvailableUIText
       value: 

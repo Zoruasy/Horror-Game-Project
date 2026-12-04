@@ -676,10 +676,18 @@ MonoBehaviour:
   requiredCode: 1234
   requiredKey: {fileID: 0}
   lockedPrompt: locked
-  audioSource: {fileID: -4688798904589361450}
-  openSound: {fileID: 0}
-  closeSound: {fileID: 0}
-  lockedSound: {fileID: 8300000, guid: fcaf2cdc0aa87224eae755cf9bc1155d, type: 3}
+  openSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lockedSound:
+    _entity: {fileID: 11400000, guid: 9dbefe7d7e089ad34a7f8594e56819a6, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
   lockedSoundCooldown: 1.5
 --- !u!82 &-4688798904589361450
 AudioSource:

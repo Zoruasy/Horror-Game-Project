@@ -1067,9 +1067,23 @@ MonoBehaviour:
   degreesPerSecond: 180
   requireHold: 0
   holdTime: 3
-  locked: 0
-  lockedPrompt: locked
+  lockType: 0
+  requiredCode: 1234
   requiredKey: {fileID: 0}
+  lockedPrompt: locked
+  openSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lockedSound:
+    _entity: {fileID: 11400000, guid: 9dbefe7d7e089ad34a7f8594e56819a6, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lockedSoundCooldown: 0.5
 --- !u!114 &3295752277408588807
 MonoBehaviour:
   m_ObjectHideFlags: 0
