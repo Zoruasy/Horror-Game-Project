@@ -364,7 +364,7 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 3666587694239493471}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -412,7 +412,6 @@ GameObject:
   - component: {fileID: 7900945700031159883}
   - component: {fileID: 6459915021856764591}
   - component: {fileID: 4611535094917764238}
-  - component: {fileID: 670956158219371166}
   - component: {fileID: 7676415683765142751}
   m_Layer: 7
   m_Name: enemy
@@ -551,25 +550,12 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 6242323353425928799}
-  collidersToToggle: []
+  realLights:
+  - {fileID: 7178472238589079188}
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects:
   - {fileID: 1089239426063594506}
---- !u!114 &670956158219371166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4121942676374554951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d1420bffd98de4478bbd184600cad80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeLight
-  eye: {fileID: 2786271665765526723, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
-  eyeLight: {fileID: 7178472238589079188}
 --- !u!82 &7676415683765142751
 AudioSource:
   m_ObjectHideFlags: 0
@@ -733,7 +719,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7337153452319529870}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
