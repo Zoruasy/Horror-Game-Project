@@ -67,6 +67,8 @@ public static class GameSettings
     public static event Action BindingsChanged;
 
     public static AudioMixerGroup Output { get; private set; }
+    static AudioMixer mixer;
+    const string GameVolumeParam = "GameVolume";
     static readonly Dictionary<AudioSource, float> rawSources = new();
     static PostVolume brightnessVolume;
     static LiftGammaGain brightnessGamma;
@@ -141,15 +143,22 @@ public static class GameSettings
         ApplyRawSources();
     }
 
+    public static void SetGameAudioPaused(bool paused)
+    {
+        if (!mixer) return;
+        if (paused) mixer.SetFloat(GameVolumeParam, -80f);
+        else mixer.ClearFloat(GameVolumeParam);
+    }
+
     static void LoadMixer()
     {
-        var mixer = Resources.Load<AudioMixer>(MixerPath);
+        mixer = Resources.Load<AudioMixer>(MixerPath);
         if (!mixer)
         {
             Debug.LogWarning($"GameSettings: no AudioMixer at Resources/{MixerPath}.");
             return;
         }
-        Output = mixer.FindMatchingGroups("Master")[0];
+        Output = mixer.FindMatchingGroups("Master/Game")[0];
 
         var broMixer = Resources.Load<AudioMixer>(BroAudioMixerPath);
         if (broMixer) broMixer.outputAudioMixerGroup = Output;
