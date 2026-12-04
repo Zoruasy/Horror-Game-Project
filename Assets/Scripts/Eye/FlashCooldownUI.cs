@@ -8,11 +8,15 @@ public class FlashCooldownUI : MonoBehaviour
     [SerializeField] private Slider slider;         // FlashSlider
     [SerializeField] private Image fillImage;       // Slider -> Fill Area -> Fill
     [SerializeField] private TMP_Text timerText;    // FlashTimerText
+    [SerializeField] private Image flashOverlayImage;
 
-    [Header("Kleuren")]
+    [Header("Colors")]
     [SerializeField] private Color flashColor = Color.cyan;
     [SerializeField] private Color cooldownColor = Color.red;
     [SerializeField] private Color readyColor = Color.green;
+    [SerializeField] private Color flashOverlayColor;
+
+    private const float FadeSharpness = 5f; // higher = faster initial drop, longer slow tail
 
     private void Update()
     {
@@ -36,5 +40,10 @@ public class FlashCooldownUI : MonoBehaviour
             fillImage.color = readyColor;
             timerText.text = "F";
         }
+
+        float t = eye.VisionActive ? Mathf.Clamp01(eye.VisionTimeLeft / eye.SwitchDuration) : 0f;
+        Color c = flashOverlayColor;
+        c.a = flashOverlayColor.a * (Mathf.Exp(FadeSharpness * t) - 1f) / (Mathf.Exp(FadeSharpness) - 1f);
+        flashOverlayImage.color = c;
     }
 }
