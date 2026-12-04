@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Ami.BroAudio;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -66,6 +67,7 @@ public static class GameSettings
     public static event Action BindingsChanged;
 
     public static AudioMixerGroup Output { get; private set; }
+    static readonly Dictionary<AudioSource, float> rawSources = new();
     static PostVolume brightnessVolume;
     static LiftGammaGain brightnessGamma;
     static readonly Dictionary<UniversalRenderPipelineAsset, ShadowPreset> shadowDefaults = new();
@@ -128,6 +130,7 @@ public static class GameSettings
     {
         Sfx = Mathf.Clamp01(value);
         BroAudio.SetVolume(SfxTypes, Sfx);
+        ApplyRawSources();
         SaveSystem.Set(File, SfxKey, Sfx);
     }
 
@@ -135,6 +138,7 @@ public static class GameSettings
     {
         BroAudio.SetVolume(BroAudioType.Music, Music);
         BroAudio.SetVolume(SfxTypes, Sfx);
+        ApplyRawSources();
     }
 
     static void LoadMixer()
@@ -154,10 +158,20 @@ public static class GameSettings
 
     static void RouteUnassignedSources()
     {
-        if (!Output) return;
+        foreach (AudioSource dead in rawSources.Keys.Where(source => !source).ToList()) rawSources.Remove(dead);
         foreach (AudioSource source in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (!source.outputAudioMixerGroup) source.outputAudioMixerGroup = Output;
+            if (source.outputAudioMixerGroup || rawSources.ContainsKey(source)) continue;
+            source.outputAudioMixerGroup = Output;
+            rawSources[source] = source.volume;
+        }
+    }
+
+    static void ApplyRawSources()
+    {
+        foreach (var pair in rawSources)
+        {
+            if (pair.Key) pair.Key.volume = pair.Value * Sfx;
         }
     }
 
