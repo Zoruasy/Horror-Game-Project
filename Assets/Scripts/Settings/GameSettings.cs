@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Ami.BroAudio;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.InputSystem;
@@ -12,7 +13,6 @@ using PostVolume = UnityEngine.Rendering.Volume;
 public static class GameSettings
 {
     public enum ShadowQuality { Off, Low, Medium, High }
-    public enum AudioChannel { Sfx, Music }
 
     struct ShadowPreset
     {
@@ -45,11 +45,8 @@ public static class GameSettings
     const string BindingsKey = "bindings";
 
     const string MixerPath = "MainAudioMixer";
-    const string MusicGroupName = "Music";
-    const string SfxGroupName = "SFX";
-
-    public const string MusicParameter = "MusicVolume";
-    public const string SfxParameter = "SFXVolume";
+    const string BroAudioMixerPath = "BroAudioMixer";
+    const BroAudioType SfxTypes = BroAudioType.All & ~BroAudioType.Music;
 
     public const float MinSensitivity = 0.1f;
     public const float MaxSensitivity = 2f;
@@ -68,9 +65,7 @@ public static class GameSettings
 
     public static event Action BindingsChanged;
 
-    static AudioMixer mixer;
-    public static AudioMixerGroup MusicGroup { get; private set; }
-    public static AudioMixerGroup SfxGroup { get; private set; }
+    public static AudioMixerGroup Output { get; private set; }
     static PostVolume brightnessVolume;
     static LiftGammaGain brightnessGamma;
     static readonly Dictionary<UniversalRenderPipelineAsset, ShadowPreset> shadowDefaults = new();
@@ -125,59 +120,46 @@ public static class GameSettings
     public static void SetMusic(float value)
     {
         Music = Mathf.Clamp01(value);
-        if (mixer) mixer.SetFloat(MusicParameter, ToDecibels(Music));
+        BroAudio.SetVolume(BroAudioType.Music, Music);
         SaveSystem.Set(File, MusicKey, Music);
     }
 
     public static void SetSfx(float value)
     {
         Sfx = Mathf.Clamp01(value);
-        if (mixer) mixer.SetFloat(SfxParameter, ToDecibels(Sfx));
+        BroAudio.SetVolume(SfxTypes, Sfx);
         SaveSystem.Set(File, SfxKey, Sfx);
     }
 
     public static void ApplyAudio()
     {
-        if (!mixer) return;
-        mixer.SetFloat(MusicParameter, ToDecibels(Music));
-        mixer.SetFloat(SfxParameter, ToDecibels(Sfx));
+        BroAudio.SetVolume(BroAudioType.Music, Music);
+        BroAudio.SetVolume(SfxTypes, Sfx);
     }
 
     static void LoadMixer()
     {
-        mixer = Resources.Load<AudioMixer>(MixerPath);
+        var mixer = Resources.Load<AudioMixer>(MixerPath);
         if (!mixer)
         {
             Debug.LogWarning($"GameSettings: no AudioMixer at Resources/{MixerPath}.");
             return;
         }
-        MusicGroup = FindGroup(MusicGroupName);
-        SfxGroup = FindGroup(SfxGroupName);
-    }
+        Output = mixer.FindMatchingGroups("Master")[0];
 
-    static AudioMixerGroup FindGroup(string groupName)
-    {
-        foreach (AudioMixerGroup group in mixer.FindMatchingGroups(groupName))
-        {
-            if (group.name == groupName) return group;
-        }
-        Debug.LogWarning($"GameSettings: no mixer group '{groupName}' in {mixer.name}.");
-        return null;
+        var broMixer = Resources.Load<AudioMixer>(BroAudioMixerPath);
+        if (broMixer) broMixer.outputAudioMixerGroup = Output;
+        else Debug.LogWarning($"GameSettings: no AudioMixer at Resources/{BroAudioMixerPath}.");
     }
-
-    public static AudioMixerGroup GetGroup(AudioChannel channel) =>
-        channel == AudioChannel.Music ? MusicGroup : SfxGroup;
 
     static void RouteUnassignedSources()
     {
-        if (!SfxGroup) return;
+        if (!Output) return;
         foreach (AudioSource source in Object.FindObjectsByType<AudioSource>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
-            if (!source.outputAudioMixerGroup) source.outputAudioMixerGroup = SfxGroup;
+            if (!source.outputAudioMixerGroup) source.outputAudioMixerGroup = Output;
         }
     }
-
-    static float ToDecibels(float value) => Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20f;
 
 
     // ---- Graphic ----

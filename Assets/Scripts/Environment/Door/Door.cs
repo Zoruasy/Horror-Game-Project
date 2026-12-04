@@ -1,4 +1,5 @@
 using System.Collections;
+using Ami.BroAudio;
 using UnityEngine;
 
 public class Door : Interactable, ILockableDoor
@@ -26,10 +27,9 @@ public class Door : Interactable, ILockableDoor
     [SerializeField] string lockedPrompt = "locked";
 
     [Header("Audio")]
-    [SerializeField] AudioSource audioSource;
-    [SerializeField] AudioClip openSound;
-    [SerializeField] AudioClip closeSound;
-    [SerializeField] AudioClip lockedSound;
+    [SerializeField] SoundID openSound;
+    [SerializeField] SoundID closeSound;
+    [SerializeField] SoundID lockedSound;
     [SerializeField] float lockedSoundCooldown = 0.5f;
 
     bool locked;
@@ -119,15 +119,7 @@ public class Door : Interactable, ILockableDoor
         PlaySound(lockedSound);
     }
 
-    void PlaySound(AudioClip clip)
-    {
-        if (!clip) return;
-
-        if (audioSource)
-            audioSource.PlayOneShot(clip);
-        else
-            AudioSource.PlayClipAtPoint(clip, transform.position);
-    }
+    void PlaySound(SoundID sound) => BroAudio.Play(sound, transform.position);
 
     bool HasKey(GameObject interactor)
     {
