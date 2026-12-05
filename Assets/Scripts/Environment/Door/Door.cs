@@ -40,6 +40,7 @@ public class Door : Interactable, ILockableDoor
 
     bool isOpen;
     new Coroutine animation;
+    DoorNavBlocker navBlocker;
 
     void Awake()
     {
@@ -54,6 +55,13 @@ public class Door : Interactable, ILockableDoor
             leaf.closedRotation = leaf.hinge.localRotation;
             leaf.openRotation = leaf.closedRotation * Quaternion.Euler(0f, leaf.openAngle, 0f);
         }
+    }
+
+    void Start()
+    {
+        // in Start so ProBuilder has built the leaf meshes
+        navBlocker = new DoorNavBlocker(System.Array.ConvertAll(leaves, l => l.hinge));
+        navBlocker.SetClosed(!isOpen);
     }
 
     public override string GetPrompt(GameObject interactor)
@@ -94,6 +102,7 @@ public class Door : Interactable, ILockableDoor
     void SetOpen(bool open)
     {
         isOpen = open;
+        navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(RotateAll(isOpen));
     }
@@ -106,6 +115,7 @@ public class Door : Interactable, ILockableDoor
         if (isOpen)
         {
             isOpen = false;
+            navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(RotateAll(false));   // DoorSlide: MoveAll(false)
         }
