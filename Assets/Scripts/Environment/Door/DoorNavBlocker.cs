@@ -31,6 +31,8 @@ public class DoorNavBlocker
                 obstacle.carving = true;
                 // don't re-carve every frame while the leaf is swinging/sliding shut
                 obstacle.carveOnlyStationary = true;
+                // carve quickly once the leaf is shut, so sound behind it cuts out without a noticeable delay (SoundOcclusion)
+                obstacle.carvingTimeToStationary = 0.1f;
                 obstacles.Add(obstacle);
             }
         }
