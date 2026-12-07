@@ -533,6 +533,9 @@ MonoBehaviour:
   pointsNeededForAggro: 4
   patrolPoints: {fileID: 0}
   visionBox: {fileID: 2124708284970205995}
+  keepWatch: 0
+  watchRotationSpeed: 45
+  watchTurnInterval: 4
 --- !u!114 &4611535094917764238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,7 +553,7 @@ MonoBehaviour:
   - {fileID: 6242323353425928799}
   collidersToToggle: []
   triggersUIGlitch: 1
-  glitchRadius: 6
+  glitchRadius: 15
   glitchOverRealObjects:
   - {fileID: 1089239426063594506}
 --- !u!114 &670956158219371166
@@ -694,7 +697,7 @@ GameObject:
   - component: {fileID: 1061586205960862837}
   - component: {fileID: 1089239426063594506}
   m_Layer: 7
-  m_Name: Glitchblock
+  m_Name: Glitch
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -708,13 +711,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7337153452319529870}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
-  m_LocalScale: {x: 0.7, y: 2, z: 0.7}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1736357766905781801}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!33 &1061586205960862837
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -722,7 +725,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7337153452319529870}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -6470588284290237592, guid: 57d5fc824a6b8cd41967286cc342f195, type: 3}
 --- !u!23 &1089239426063594506
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -748,7 +751,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: caeb3add888f5e14195361f610c9f2ca, type: 2}
+  - {fileID: -876546973899608171, guid: e0e65017085470844901da3f14716aac, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
