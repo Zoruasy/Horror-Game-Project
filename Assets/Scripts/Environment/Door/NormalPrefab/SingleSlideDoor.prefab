@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8759734924533164651}
   - component: {fileID: 4736535284826481978}
   - component: {fileID: 8206759923437984334}
+  - component: {fileID: 288627747832022791}
   m_Layer: 8
   m_Name: Door
   m_TagString: Untagged
@@ -357,6 +358,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &288627747832022791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3289967070579599611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &5858850447362967387
 GameObject:
   m_ObjectHideFlags: 0
@@ -366,6 +382,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3001120625886589490}
+  - component: {fileID: 5375424749002220037}
   m_Layer: 8
   m_Name: Hinge
   m_TagString: Untagged
@@ -389,6 +406,19 @@ Transform:
   - {fileID: 2223110601477572106}
   m_Father: {fileID: 5430503544637916972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5375424749002220037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5858850447362967387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb43d10a308b2f46ad4561774f97e52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioDynamicObject
+  asset: {fileID: 11400000, guid: a530cd8300a7cb838afb8a34c0c9f63d, type: 2}
 --- !u!1 &9211411295593816492
 GameObject:
   m_ObjectHideFlags: 0
@@ -404,6 +434,7 @@ GameObject:
   - component: {fileID: 7139058224952640541}
   - component: {fileID: 7869697493790763834}
   - component: {fileID: 9054828616974361795}
+  - component: {fileID: 1177039154998624080}
   m_Layer: 0
   m_Name: SingleSlideDoor
   m_TagString: Untagged
@@ -994,3 +1025,18 @@ MonoBehaviour:
   requiredCode: 1234
   requiredKey: {fileID: 0}
   lockedPrompt: locked
+--- !u!114 &1177039154998624080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9211411295593816492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0

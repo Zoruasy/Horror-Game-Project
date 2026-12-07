@@ -35149,6 +35149,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1141112960}
   m_CullTransparentMesh: 1
+--- !u!1 &1144990293
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1144990295}
+  - component: {fileID: 1144990294}
+  m_Layer: 0
+  m_Name: Steam Audio Static Mesh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1144990294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144990293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8173b2a8dbe2d2d48995bb2ba9a49ff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioStaticMesh
+  asset: {fileID: 11400000, guid: bd6158d1e8ac70c7bb8962dba5a827ce, type: 2}
+  sceneNameWhenExported: Section 1
+--- !u!4 &1144990295
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144990293}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1146696022
 Mesh:
   m_ObjectHideFlags: 0
@@ -35521,6 +35567,22 @@ PrefabInstance:
     - target: {fileID: 3897943577388624697, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
       value: 386
+      objectReference: {fileID: 0}
+    - target: {fileID: 5307582369023327436, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: openSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1958451878}
+    - target: {fileID: 5307582369023327436, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: closeSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1958451878}
+    - target: {fileID: 5307582369023327436, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: lockedSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1958451878}
+    - target: {fileID: 5456688253029627800, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6040577424700004287, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -55438,6 +55500,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9951bfbeeffcc63549b4a8b499ee0524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+--- !u!1 &1958451878 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6380271818770101149, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+  m_PrefabInstance: {fileID: 1166274026}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1961273134
 GameObject:
   m_ObjectHideFlags: 0
@@ -60112,3 +60179,4 @@ SceneRoots:
   - {fileID: 1620600734}
   - {fileID: 1961273135}
   - {fileID: 1420004807}
+  - {fileID: 1144990295}
