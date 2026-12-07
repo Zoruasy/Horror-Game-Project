@@ -512,7 +512,7 @@ MonoBehaviour:
   suspiciousLoopFadeOutTime: 3
   aggroSound: {fileID: 11400000, guid: 5e13462d8ec74fbc8051a08cf055de2b, type: 2}
   lostSuspicionSound: {fileID: 11400000, guid: b5dcabacd3e44802bf072ad8aea8a1ed, type: 2}
-  viewDistance: 20
+  viewDistance: 12
   viewAngle: 90
   playerDetectMask:
     serializedVersion: 2
@@ -535,6 +535,8 @@ MonoBehaviour:
   keepWatch: 0
   watchRotationSpeed: 45
   watchTurnInterval: 4
+  blockHearingThroughClosedDoors: 1
+  hearingNavMeshSearchRadius: 1
 --- !u!114 &4611535094917764238
 MonoBehaviour:
   m_ObjectHideFlags: 0
