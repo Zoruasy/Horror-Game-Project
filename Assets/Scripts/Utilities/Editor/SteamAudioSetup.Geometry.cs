@@ -6,18 +6,9 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.ProBuilder;
 
-/// <summary>
-/// Sets up Steam Audio occlusion, so walls and closed doors block sound and open doors let it through:
-/// - every BroAudio sound gets a Steam Audio Source (occlusion + transmission) through the AudioPlayer prefab
-/// - the room prefabs get a Steam Audio Geometry on each mesh (the walls), except fake objects
-///   (RealityObject "VisibleNormally": fake walls hiding a door, fake doors): sound goes through them
-/// - each door leaf (hinge) gets a Steam Audio Dynamic Object, so the geometry follows it when it opens
-/// - the walls of each game scene and the door leaves are exported to Steam Audio data assets
-/// Safe to run again: run it after changing the walls, the doors or the game scenes (the export is not automatic).
-/// </summary>
-public static class SteamAudioOcclusionSetup
+// Steam Audio materials on the walls and doors, door leaves as Dynamic Objects, export of all that (see SteamAudioSetup)
+public static partial class SteamAudioSetup
 {
-    const string AudioPlayerPrefab = "Assets/BroAudio/Resources/AudioPlayer.prefab";
     const string MaterialsFolder = "Assets/Plugins/SteamAudio/Resources/Materials/";
     const string DoorFolder = "Assets/Scripts/Environment/Door";
     const string DoorDataFolder = "Assets/Scripts/Environment/Door/SteamAudio";
@@ -28,71 +19,25 @@ public static class SteamAudioOcclusionSetup
         "Assets/Scripts/Environment/LevelPrefabs/WholePrefabs",
     };
 
-    static readonly string[] Scenes =
+    static void AssignMaterials()
     {
-        "Assets/Scenes/Game/Section 1.unity",
-        "Assets/Scenes/Game/Section 2.unity",
-        "Assets/Scenes/Game/Section 3.unity",
-    };
-
-    [MenuItem("Tools/Steam Audio/Setup Occlusion")]
-    static void Run()
-    {
-        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
-            return;
-
-        SceneSetup[] openScenes = EditorSceneManager.GetSceneManagerSetup();
-        try
-        {
-            SetupAudioPlayer();
-
-            foreach (string path in FindPrefabs(WallFolders))
-                EditPrefab(path, root => AddGeometry(root, null));
-
-            List<string> doorPrefabs = FindPrefabs(DoorFolder);
-            foreach (string path in doorPrefabs)
-                EditPrefab(path, root => SetupDoors(root, path));
-            AssetDatabase.SaveAssets();
-            ExportDoors(doorPrefabs);
-
-            for (int i = 0; i < Scenes.Length; i++)
-            {
-                EditorUtility.DisplayProgressBar("Steam Audio", "Exporting " + Scenes[i], (float)i / Scenes.Length);
-                ExportScene(Scenes[i]);
-            }
-
-            AssetDatabase.SaveAssets();
-            Debug.Log("Steam Audio occlusion set up. Run Tools/Steam Audio/Setup Occlusion again after changing walls, doors or scenes.");
-        }
-        finally
-        {
-            EditorUtility.ClearProgressBar();
-            if (openScenes.Length > 0)
-                EditorSceneManager.RestoreSceneManagerSetup(openScenes);
-        }
+        foreach (string path in FindPrefabs(WallFolders))
+            EditPrefab(path, root => AddGeometry(root, null));
+        foreach (string path in FindPrefabs(DoorFolder))
+            EditPrefab(path, root => SetupDoors(root, path));
     }
 
-    // every BroAudio sound plays on a pooled AudioPlayer: occlusion on it covers all sounds of the game
-    static void SetupAudioPlayer()
+    static SteamAudioMaterial MaterialFor(GameObject root, MeshRenderer meshRenderer)
     {
-        EditPrefab(AudioPlayerPrefab, root =>
-        {
-            SteamAudioSource source = root.GetComponent<SteamAudioSource>();
-            if (source == null)
-                source = root.AddComponent<SteamAudioSource>();
+        string names = (root.name + " " + meshRenderer.name + " " +
+                        (meshRenderer.sharedMaterial != null ? meshRenderer.sharedMaterial.name : "")).ToLowerInvariant();
 
-            //unchecked, the Steam Audio spatializer swallows Unity's distance attenuation: BroAudio's rolloff/min/max
-            //distance were ignored and sounds were heard from anywhere. Curve Driven = the AudioSource curve BroAudio sets
-            source.distanceAttenuation = true;
-            source.distanceAttenuationInput = DistanceAttenuationInput.CurveDriven;
-            source.occlusion = true;
-            source.occlusionType = OcclusionType.Raycast;
-            source.transmission = true; //a bit of muffled sound still goes through walls/doors (set by the Steam Audio Material)
-            source.transmissionType = TransmissionType.FrequencyDependent;
-            source.maxTransmissionSurfaces = 8; //default 1 = only the closest wall counts: 5 walls sounded like 1
-            return true;
-        });
+        //everything else is concrete, even the "Wood Floor": floors/walls lead to the outside of the map, sound must not pass
+        return Load(names.Contains("glass") ? "Glass" : "Concrete");
     }
+
+    static SteamAudioMaterial Load(string material) =>
+        AssetDatabase.LoadAssetAtPath<SteamAudioMaterial>(MaterialsFolder + material + ".asset");
 
     // a Steam Audio Geometry on each mesh this prefab owns (meshes of nested prefabs are set up by their own prefab)
     // fake objects (fake walls, passage walls: RealityObject "VisibleNormally") get none, so they don't block sound
@@ -107,7 +52,8 @@ public static class SteamAudioOcclusionSetup
                 continue;
 
             SteamAudioGeometry geometry = go.GetComponent<SteamAudioGeometry>();
-            if (fakeRenderers.Contains(meshRenderer))
+            //catwalk: open metal grating, sound from below must reach the player on it
+            if (fakeRenderers.Contains(meshRenderer) || meshRenderer.name.ToLowerInvariant().Contains("catwalk"))
             {
                 if (geometry != null) //added by an older run of this script
                 {
@@ -212,8 +158,10 @@ public static class SteamAudioOcclusionSetup
         }
     }
 
-    static void ExportDoors(List<string> doorPrefabs)
+    static void ExportDoors()
     {
+        AssetDatabase.SaveAssets(); //the door prefabs, before loading them
+        List<string> doorPrefabs = FindPrefabs(DoorFolder);
         HashSet<SerializedData> exported = new HashSet<SerializedData>(); //nested doors share the asset of their base door
         foreach (string path in doorPrefabs)
         {
@@ -249,10 +197,8 @@ public static class SteamAudioOcclusionSetup
     }
 
     // the static geometry (walls) of a scene goes in one asset, next to the scene (like its NavMesh)
-    static void ExportScene(string scenePath)
+    static void ExportScene(UnityEngine.SceneManagement.Scene scene)
     {
-        UnityEngine.SceneManagement.Scene scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-
         SteamAudioStaticMesh staticMesh = null;
         foreach (GameObject rootObject in scene.GetRootGameObjects())
         {
@@ -264,74 +210,12 @@ public static class SteamAudioOcclusionSetup
             staticMesh = new GameObject("Steam Audio Static Mesh").AddComponent<SteamAudioStaticMesh>();
 
         if (staticMesh.asset == null)
-            staticMesh.asset = GetOrCreateData(Path.ChangeExtension(scenePath, null), scene.name + "_SteamAudio");
+            staticMesh.asset = GetOrCreateData(Path.ChangeExtension(scene.path, null), scene.name + "_SteamAudio");
         staticMesh.sceneNameWhenExported = scene.name;
 
         SteamAudioManager.ExportScene(scene, false);
         EditorUtility.SetDirty(staticMesh.asset);
         if (staticMesh.asset.data == null || staticMesh.asset.data.Length == 0)
-            Debug.LogError($"Steam Audio: no walls exported for {scenePath}, Play will crash. Remove its Steam Audio Static Mesh object.");
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
-    }
-
-    static SteamAudioMaterial MaterialFor(GameObject root, MeshRenderer meshRenderer)
-    {
-        string names = (root.name + " " + meshRenderer.name + " " +
-                        (meshRenderer.sharedMaterial != null ? meshRenderer.sharedMaterial.name : "")).ToLowerInvariant();
-
-        //everything else is concrete, even the "Wood Floor": floors/walls lead to the outside of the map, sound must not pass
-        return Load(names.Contains("glass") ? "Glass" : "Concrete");
-    }
-
-    static SteamAudioMaterial Load(string material) =>
-        AssetDatabase.LoadAssetAtPath<SteamAudioMaterial>(MaterialsFolder + material + ".asset");
-
-    // false for objects that come from a nested prefab: that prefab sets them up itself
-    static bool OwnedBy(GameObject go) => !PrefabUtility.IsPartOfPrefabInstance(go);
-
-    static void EditPrefab(string path, System.Func<GameObject, bool> edit)
-    {
-        GameObject root = PrefabUtility.LoadPrefabContents(path);
-        try
-        {
-            if (edit(root))
-                PrefabUtility.SaveAsPrefabAsset(root, path);
-        }
-        finally
-        {
-            PrefabUtility.UnloadPrefabContents(root);
-        }
-    }
-
-    static List<string> FindPrefabs(params string[] folders)
-    {
-        List<string> paths = new List<string>();
-        foreach (string guid in AssetDatabase.FindAssets("t:Prefab", folders))
-            paths.Add(AssetDatabase.GUIDToAssetPath(guid));
-        paths.Sort();
-        return paths;
-    }
-
-    static SerializedData GetOrCreateData(string folder, string name)
-    {
-        EnsureFolder(folder);
-        string path = $"{folder}/{name}.asset";
-        SerializedData data = AssetDatabase.LoadAssetAtPath<SerializedData>(path);
-        if (data == null)
-        {
-            data = ScriptableObject.CreateInstance<SerializedData>();
-            AssetDatabase.CreateAsset(data, path);
-        }
-        return data;
-    }
-
-    static void EnsureFolder(string folder)
-    {
-        if (AssetDatabase.IsValidFolder(folder))
-            return;
-        string parent = Path.GetDirectoryName(folder).Replace('\\', '/');
-        EnsureFolder(parent);
-        AssetDatabase.CreateFolder(parent, Path.GetFileName(folder));
+            Debug.LogError($"Steam Audio: no walls exported for {scene.path}, Play will crash. Remove its Steam Audio Static Mesh object.");
     }
 }

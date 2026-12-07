@@ -190,10 +190,7 @@ namespace SteamAudio
                 distanceAttenuationInput == DistanceAttenuationInput.CurveDriven) &&
                 ((reflections && useDistanceCurveForReflections) || pathing))
             {
-                mAttenuationData.rolloffMode = mAudioSource.rolloffMode;
-                mAttenuationData.minDistance = mAudioSource.minDistance;
-                mAttenuationData.maxDistance = mAudioSource.maxDistance;
-                mAttenuationData.curve = mAudioSource.GetCustomCurve(AudioSourceCurveType.CustomRolloff);
+                RefreshAttenuationData();
 
                 mCurveAttenuationModel.type = DistanceAttenuationModelType.Callback;
                 mCurveAttenuationModel.callback = EvaluateDistanceCurve;
@@ -276,8 +273,49 @@ namespace SteamAudio
             }
         }
 
+        // PROJECT PATCH: the attenuation data was only read in Awake, but BroAudio reuses pooled AudioPlayers and
+        // sets each sound's rolloff/min/max distance on play: re-read it when a new clip plays
+        AudioClip mAttenuationClip = null;
+
+        void RefreshAttenuationData()
+        {
+            mAttenuationClip = mAudioSource.clip;
+            mAttenuationData.rolloffMode = mAudioSource.rolloffMode;
+            mAttenuationData.minDistance = mAudioSource.minDistance;
+            mAttenuationData.maxDistance = mAudioSource.maxDistance;
+            mAttenuationData.curve = mAudioSource.GetCustomCurve(AudioSourceCurveType.CustomRolloff);
+        }
+
+        // PROJECT PATCH: softer diffraction around corners than Steam Audio's default model (UTD). With it, sounds heard
+        // around a corner were far more muffled than in reality (no simulated reflections here to bring the highs back).
+        // Gain per band (low / mid / high) = 1 / (1 + loss * bend angle in radians): 90 degrees = -0.6 / -2.9 / -5.8 dB
+        static readonly float[] kDiffractionLoss = { 0.05f, 0.25f, 0.6f };
+        static DeviationCallback sDeviationCallback = null;
+        static IntPtr sDeviationModel = IntPtr.Zero;
+
+        [MonoPInvokeCallback(typeof(DeviationCallback))]
+        static float EvaluateDeviation(float angle, int band, IntPtr userData)
+        {
+            return 1.0f / (1.0f + kDiffractionLoss[Mathf.Clamp(band, 0, kDiffractionLoss.Length - 1)] * angle);
+        }
+
+        static IntPtr GetDeviationModel()
+        {
+            if (sDeviationModel == IntPtr.Zero) // allocated once, kept for the whole session (the native side reads it)
+            {
+                sDeviationCallback = EvaluateDeviation;
+                var model = new DeviationModel { type = DeviationModelType.Callback, callback = sDeviationCallback, userData = IntPtr.Zero };
+                sDeviationModel = Marshal.AllocHGlobal(Marshal.SizeOf<DeviationModel>());
+                Marshal.StructureToPtr(model, sDeviationModel, false);
+            }
+            return sDeviationModel;
+        }
+
         public void SetInputs(SimulationFlags flags)
         {
+            if (mAudioSource != null && mAudioSource.clip != mAttenuationClip && mCurveAttenuationModel.type == DistanceAttenuationModelType.Callback)
+                RefreshAttenuationData();
+
             var listener = SteamAudioManager.GetSteamAudioListener();
 
             var inputs = new SimulationInputs { };
@@ -323,6 +361,7 @@ namespace SteamAudio
             inputs.pathingOrder = mSettings.realTimeAmbisonicOrder;
             inputs.enableValidation = pathValidation ? Bool.True : Bool.False;
             inputs.findAlternatePaths = findAlternatePaths ? Bool.True : Bool.False;
+            inputs.deviationModel = GetDeviationModel(); // PROJECT PATCH, see GetDeviationModel
 
             if (reflectionsType == ReflectionsType.BakedStaticSource)
             {

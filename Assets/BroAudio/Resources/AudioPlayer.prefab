@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3448218596842431377}
   - component: {fileID: 6105327489893945761}
   - component: {fileID: 6538403814559405514}
+  - component: {fileID: 9216426822275200674}
   m_Layer: 0
   m_Name: AudioPlayer
   m_TagString: Untagged
@@ -174,8 +175,8 @@ MonoBehaviour:
   directivityValue: 1
   occlusion: 1
   occlusionInput: 0
-  occlusionType: 0
-  occlusionRadius: 1
+  occlusionType: 1
+  occlusionRadius: 0.5
   occlusionSamples: 16
   occlusionValue: 1
   transmission: 1
@@ -199,7 +200,7 @@ MonoBehaviour:
   hybridReverbDelay: 0
   applyHRTFToReflections: 0
   reflectionsMixLevel: 1
-  pathing: 0
+  pathing: 1
   pathingProbeBatch: {fileID: 0}
   pathValidation: 1
   findAlternatePaths: 1
@@ -224,6 +225,19 @@ MonoBehaviour:
   - 0
   - 0
   - 0
-  applyHRTFToPathing: 0
+  applyHRTFToPathing: 1
   pathingMixLevel: 1
   normalizePathingEQ: 0
+--- !u!114 &9216426822275200674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7453069254054606453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c96927a73c5cfc2a8fc80d5205c4cb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteamAudioPathingBinder
+  pathingGain: 0.8

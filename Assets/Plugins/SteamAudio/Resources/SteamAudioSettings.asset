@@ -28,7 +28,7 @@ MonoBehaviour:
   realTimeRays: 4096
   realTimeBounces: 4
   realTimeDuration: 1
-  realTimeAmbisonicOrder: 1
+  realTimeAmbisonicOrder: 2
   realTimeMaxSources: 32
   realTimeCPUCoresPercentage: 5
   realTimeIrradianceMinDistance: 1
@@ -41,10 +41,10 @@ MonoBehaviour:
   bakingCPUCoresPercentage: 50
   bakingIrradianceMinDistance: 1
   bakingVisibilitySamples: 4
-  bakingVisibilityRadius: 1
+  bakingVisibilityRadius: 0.25
   bakingVisibilityThreshold: 0.1
-  bakingVisibilityRange: 1000
-  bakingPathRange: 1000
+  bakingVisibilityRange: 50
+  bakingPathRange: 50
   bakedPathingCPUCoresPercentage: 50
   simulationUpdateInterval: 0.1
   reflectionEffectType: 0
