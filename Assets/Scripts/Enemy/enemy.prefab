@@ -185,7 +185,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2599462260979276117
 RectTransform:
   m_ObjectHideFlags: 0
@@ -364,7 +364,7 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 3666587694239493471}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -412,7 +412,6 @@ GameObject:
   - component: {fileID: 7900945700031159883}
   - component: {fileID: 6459915021856764591}
   - component: {fileID: 4611535094917764238}
-  - component: {fileID: 670956158219371166}
   - component: {fileID: 7676415683765142751}
   m_Layer: 7
   m_Name: enemy
@@ -430,7 +429,7 @@ Transform:
   m_GameObject: {fileID: 4121942676374554951}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -463,7 +462,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!195 &7900945700031159883
@@ -478,7 +477,7 @@ NavMeshAgent:
   m_Radius: 0.8
   m_Speed: 1.5
   m_Acceleration: 8
-  avoidancePriority: 50
+  avoidancePriority: 0
   m_AngularSpeed: 240
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
@@ -513,7 +512,7 @@ MonoBehaviour:
   suspiciousLoopFadeOutTime: 3
   aggroSound: {fileID: 11400000, guid: 5e13462d8ec74fbc8051a08cf055de2b, type: 2}
   lostSuspicionSound: {fileID: 11400000, guid: b5dcabacd3e44802bf072ad8aea8a1ed, type: 2}
-  viewDistance: 20
+  viewDistance: 12
   viewAngle: 90
   playerDetectMask:
     serializedVersion: 2
@@ -523,7 +522,7 @@ MonoBehaviour:
   timeToAggroAtMaxRange: 3
   aggroTimerInit: 3
   passiveMoveSpeed: 1
-  alertedMoveSpeed: 3
+  alertedMoveSpeed: 2
   staggerTime: 1.5
   stoppingDistance: 1.4
   personalSpaceDistance: 1.5
@@ -536,6 +535,8 @@ MonoBehaviour:
   keepWatch: 0
   watchRotationSpeed: 45
   watchTurnInterval: 4
+  blockHearingThroughClosedDoors: 1
+  hearingNavMeshSearchRadius: 1
 --- !u!114 &4611535094917764238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -551,25 +552,12 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 6242323353425928799}
-  collidersToToggle: []
+  realLights:
+  - {fileID: 7178472238589079188}
   triggersUIGlitch: 1
   glitchRadius: 15
   glitchOverRealObjects:
   - {fileID: 1089239426063594506}
---- !u!114 &670956158219371166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4121942676374554951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d1420bffd98de4478bbd184600cad80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeLight
-  eye: {fileID: 2786271665765526723, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
-  eyeLight: {fileID: 7178472238589079188}
 --- !u!82 &7676415683765142751
 AudioSource:
   m_ObjectHideFlags: 0
@@ -733,7 +721,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7337153452319529870}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -841,7 +829,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: de67b6b37682ae94da85aad94e57eeea, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -905,7 +893,7 @@ Light:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8912616575202165081}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}

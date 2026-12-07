@@ -34,6 +34,8 @@ public class enemyChase : MonoBehaviour
     [Tooltip("Played once when the enemy loses all aggro/suspicion and goes back to patrolling.")]
     [SerializeField] private SoundCue lostSuspicionSound;
     private AudioSource suspiciousLoopSource; //separate source, so the loop never gets cut off by the other sounds
+    private float suspiciousLoopVolume; //fade volume of the loop, before the door occlusion is applied
+    private SoundOcclusion soundOcclusion; //mutes this enemy's sounds while a closed door is between it and the player
     private bool wasAggro = false;
     private bool wasSuspicious = false;
 
@@ -132,6 +134,12 @@ public class enemyChase : MonoBehaviour
     private bool heardPlayer = false;
     private Vector3 lastHeardPlayerPosition;
 
+    [Header("Hearing")]
+    [Tooltip("Sound only reaches the enemy if there's a walkable route on the navmesh, so it can't hear through closed doors.")]
+    [SerializeField] private bool blockHearingThroughClosedDoors = true;
+    [Tooltip("How far the player/noise may be from the navmesh for the door check. Further away (e.g. mid-jump) = heard as usual.")]
+    [SerializeField] private float hearingNavMeshSearchRadius = 1f;
+
 
 
 
@@ -146,6 +154,9 @@ public class enemyChase : MonoBehaviour
         //first heard/last saw the player instead of tracking the player's live position through walls.
         //once it reaches that spot and calms down, it can hear the player again.
         if (keepsSuspiciousForABit || isAggro)
+            return;
+
+        if (!CanHear(playerTransform.position))
             return;
 
         heardPlayer = true;
@@ -163,8 +174,21 @@ public class enemyChase : MonoBehaviour
         if (isAggro)
             return;
 
+        if (!CanHear(noisePosition))
+            return;
+
         heardPlayer = true;
         lastHeardPlayerPosition = noisePosition;
+    }
+
+    //same rule as the player hearing the enemy (SoundOcclusion): sound travels along the navmesh,
+    //so it goes around walls but not through a closed door. noisePosition should be at floor height.
+    private bool CanHear(Vector3 noisePosition)
+    {
+        if (!blockHearingThroughClosedDoors)
+            return true;
+
+        return SoundPropagation.Check(transform.position, noisePosition, hearingNavMeshSearchRadius) != SoundRoute.Blocked;
     }
 
 
@@ -173,6 +197,7 @@ public class enemyChase : MonoBehaviour
     {
         TryKillPlayerAtCloseRange();
         PlayAlertSounds();
+        ApplySoundOcclusion();
 
         if (visionLight == null)
             return;
@@ -264,7 +289,7 @@ public class enemyChase : MonoBehaviour
         if (shouldPlay && !suspiciousLoopSource.isPlaying)
         {
             suspiciousLoopSound.Play(suspiciousLoopSource); //sets the clip, mixer group and pitch from the cue
-            suspiciousLoopSource.volume = 0f; //start silent, then fade in
+            suspiciousLoopVolume = 0f; //start silent, then fade in
         }
 
         if (!suspiciousLoopSource.isPlaying)
@@ -273,10 +298,22 @@ public class enemyChase : MonoBehaviour
         float targetVolume = shouldPlay ? fullVolume : 0f;
         float fadeTime = shouldPlay ? suspiciousLoopFadeInTime : suspiciousLoopFadeOutTime;
         float step = fullVolume / Mathf.Max(fadeTime, 0.01f) * Time.deltaTime;
-        suspiciousLoopSource.volume = Mathf.MoveTowards(suspiciousLoopSource.volume, targetVolume, step);
+        suspiciousLoopVolume = Mathf.MoveTowards(suspiciousLoopVolume, targetVolume, step);
 
-        if (!shouldPlay && suspiciousLoopSource.volume <= 0f)
+        if (!shouldPlay && suspiciousLoopVolume <= 0f)
             suspiciousLoopSource.Stop(); //fully faded out
+    }
+
+    //no sound through closed doors: scales both sources by the occlusion volume (0 behind a closed door)
+    //the alert source's volume also scales one shots that are already playing, so they cut out when a door closes
+    private void ApplySoundOcclusion()
+    {
+        float occlusion = soundOcclusion != null ? soundOcclusion.Volume : 1f;
+
+        if (alertAudioSource != null)
+            alertAudioSource.volume = occlusion;
+        if (suspiciousLoopSource != null)
+            suspiciousLoopSource.volume = suspiciousLoopVolume * occlusion;
     }
 
     //a second audio source with the same 3D settings as the alert source, used for the suspicious loop
@@ -398,6 +435,9 @@ public class enemyChase : MonoBehaviour
             alertAudioSource.maxDistance = 25f;
         }
         CreateSuspiciousLoopSource();
+
+        if (!TryGetComponent(out soundOcclusion))
+            soundOcclusion = gameObject.AddComponent<SoundOcclusion>();
 
 
 
