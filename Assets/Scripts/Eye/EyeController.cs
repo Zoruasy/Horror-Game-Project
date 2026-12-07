@@ -12,9 +12,10 @@ public class EyeController : MonoBehaviour
     [SerializeField] private float switchDuration = 3f;
 
     [Header("Vision Cooldown")]
-    [SerializeField] private float cooldownMultiplier = 2f; // cooldown = 2 x flash
+    [SerializeField] private float cooldownMultiplier = 2f;
 
     private bool visionActive;
+    public event Action<EyeController> OnVisionActivate;
 
     public bool EyeIn => visionActive ? !defaultEyeIn : defaultEyeIn;
     public bool VisionActive => visionActive;
@@ -40,10 +41,8 @@ public class EyeController : MonoBehaviour
         }
     }
 
-    // timer for real world vision
     private IEnumerator TemporarySwitch()
     {
-        // Vision Duration
         SetVision(true);
         VisionTimeLeft = SwitchDuration;
         while (VisionTimeLeft > 0f)
@@ -53,7 +52,6 @@ public class EyeController : MonoBehaviour
         }
         VisionTimeLeft = 0f;
 
-        // Vision Cooldown
         SetVision(false);
         IsOnCooldown = true;
         switchRoutine = null;
@@ -71,6 +69,8 @@ public class EyeController : MonoBehaviour
     private void SetVision(bool active)
     {
         visionActive = active;
+        if (active)
+            OnVisionActivate?.Invoke(this);
         Debug.Log("Eye is in: " + EyeIn);
         OnEyeToggled?.Invoke(EyeIn);
     }
