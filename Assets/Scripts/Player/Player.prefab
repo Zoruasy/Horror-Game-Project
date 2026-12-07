@@ -689,9 +689,9 @@ MonoBehaviour:
   player: {fileID: 1082238698148290200}
   detectionSphere: {fileID: 1496943566556254242}
   idleRadius: 0
-  walkingRadius: 10
+  walkingRadius: 6
   crouchingRadius: 0
-  sprintingRadius: 15
+  sprintingRadius: 10
   minLandingVelocity: 0
   landingRadius: 15
   landingNoiseDuration: 1
