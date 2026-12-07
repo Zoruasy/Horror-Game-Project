@@ -33,6 +33,8 @@ public class enemyChase : MonoBehaviour
     [Tooltip("Played once when the enemy loses all aggro/suspicion and goes back to patrolling.")]
     [SerializeField] private SoundID lostSuspicionSound;
     private IAudioPlayer suspiciousLoopPlayer;
+    private IAudioPlayer alertOneShotPlayer; //last one shot, so a closing door can cut it out too
+    private SoundOcclusion soundOcclusion; //mutes this enemy's sounds while a closed door is between it and the player
     private bool wasAggro = false;
     private bool wasSuspicious = false;
 
@@ -130,6 +132,12 @@ public class enemyChase : MonoBehaviour
     private bool heardPlayer = false;
     private Vector3 lastHeardPlayerPosition;
 
+    [Header("Hearing")]
+    [Tooltip("Sound only reaches the enemy if there's a walkable route on the navmesh, so it can't hear through closed doors.")]
+    [SerializeField] private bool blockHearingThroughClosedDoors = true;
+    [Tooltip("How far the player/noise may be from the navmesh for the door check. Further away (e.g. mid-jump) = heard as usual.")]
+    [SerializeField] private float hearingNavMeshSearchRadius = 1f;
+
 
 
 
@@ -144,6 +152,9 @@ public class enemyChase : MonoBehaviour
         //first heard/last saw the player instead of tracking the player's live position through walls.
         //once it reaches that spot and calms down, it can hear the player again.
         if (keepsSuspiciousForABit || isAggro)
+            return;
+
+        if (!CanHear(playerTransform.position))
             return;
 
         heardPlayer = true;
@@ -161,8 +172,21 @@ public class enemyChase : MonoBehaviour
         if (isAggro)
             return;
 
+        if (!CanHear(noisePosition))
+            return;
+
         heardPlayer = true;
         lastHeardPlayerPosition = noisePosition;
+    }
+
+    //same rule as the player hearing the enemy (SoundOcclusion): sound travels along the navmesh,
+    //so it goes around walls but not through a closed door. noisePosition should be at floor height.
+    private bool CanHear(Vector3 noisePosition)
+    {
+        if (!blockHearingThroughClosedDoors)
+            return true;
+
+        return SoundPropagation.Check(transform.position, noisePosition, hearingNavMeshSearchRadius) != SoundRoute.Blocked;
     }
 
 
@@ -171,6 +195,7 @@ public class enemyChase : MonoBehaviour
     {
         TryKillPlayerAtCloseRange();
         PlayAlertSounds();
+        ApplySoundOcclusion();
 
         if (visionLight == null)
             return;
@@ -245,7 +270,7 @@ public class enemyChase : MonoBehaviour
     //one shot, 3D and following the enemy (BroAudio picks the random clip / pitch set in the Library)
     private void PlayAlertSoundOnce(SoundID sound)
     {
-        BroAudio.Play(sound, transform);
+        alertOneShotPlayer = BroAudio.Play(sound, transform);
     }
 
     //fades the suspicious loop in while the enemy is suspicious/aggro, and slowly out when it calms down
@@ -262,6 +287,18 @@ public class enemyChase : MonoBehaviour
             suspiciousLoopPlayer.Stop(suspiciousLoopFadeOutTime);
             suspiciousLoopPlayer = null;
         }
+    }
+
+    //no sound through closed doors: scales the players' track volume by the occlusion volume (0 behind a closed door)
+    //(track volume is separate from BroAudio's fade volume, so the loop fades still work)
+    private void ApplySoundOcclusion()
+    {
+        float occlusion = soundOcclusion != null ? soundOcclusion.Volume : 1f;
+
+        if (alertOneShotPlayer != null && alertOneShotPlayer.IsActive)
+            alertOneShotPlayer.SetVolume(occlusion);
+        if (suspiciousLoopPlayer != null && suspiciousLoopPlayer.IsActive)
+            suspiciousLoopPlayer.SetVolume(occlusion);
     }
 
     //the loop follows this enemy, so it must not outlive it
@@ -354,6 +391,9 @@ public class enemyChase : MonoBehaviour
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshAgent.stoppingDistance = stoppingDistance; //set the stopping distance to the serialized value
 
+
+        if (!TryGetComponent(out soundOcclusion))
+            soundOcclusion = gameObject.AddComponent<SoundOcclusion>();
 
 
 

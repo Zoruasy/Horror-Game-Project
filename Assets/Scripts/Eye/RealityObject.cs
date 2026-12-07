@@ -14,7 +14,7 @@ public class RealityObject : MonoBehaviour
 
     [SerializeField] private RevealMode mode;
     [SerializeField] private Renderer[] realObjectRenderers; // the real visuals
-    [SerializeField] private Collider[] collidersToToggle; // for example hidden passage: walkable during flash
+    [SerializeField] private Light[] realLights; // the real lights (enemy lights)
 
     [Header("Glitch (when NOT in flash)")]
     [SerializeField] private bool triggersUIGlitch;
@@ -34,7 +34,7 @@ public class RealityObject : MonoBehaviour
         bool visible = mode == RevealMode.VisibleOnlyInFlash ? flash : !flash;
 
         foreach (var r in realObjectRenderers) if (r) r.enabled = visible;
-        foreach (var c in collidersToToggle) if (c) c.enabled = mode == RevealMode.VisibleOnlyInFlash ? flash : !flash;
+        foreach (var r in realLights) if (r) r.enabled = visible;
         if (flash) SetGlitch(0f);
     }
 
