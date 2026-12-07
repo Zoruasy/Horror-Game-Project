@@ -413,8 +413,6 @@ GameObject:
   - component: {fileID: 6459915021856764591}
   - component: {fileID: 4611535094917764238}
   - component: {fileID: 5755960205818371883}
-  - component: {fileID: 7569913852709750887}
-  - component: {fileID: 5197501416099568401}
   m_Layer: 7
   m_Name: enemy
   m_TagString: Enemy
@@ -588,52 +586,6 @@ MonoBehaviour:
     <DebugObject>k__BackingField: {fileID: 4121942676374554951}
   _overrideGroup: {fileID: 0}
   _positionMode: 1
-  _delay: 0
---- !u!114 &7569913852709750887
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4121942676374554951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 385ffc06106304cc3824d5bcf25a7037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: BroAudio::Ami.BroAudio.SoundSource
-  _onlyPlayOnce: 0
-  _playOnEnable: 0
-  _stopOnDisable: 0
-  _overrideFadeOut: -1
-  _sound:
-    _entity: {fileID: 0}
-    ID: 0
-    <DebugObject>k__BackingField: {fileID: 4121942676374554951}
-  _overrideGroup: {fileID: 0}
-  _positionMode: 0
-  _delay: 0
---- !u!114 &5197501416099568401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4121942676374554951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 385ffc06106304cc3824d5bcf25a7037, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: BroAudio::Ami.BroAudio.SoundSource
-  _onlyPlayOnce: 0
-  _playOnEnable: 0
-  _stopOnDisable: 0
-  _overrideFadeOut: -1
-  _sound:
-    _entity: {fileID: 0}
-    ID: 0
-    <DebugObject>k__BackingField: {fileID: 4121942676374554951}
-  _overrideGroup: {fileID: 0}
-  _positionMode: 0
   _delay: 0
 --- !u!1 &7337153452319529870
 GameObject:
