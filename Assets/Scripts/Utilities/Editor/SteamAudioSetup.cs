@@ -8,7 +8,8 @@ using UnityEngine;
 /// <summary>
 /// Steam Audio setup of the game, one menu per step (Tools/Steam Audio), so one part can be redone alone:
 /// 1. Setup Audio Player: every BroAudio sound plays on the pooled AudioPlayer, its Steam Audio Source settings
-///    (occlusion, transmission, pathing) apply to all sounds. Redo after changing them in SteamAudioSetup.cs
+///    (occlusion, transmission, pathing) apply to all sounds. Redo after changing them in SteamAudioSetup.cs.
+///    Also gives each 3D sound its hearing distance (SoundDistances)
 /// 2. Assign Materials: a Steam Audio Geometry + material on the walls of the room prefabs and on the door leaves
 ///    (fake objects excluded), and a Dynamic Object on each door leaf. See SteamAudioSetup.Geometry.cs
 /// 3. Export Geometry: the doors and the walls of each game scene to Steam Audio data. Needed after Assign Materials
@@ -42,7 +43,35 @@ public static partial class SteamAudioSetup
     });
 
     [MenuItem("Tools/Steam Audio/1. Setup Audio Player", priority = 20)]
-    static void SetupAudioPlayerMenu() => Run("Steam Audio Source of the AudioPlayer set up", SetupAudioPlayer);
+    static void SetupAudioPlayerMenu() => Run("Steam Audio Source of the AudioPlayer and sound distances set up", SetupAudioPlayer);
+
+    // BroAudio sound -> its distance setting (min/max distance, 1/r rolloff fading to 0 at max). A sound without one
+    // was heard up to 500 m (BroAudio default): across the whole map, and pathed by Steam Audio all that way
+    static readonly (string sound, string distance)[] SoundDistances =
+    {
+        ("Assets/BroAudio/AudioAssets/Enemy/EnemyAggro.asset", "Assets/SFX/Enemy/EnemyAggro_Spatial.asset"),                   // 2-60 m
+        ("Assets/BroAudio/AudioAssets/Enemy/EnemySuspiciousLoop.asset", "Assets/SFX/Enemy/EnemySuspiciousLoop_Spatial.asset"), // 1-20 m
+        ("Assets/BroAudio/AudioAssets/Enemy/EnemyLostSuspicion.asset", "Assets/SFX/Enemy/EnemyLostSuspicion_Spatial.asset"),   // 1-25 m
+        ("Assets/BroAudio/AudioAssets/Environment/LockedDoor.asset", "Assets/SFX/Environment/LockedDoor_Spatial.asset"),       // 1-30 m
+    };
+
+    // through Unity: BroAudio's library files must not be edited by hand (they break silently)
+    static void AssignSoundDistances()
+    {
+        foreach ((string soundPath, string distancePath) in SoundDistances)
+        {
+            ScriptableObject sound = AssetDatabase.LoadAssetAtPath<ScriptableObject>(soundPath);
+            ScriptableObject distance = AssetDatabase.LoadAssetAtPath<ScriptableObject>(distancePath);
+            SerializedProperty setting = sound != null ? new UnityEditor.SerializedObject(sound).FindProperty("<SpatialSetting>k__BackingField") : null;
+            if (setting == null || distance == null)
+            {
+                Debug.LogError($"Sound distances: {soundPath} or {distancePath} not found.");
+                continue;
+            }
+            setting.objectReferenceValue = distance;
+            setting.serializedObject.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
 
     [MenuItem("Tools/Steam Audio/2. Assign Materials", priority = 21)]
     static void AssignMaterialsMenu() =>
@@ -81,6 +110,11 @@ public static partial class SteamAudioSetup
             //distance were ignored and sounds were heard from anywhere. Curve Driven = the AudioSource curve BroAudio sets
             source.distanceAttenuation = true;
             source.distanceAttenuationInput = DistanceAttenuationInput.CurveDriven;
+            //real air dims the highs with distance (default Steam Audio model, ~-3 dB at 8 kHz over 20 m): a far sound
+            //kept all its highs and seemed close
+            source.airAbsorption = true;
+            //Nearest = the HRTF jumps between measured directions: moving sources "zipped" around the head
+            source.interpolation = HRTFInterpolation.Bilinear;
             source.occlusion = true;
             //Raycast = one ray, all or nothing: the sound cut off at once when a corner hid the source.
             //Volumetric treats the source as a sphere and occludes it gradually as walls cover it
@@ -107,6 +141,7 @@ public static partial class SteamAudioSetup
                 root.AddComponent<SteamAudioPathingBinder>();
             return true;
         });
+        AssignSoundDistances();
     }
 
     // saves the open scenes first (if the user wants), puts them back after

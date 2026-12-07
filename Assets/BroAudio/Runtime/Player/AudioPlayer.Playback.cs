@@ -25,6 +25,10 @@ namespace Ami.BroAudio.Runtime
         private event Action<IAudioPlayer> _onStart = null;
         private event Action<IAudioPlayer> _onPaused = null;
 
+        // PROJECT PATCH: what this player follows (BroAudio.Play(id, transform)), null if none. SteamAudioPathingBinder
+        // turns the sound like it (BroAudio only moves the player), for voice directivity (SoundDirectivity)
+        public Transform FollowTarget => _pref.HasFollowTarget(out Transform target) ? target : null;
+
         public int PlaybackStartingTime { get; private set; }
         public bool HasStartedPlaying => PlaybackStartingTime > 0;
         private bool IsPausedBeforeStart => _stopMode == StopMode.Pause && !HasStartedPlaying;

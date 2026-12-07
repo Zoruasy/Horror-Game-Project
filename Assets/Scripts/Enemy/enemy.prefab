@@ -377,6 +377,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8789581727772367481}
+  - component: {fileID: 5755960205818371883}
+  - component: {fileID: 7317245106283749121}
   m_Layer: 7
   m_Name: eyePoint
   m_TagString: Untagged
@@ -412,7 +414,6 @@ GameObject:
   - component: {fileID: 7900945700031159883}
   - component: {fileID: 6459915021856764591}
   - component: {fileID: 4611535094917764238}
-  - component: {fileID: 5755960205818371883}
   m_Layer: 7
   m_Name: enemy
   m_TagString: Enemy
@@ -572,7 +573,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4121942676374554951}
+  m_GameObject: {fileID: 1340636626485050311}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 385ffc06106304cc3824d5bcf25a7037, type: 3}
@@ -585,7 +586,7 @@ MonoBehaviour:
   _sound:
     _entity: {fileID: 11400000, guid: 844f24b29dfdf64e280c40512d18fd37, type: 2}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 4121942676374554951}
+    <DebugObject>k__BackingField: {fileID: 1340636626485050311}
   _overrideGroup: {fileID: 0}
   _positionMode: 1
   _delay: 0
@@ -896,3 +897,17 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &7317245106283749121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340636626485050311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64d1b8d437f1408a8d71840bffb4c581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundDirectivity
+  dipoleWeight: 0.3
+  dipolePower: 1

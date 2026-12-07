@@ -264,10 +264,12 @@ public class enemyChase : MonoBehaviour
         wasSuspicious = suspiciousNow;
     }
 
+    private Transform VoicePoint => eyePoint != null ? eyePoint : transform;
+
     //one shot, 3D and following the enemy (BroAudio picks the random clip / pitch set in the Library)
     private void PlayAlertSoundOnce(SoundID sound)
     {
-        BroAudio.Play(sound, transform);
+        BroAudio.Play(sound, VoicePoint);
     }
 
     //fades the suspicious loop in while the enemy is suspicious/aggro, and slowly out when it calms down
@@ -277,7 +279,7 @@ public class enemyChase : MonoBehaviour
 
         if (shouldPlay && !playing)
         {
-            suspiciousLoopPlayer = BroAudio.Play(suspiciousLoopSound, transform, suspiciousLoopFadeInTime);
+            suspiciousLoopPlayer = BroAudio.Play(suspiciousLoopSound, VoicePoint, suspiciousLoopFadeInTime);
         }
         else if (!shouldPlay && playing)
         {

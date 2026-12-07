@@ -1,3 +1,4 @@
+using Ami.BroAudio.Runtime;
 using SteamAudio;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -29,6 +30,7 @@ public class SteamAudioPathingBinder : MonoBehaviour
 
     SteamAudioSource source;
     AudioSource audioSource;
+    AudioPlayer player;
     float lastAudible;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -40,7 +42,11 @@ public class SteamAudioPathingBinder : MonoBehaviour
 
     static void OnSceneLoaded(UnityEngine.SceneManagement.Scene scene, LoadSceneMode mode) => searched = false;
 
-    void Awake() => source = GetComponent<SteamAudioSource>();
+    void Awake()
+    {
+        source = GetComponent<SteamAudioSource>();
+        player = GetComponent<AudioPlayer>();
+    }
 
     //not in OnEnable: Steam Audio's Awake must see pathing on (it builds the distance curve model then).
     //Update always runs before Steam Audio's LateUpdate reads it
@@ -78,6 +84,19 @@ public class SteamAudioPathingBinder : MonoBehaviour
         //busy, and the walls (committed only when it is idle) were never used: sounds went through all walls
         source.pathingProbeBatch = sceneBatch;
         source.pathing = sceneBatch != null && CanBeHeard();
+
+        //voices are louder in front of the enemy (SoundDirectivity on what the sound follows). BroAudio only moves the
+        //player to its target: turned here so Steam Audio knows which way the source faces
+        Transform target = player != null ? player.FollowTarget : null;
+        SoundDirectivity voice = target != null && target.TryGetComponent(out SoundDirectivity directivity) ? directivity : null;
+        if (target != null)
+            transform.rotation = target.rotation;
+        source.directivity = voice != null;
+        if (voice != null)
+        {
+            source.dipoleWeight = voice.dipoleWeight;
+            source.dipolePower = voice.dipolePower;
+        }
 
         //when the source is in view, Steam Audio pathing also renders the direct path: with the direct sound
         //it played twice as loud. Pathing only fills in what walls block (occlusionValue: 1 = in view, 0 = hidden)
