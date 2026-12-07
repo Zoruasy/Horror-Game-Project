@@ -302,10 +302,11 @@ namespace CharacterController
         public void FaceAttacker(Transform attacker)
         {
             if (GodMode.Protects(this)) return;
+            if (!HasWeapon) return;
 
             parryAllowedWhileLocked = true;
             parryQueued = false;
-            ShowParryPrompt(HasWeapon);
+            ShowParryPrompt(true);
             visionTurning.TurnTo(attacker.position, faceAttackerDuration);
         }
 

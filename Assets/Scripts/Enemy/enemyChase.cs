@@ -373,6 +373,8 @@ public class enemyChase : MonoBehaviour
 
     private void Start()
     {
+        findScenePlayer();
+
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshAgent.stoppingDistance = stoppingDistance; //set the stopping distance to the serialized value
 
@@ -731,6 +733,28 @@ public class enemyChase : MonoBehaviour
     bool isSeeingPlayer()
     {
         return countVisibleDetectionPoints() > 0;
+    }
+
+    //the references can be empty or point to the player prefab asset instead of the player in the scene
+    //(a prefab asset has no valid scene), so look up the real player in the scene in that case
+    private void findScenePlayer()
+    {
+        bool playerValid = player != null && player.gameObject.scene.IsValid();
+        bool controllerValid = firstPersonController != null && firstPersonController.gameObject.scene.IsValid();
+        if (playerValid && controllerValid)
+            return;
+
+        FirstPersonController scenePlayer = FindFirstObjectByType<FirstPersonController>();
+        if (scenePlayer == null)
+        {
+            Debug.LogWarning("No FirstPersonController found in the scene for the enemy to target.", this);
+            return;
+        }
+
+        if (!playerValid)
+            player = scenePlayer.transform;
+        if (!controllerValid)
+            firstPersonController = scenePlayer;
     }
 
     private Transform getDetectionPoints() //finds the DetectionPoints object on the current player
