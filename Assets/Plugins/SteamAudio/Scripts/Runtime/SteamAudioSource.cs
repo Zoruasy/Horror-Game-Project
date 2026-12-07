@@ -166,6 +166,23 @@ namespace SteamAudio
         GCHandle mThis;
         SteamAudioSettings mSettings = null;
 
+        // PROJECT PATCH: Steam Audio only simulates a source added to the simulator after the next simulator commit, and
+        // SteamAudioManager commits only when its simulation thread (pathing) is idle. Until then the source's outputs are
+        // the defaults (no occlusion, full transmission: heard through every wall) or those of its previous use (BroAudio
+        // reuses pooled AudioPlayers, last played somewhere else). So the source:
+        // - stays in the simulator while disabled (in BroAudio's pool): reused, it needs no new commit
+        // - is rendered silent (direct and pathing) until simulated where it is now
+        int mAddedAtCommit = -1; // SteamAudioManager.SimulatorCommitCount when added to the simulator, -1 = not added
+        bool mDirectSimulated = false;
+        bool mPathingInputsSent = false;
+        bool mPathingSimulated = false;
+        bool mPathingSuspended = false, mPathingBeforeDisable = false;
+
+        bool IsInSimulator => mAddedAtCommit >= 0 && SteamAudioManager.SimulatorCommitCount > mAddedAtCommit;
+        public bool IsSimulated => mDirectSimulated;
+        public float RenderedDirectMixLevel => mDirectSimulated ? directMixLevel : 0.0f;
+        public float RenderedPathingMixLevel => mPathingSimulated ? pathingMixLevel : 0.0f;
+
         private void Awake()
         {
             mSimulator = SteamAudioManager.Simulator;
@@ -209,6 +226,14 @@ namespace SteamAudio
 
         private void OnDestroy()
         {
+            // PROJECT PATCH: removed here, not in OnDisable (see mAddedAtCommit)
+            SteamAudioManager.RemoveSource(this);
+            if (mAddedAtCommit >= 0 && mSource != null && mSimulator != null && mSimulator.Get() != IntPtr.Zero) // not after ShutDown (quit)
+            {
+                mSource.RemoveFromSimulator(mSimulator);
+            }
+            mAddedAtCommit = -1;
+
             if (mAudioEngineSource != null)
             {
                 mAudioEngineSource.Destroy();
@@ -232,7 +257,20 @@ namespace SteamAudio
 
         private void OnEnable()
         {
-            mSource.AddToSimulator(mSimulator);
+            // PROJECT PATCH: added once (see mAddedAtCommit), and silent until simulated where it is now
+            if (mAddedAtCommit < 0)
+            {
+                mSource.AddToSimulator(mSimulator);
+                mAddedAtCommit = SteamAudioManager.SimulatorCommitCount;
+            }
+            mDirectSimulated = false;
+            mPathingInputsSent = false;
+            mPathingSimulated = false;
+            if (mPathingSuspended)
+            {
+                pathing = mPathingBeforeDisable;
+                mPathingSuspended = false;
+            }
             SteamAudioManager.AddSource(this);
 
             if (mAudioEngineSource != null)
@@ -243,8 +281,11 @@ namespace SteamAudio
 
         private void OnDisable()
         {
-            SteamAudioManager.RemoveSource(this);
-            mSource.RemoveFromSimulator(mSimulator);
+            // PROJECT PATCH: stays in the simulator and the manager (see mAddedAtCommit), but its pathing stops: the manager
+            // passes that to the simulation thread when it is idle. Back on when enabled again
+            mPathingBeforeDisable = pathing;
+            mPathingSuspended = true;
+            pathing = false;
         }
 
         private void Update()
@@ -412,6 +453,16 @@ namespace SteamAudio
                 inputs.directFlags = inputs.directFlags | DirectSimulationFlags.Occlusion;
             if (transmission)
                 inputs.directFlags = inputs.directFlags | DirectSimulationFlags.Transmission;
+            if (!isActiveAndEnabled)
+                inputs.directFlags = 0; // PROJECT PATCH: in the pool (still in the simulator, see mAddedAtCommit): nothing to compute
+
+            // PROJECT PATCH, see mAddedAtCommit: the pathing outputs are this source's once a pathing run with these inputs ends
+            if ((flags & SimulationFlags.Pathing) != 0)
+            {
+                mPathingInputsSent = IsInSimulator && (inputs.flags & SimulationFlags.Pathing) != 0;
+                if (!mPathingInputsSent)
+                    mPathingSimulated = false;
+            }
 
             mSource.SetInputs(flags, inputs);
         }
@@ -469,6 +520,16 @@ namespace SteamAudio
                 outputs.pathing.eqCoeffsMid = Mathf.Max(0.1f, outputs.pathing.eqCoeffsMid);
                 outputs.pathing.eqCoeffsHigh = Mathf.Max(0.1f, outputs.pathing.eqCoeffsHigh);
             }
+
+            // PROJECT PATCH, see mAddedAtCommit. Direct: the manager has just set this source's inputs (where it is now)
+            // and run the direct simulation. Rendered at once, not at the next Update
+            bool simulated = false;
+            if ((flags & SimulationFlags.Direct) != 0 && !mDirectSimulated && IsInSimulator)
+                simulated = mDirectSimulated = true;
+            if ((flags & SimulationFlags.Pathing) != 0 && !mPathingSimulated && mPathingInputsSent)
+                simulated = mPathingSimulated = true;
+            if (simulated && isActiveAndEnabled && mAudioEngineSource != null)
+                mAudioEngineSource.UpdateParameters(this);
         }
 
         void InitializeDeformedSphereMesh(int nPhi, int nTheta)

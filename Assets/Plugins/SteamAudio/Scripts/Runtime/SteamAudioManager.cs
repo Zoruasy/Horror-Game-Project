@@ -81,6 +81,13 @@ namespace SteamAudio
         bool mSimulationCompleted = false;
         float mSimulationUpdateTimeElapsed = 0.0f;
         bool mSceneCommitRequired = false;
+
+        // PROJECT PATCH: walls added to the scene (static mesh loaded) only block sound once committed, and sources added
+        // to the simulator are only simulated once committed. Both wait for the simulation thread (pathing) to be idle:
+        // SteamAudioStaticMesh.IsInScene and SteamAudioSource (rendered silent until simulated) count the commits
+        public static int SceneCommitCount { get; private set; }
+        public static int SimulatorCommitCount { get; private set; }
+        float mNextListenerSearch = 0.0f; // PROJECT PATCH, see LateUpdate
         Camera mMainCamera;
 
         static SteamAudioManager sSingleton = null;
@@ -540,16 +547,27 @@ namespace SteamAudio
             if (mCurrentScene == null || mSimulator == null)
                 return;
 
+            // PROJECT PATCH: the listener was only looked for when a scene loads. Disabled or replaced after (player
+            // disabled, respawned), Steam Audio kept using it, or the world origin: occlusion seen from the wrong place
+            if (SteamAudioSettings.Singleton.audioEngine == AudioEngineType.Unity && Time.unscaledTime >= mNextListenerSearch &&
+                (mListener == null || !mListener.TryGetComponent(out AudioListener audioListener) || !audioListener.isActiveAndEnabled))
+            {
+                NotifyAudioListenerChanged();
+                mNextListenerSearch = Time.unscaledTime + 0.5f; // a scene search: not every frame while there is none
+            }
+
             if (mSimulationThread.ThreadState == ThreadState.WaitSleepJoin)
             {
                 if (mSceneCommitRequired)
                 {
                     mCurrentScene.Commit();
                     mSceneCommitRequired = false;
+                    SceneCommitCount++; // PROJECT PATCH, see SceneCommitCount
                 }
 
                 mSimulator.SetScene(mCurrentScene);
                 mSimulator.Commit();
+                SimulatorCommitCount++; // PROJECT PATCH, see SimulatorCommitCount
             }
 
             var sharedInputs = new SimulationSharedInputs { };

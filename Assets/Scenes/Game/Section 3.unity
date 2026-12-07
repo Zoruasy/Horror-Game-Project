@@ -6457,14 +6457,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashCooldownUI
   eye: {fileID: 1517427507}
-  slider: {fileID: 256166914}
-  fillImage: {fileID: 1286701280}
-  timerText: {fileID: 1505313320}
   flashOverlayImage: {fileID: 0}
-  flashColor: {r: 0, g: 1, b: 1, a: 1}
-  cooldownColor: {r: 1, g: 0, b: 0, a: 1}
-  readyColor: {r: 0, g: 1, b: 0, a: 1}
   flashOverlayColor: {r: 0, g: 0, b: 0, a: 0}
+  hudParts: []
+  minOffset: -50
+  maxOffset: 50
+  minGlitchInterval: 0.03
+  maxGlitchInterval: 0.12
 --- !u!43 &160312157
 Mesh:
   m_ObjectHideFlags: 0

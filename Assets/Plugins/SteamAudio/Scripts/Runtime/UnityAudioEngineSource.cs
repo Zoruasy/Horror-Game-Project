@@ -81,11 +81,11 @@ namespace SteamAudio
             mAudioSource.SetSpatializerFloat(index++, source.transmissionLow);
             mAudioSource.SetSpatializerFloat(index++, source.transmissionMid);
             mAudioSource.SetSpatializerFloat(index++, source.transmissionHigh);
-            mAudioSource.SetSpatializerFloat(index++, source.directMixLevel);
+            mAudioSource.SetSpatializerFloat(index++, source.RenderedDirectMixLevel); // PROJECT PATCH, see SteamAudioSource.mAddedAtCommit
             mAudioSource.SetSpatializerFloat(index++, (source.applyHRTFToReflections) ? 1.0f : 0.0f);
             mAudioSource.SetSpatializerFloat(index++, source.reflectionsMixLevel);
             mAudioSource.SetSpatializerFloat(index++, (source.applyHRTFToPathing) ? 1.0f : 0.0f);
-            mAudioSource.SetSpatializerFloat(index++, source.pathingMixLevel);
+            mAudioSource.SetSpatializerFloat(index++, source.RenderedPathingMixLevel); // PROJECT PATCH, see SteamAudioSource.mAddedAtCommit
             index++; // Skip 2 deprecated params.
             index++;
             mAudioSource.SetSpatializerFloat(index++, (source.directBinaural) ? 1.0f : 0.0f);
