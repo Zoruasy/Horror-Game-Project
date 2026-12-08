@@ -691,9 +691,9 @@ MonoBehaviour:
   idleRadius: 0
   walkingRadius: 6
   crouchingRadius: 0
-  sprintingRadius: 10
+  sprintingRadius: 9
   minLandingVelocity: 0
-  landingRadius: 15
+  landingRadius: 9
   landingNoiseDuration: 1
   enemyMask:
     serializedVersion: 2

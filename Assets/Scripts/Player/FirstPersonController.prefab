@@ -363,6 +363,8 @@ MonoBehaviour:
   standingCharacterControllerHeight: 1.8
   standingCharacterControllerCenter: {x: 0, y: 0.9, z: 0}
   targetCameraY: 0
+  detectionPoints: {fileID: 0}
+  crouchDetectionPointsHeightMultiplier: 0.35
   currentLedgeCooldown: 0
   ledgeLayer:
     serializedVersion: 2
