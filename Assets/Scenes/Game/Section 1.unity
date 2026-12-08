@@ -330,6 +330,7 @@ Transform:
   - {fileID: 735821116}
   - {fileID: 937275528}
   - {fileID: 2065696436}
+  - {fileID: 1852743973}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &11972524
@@ -1230,7 +1231,7 @@ PrefabInstance:
       objectReference: {fileID: 1860999022}
     - target: {fileID: 2901822663034249144, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 463
+      value: 469
       objectReference: {fileID: 0}
     - target: {fileID: 3005929068522577713, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -1290,7 +1291,7 @@ PrefabInstance:
       objectReference: {fileID: 1235091077}
     - target: {fileID: 4496053567861886087, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 200
+      value: 206
       objectReference: {fileID: 0}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -1298,7 +1299,7 @@ PrefabInstance:
       objectReference: {fileID: 1146696022}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 123
+      value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 4587557596473791736, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -2688,6 +2689,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5551368274654980849, guid: bbdffec9273cddc4298d16697173d766, type: 3}
   m_PrefabInstance: {fileID: 41196563}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &42782223
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 42782224}
+  - component: {fileID: 42782226}
+  - component: {fileID: 42782225}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &42782224
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42782223}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13.03227, y: 4.519837, z: -15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1595918470}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &42782225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42782223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 3246313585081202464, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &42782226
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42782223}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 18.06454, y: 3.0603266, z: 10.099998}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!43 &60009721
 Mesh:
   m_ObjectHideFlags: 0
@@ -4802,7 +4871,7 @@ PrefabInstance:
       objectReference: {fileID: 425743954}
     - target: {fileID: 3565976098609164105, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_VersionIndex
-      value: 359
+      value: 362
       objectReference: {fileID: 0}
     - target: {fileID: 5176148497414059998, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4858,7 +4927,7 @@ PrefabInstance:
       objectReference: {fileID: 702575378}
     - target: {fileID: 7703589840726000023, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_VersionIndex
-      value: 337
+      value: 340
       objectReference: {fileID: 0}
     - target: {fileID: 7883467890471784729, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_Mesh
@@ -4866,7 +4935,7 @@ PrefabInstance:
       objectReference: {fileID: 1924391980}
     - target: {fileID: 7883467890471784729, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_VersionIndex
-      value: 614
+      value: 617
       objectReference: {fileID: 0}
     - target: {fileID: 8038810527909482873, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_Mesh
@@ -5095,7 +5164,7 @@ PrefabInstance:
       objectReference: {fileID: 1501315971}
     - target: {fileID: 3565976098609164105, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_VersionIndex
-      value: 405
+      value: 408
       objectReference: {fileID: 0}
     - target: {fileID: 4326632244669919368, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_Mesh
@@ -5103,7 +5172,7 @@ PrefabInstance:
       objectReference: {fileID: 214127023}
     - target: {fileID: 4326632244669919368, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_VersionIndex
-      value: 411
+      value: 414
       objectReference: {fileID: 0}
     - target: {fileID: 4900395561576864533, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_UnmodifiedMeshVersion
@@ -5163,7 +5232,7 @@ PrefabInstance:
       objectReference: {fileID: 1333528556}
     - target: {fileID: 7883467890471784729, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_VersionIndex
-      value: 579
+      value: 582
       objectReference: {fileID: 0}
     - target: {fileID: 8018335635227108030, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_Mesh
@@ -5215,6 +5284,7 @@ Transform:
   - {fileID: 1296279357}
   - {fileID: 990377731}
   - {fileID: 1636055614}
+  - {fileID: 1378219794}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &180693218
@@ -11316,7 +11386,7 @@ PrefabInstance:
       objectReference: {fileID: 1483790944}
     - target: {fileID: 2901822663034249144, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 463
+      value: 469
       objectReference: {fileID: 0}
     - target: {fileID: 3005929068522577713, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -11380,7 +11450,7 @@ PrefabInstance:
       objectReference: {fileID: 428045563}
     - target: {fileID: 4496053567861886087, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 200
+      value: 206
       objectReference: {fileID: 0}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -11388,7 +11458,7 @@ PrefabInstance:
       objectReference: {fileID: 1112873319}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 123
+      value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 4587557596473791736, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -14370,6 +14440,7 @@ Transform:
   - {fileID: 818084963}
   - {fileID: 376467132}
   - {fileID: 1727076059}
+  - {fileID: 1678825916}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &526299548
@@ -15443,6 +15514,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1046181321054090117, guid: abd83924ed7dc9c43aaedfefca48b14e, type: 3}
   m_PrefabInstance: {fileID: 540714815}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &542884602
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 542884603}
+  - component: {fileID: 542884605}
+  - component: {fileID: 542884604}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &542884603
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542884602}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.08121014, y: 1.5250001, z: 0.79541004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1180901707}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &542884604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542884602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2423857444878229043, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &542884605
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542884602}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 16.099998, y: 3.0500002, z: 2.1000001}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &548594963
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16011,7 +16150,7 @@ PrefabInstance:
       objectReference: {fileID: 508275570}
     - target: {fileID: 1680933464167982078, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 259
       objectReference: {fileID: 0}
     - target: {fileID: 1789217583446927147, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -16031,7 +16170,7 @@ PrefabInstance:
       objectReference: {fileID: 1736031441}
     - target: {fileID: 3897943577388624697, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 380
+      value: 386
       objectReference: {fileID: 0}
     - target: {fileID: 6040577424700004287, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -16047,7 +16186,7 @@ PrefabInstance:
       objectReference: {fileID: 172938373}
     - target: {fileID: 7638974756580398441, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 635
+      value: 641
       objectReference: {fileID: 0}
     - target: {fileID: 7893690239563744743, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -16055,7 +16194,7 @@ PrefabInstance:
       objectReference: {fileID: 224745086}
     - target: {fileID: 7893690239563744743, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 358
+      value: 364
       objectReference: {fileID: 0}
     - target: {fileID: 8460231034604700859, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -20834,6 +20973,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5551368274654980849, guid: bbdffec9273cddc4298d16697173d766, type: 3}
   m_PrefabInstance: {fileID: 723998564}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &724394162
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 724394163}
+  - component: {fileID: 724394165}
+  - component: {fileID: 724394164}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &724394163
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724394162}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1122044851}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &724394164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724394162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &724394165
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724394162}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 4, z: 0.099998474}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &725806902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25527,7 +25734,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8798411234672593318, guid: 867b66817720e194cb5d4444c013236b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2146182045}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 867b66817720e194cb5d4444c013236b, type: 3}
 --- !u!4 &818084963 stripped
@@ -27176,6 +27386,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2999091277816871013, guid: 4c10d2b4f66a39d4aaed1465f2da64ca, type: 3}
   m_PrefabInstance: {fileID: 866950544}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &881925316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 881925317}
+  - component: {fileID: 881925319}
+  - component: {fileID: 881925318}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &881925317
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881925316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -28.703009, y: 1.5, z: 8.412979}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1835688552}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &881925318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881925316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &881925319
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881925316}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.1000023, y: 3, z: 6.0999985}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &883085363
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31204,7 +31482,7 @@ PrefabInstance:
       objectReference: {fileID: 1988564666}
     - target: {fileID: 3565976098609164105, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_VersionIndex
-      value: 350
+      value: 353
       objectReference: {fileID: 0}
     - target: {fileID: 5176148497414059998, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_LocalPosition.x
@@ -31260,7 +31538,7 @@ PrefabInstance:
       objectReference: {fileID: 130770874}
     - target: {fileID: 7703589840726000023, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_VersionIndex
-      value: 328
+      value: 331
       objectReference: {fileID: 0}
     - target: {fileID: 7883467890471784729, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_Mesh
@@ -31268,7 +31546,7 @@ PrefabInstance:
       objectReference: {fileID: 745480715}
     - target: {fileID: 7883467890471784729, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_VersionIndex
-      value: 602
+      value: 605
       objectReference: {fileID: 0}
     - target: {fileID: 8038810527909482873, guid: 348987565a463b54283f88ae447f6c52, type: 3}
       propertyPath: m_Mesh
@@ -31467,6 +31745,74 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1052108206
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1052108207}
+  - component: {fileID: 1052108209}
+  - component: {fileID: 1052108208}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1052108207
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052108206}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.5870094, y: -0.24935293, z: 2.9995003}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1713242378}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1052108208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052108206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1052108209
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052108206}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6.0999985, y: 3.0478544, z: 6.1000004}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1055288830
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34323,7 +34669,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8798411234672593318, guid: 867b66817720e194cb5d4444c013236b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 724394163}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 867b66817720e194cb5d4444c013236b, type: 3}
 --- !u!4 &1122044851 stripped
@@ -34331,6 +34680,74 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8798411234672593318, guid: 867b66817720e194cb5d4444c013236b, type: 3}
   m_PrefabInstance: {fileID: 1122044850}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1122240028
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1122240029}
+  - component: {fileID: 1122240031}
+  - component: {fileID: 1122240030}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1122240029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122240028}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.9995003, y: 0.52127004, z: -0.023299694}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1563869644}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1122240030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122240028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2423857444878229043, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1122240031
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1122240028}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.1000004, y: 3.0500007, z: 6.05}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!43 &1125515173
 Mesh:
   m_ObjectHideFlags: 0
@@ -34732,6 +35149,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1141112960}
   m_CullTransparentMesh: 1
+--- !u!1 &1144990293
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1144990295}
+  - component: {fileID: 1144990294}
+  m_Layer: 0
+  m_Name: Steam Audio Static Mesh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1144990294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144990293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8173b2a8dbe2d2d48995bb2ba9a49ff1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioStaticMesh
+  asset: {fileID: 11400000, guid: bd6158d1e8ac70c7bb8962dba5a827ce, type: 2}
+  sceneNameWhenExported: Section 1
+--- !u!4 &1144990295
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1144990293}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1146696022
 Mesh:
   m_ObjectHideFlags: 0
@@ -34993,12 +35456,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashCooldownUI
   eye: {fileID: 1396051163}
-  slider: {fileID: 1307164419}
-  fillImage: {fileID: 1891606165}
-  timerText: {fileID: 684107425}
-  flashColor: {r: 0, g: 1, b: 1, a: 1}
-  cooldownColor: {r: 1, g: 0, b: 0, a: 1}
-  readyColor: {r: 0, g: 1, b: 0, a: 1}
+  flashOverlayImage: {fileID: 0}
+  flashOverlayColor: {r: 0, g: 0, b: 0, a: 0}
+  hudParts: []
+  minOffset: -50
+  maxOffset: 50
+  minGlitchInterval: 0.03
+  maxGlitchInterval: 0.12
 --- !u!1 &1164629713
 GameObject:
   m_ObjectHideFlags: 0
@@ -35081,7 +35545,7 @@ PrefabInstance:
       objectReference: {fileID: 162778584}
     - target: {fileID: 1680933464167982078, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 253
+      value: 259
       objectReference: {fileID: 0}
     - target: {fileID: 1789217583446927147, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -35101,7 +35565,23 @@ PrefabInstance:
       objectReference: {fileID: 1811979745}
     - target: {fileID: 3897943577388624697, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 380
+      value: 386
+      objectReference: {fileID: 0}
+    - target: {fileID: 5307582369023327436, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: openSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1958451878}
+    - target: {fileID: 5307582369023327436, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: closeSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1958451878}
+    - target: {fileID: 5307582369023327436, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: lockedSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1958451878}
+    - target: {fileID: 5456688253029627800, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6040577424700004287, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -35114,10 +35594,10 @@ PrefabInstance:
     - target: {fileID: 7638974756580398441, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 2144277230}
+      objectReference: {fileID: 1173717738}
     - target: {fileID: 7638974756580398441, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 635
+      value: 641
       objectReference: {fileID: 0}
     - target: {fileID: 7893690239563744743, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -35125,7 +35605,7 @@ PrefabInstance:
       objectReference: {fileID: 1480175010}
     - target: {fileID: 7893690239563744743, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_VersionIndex
-      value: 358
+      value: 364
       objectReference: {fileID: 0}
     - target: {fileID: 8460231034604700859, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
       propertyPath: m_Mesh
@@ -35620,6 +36100,184 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3131626112423870112, guid: d3996419fc3d59740a872eeeb152bf4b, type: 3}
   m_PrefabInstance: {fileID: 1170360699}
   m_PrefabAsset: {fileID: 0}
+--- !u!43 &1173717738
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-7050
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 78
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 36
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 1, y: 1.5, z: 0.05}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 0000010002000100030002000400050006000500070006000000020008000200090008000a0006000b00060007000b0002000600090006000a0009000c000d000e000d000f000e001000110012001100130012000c0014000d00140015000d001600170011001700130011000d0015001100150016001100180019001a0019001b001a001c001d001e001d001f001e00200021002200210023002200
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 36
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1728
+    _typelessdata: 000080bf0000003fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf0000803f0000003f000080bf0000c0bfcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf0000803f0000c0bf666666bf0000003fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf6666663f0000003f666666bf0000c0bfcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf6666663f0000c0bf6666663f0000c0bfcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf666666bf0000c0bf0000803f0000c0bfcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf000080bf0000c0bf6666663f0000003fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf666666bf0000003f0000803f0000003fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf000080bf0000003f000080bf0000c03fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf0000803f0000c03f666666bf0000c03fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf6666663f0000c03f6666663f0000c03fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf666666bf0000c03f0000803f0000c03fcdcc4c3d00000000000000000000803f000080bf0000000000000000000080bf000080bf0000c03f000080bf0000003fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf000080bf0000003f666666bf0000003fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf666666bf0000003f000080bf0000c0bfcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf000080bf0000c0bf666666bf0000c0bfcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf666666bf0000c0bf6666663f0000c0bfcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf6666663f0000c0bf6666663f0000003fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf6666663f0000003f0000803f0000c0bfcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf0000803f0000c0bf0000803f0000003fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf0000803f0000003f000080bf0000c03fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf000080bf0000c03f666666bf0000c03fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf666666bf0000c03f6666663f0000c03fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf6666663f0000c03f0000803f0000c03fcdcc4cbd0000000000000000000080bf0000803f0000000000000000000080bf0000803f0000c03f6666663f0000003fcdcc4c3d00000000000080bf00000000000080bf0000000000000000000080bf666666bfcdcc4c3d666666bf0000003fcdcc4c3d00000000000080bf00000000000080bf0000000000000000000080bf6666663fcdcc4c3d6666663f0000003fcdcc4cbd00000000000080bf00000000000080bf0000000000000000000080bf666666bfcdcc4cbd666666bf0000003fcdcc4cbd00000000000080bf00000000000080bf0000000000000000000080bf6666663fcdcc4cbd6666663f0000c0bfcdcc4cbd000080bf00000000000000000000000000000000000080bf000080bfcdcc4c3d0000c0bf6666663f0000c0bfcdcc4c3d000080bf00000000000000000000000000000000000080bf000080bfcdcc4cbd0000c0bf6666663f0000003fcdcc4cbd000080bf00000000000000000000000000000000000080bf000080bfcdcc4c3d0000003f6666663f0000003fcdcc4c3d000080bf00000000000000000000000000000000000080bf000080bfcdcc4cbd0000003f666666bf0000c0bfcdcc4c3d0000803f000000000000000000000000000000000000803f000080bfcdcc4c3d0000c0bf666666bf0000c0bfcdcc4cbd0000803f000000000000000000000000000000000000803f000080bfcdcc4cbd0000c0bf666666bf0000003fcdcc4c3d0000803f000000000000000000000000000000000000803f000080bfcdcc4c3d0000003f666666bf0000003fcdcc4cbd0000803f000000000000000000000000000000000000803f000080bfcdcc4cbd0000003f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 1, y: 1.5, z: 0.05}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
 --- !u!1001 &1180326667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36080,6 +36738,7 @@ Transform:
   - {fileID: 172384152}
   - {fileID: 1778902682}
   - {fileID: 1138514673}
+  - {fileID: 542884603}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1182903190
@@ -38825,7 +39484,7 @@ PrefabInstance:
       objectReference: {fileID: 1125515173}
     - target: {fileID: 2901822663034249144, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 463
+      value: 469
       objectReference: {fileID: 0}
     - target: {fileID: 3005929068522577713, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -38885,7 +39544,7 @@ PrefabInstance:
       objectReference: {fileID: 996432217}
     - target: {fileID: 4496053567861886087, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 200
+      value: 206
       objectReference: {fileID: 0}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -38893,7 +39552,7 @@ PrefabInstance:
       objectReference: {fileID: 646173333}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 123
+      value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 4587557596473791736, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -40126,10 +40785,6 @@ PrefabInstance:
       value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
-      propertyPath: attackGruntSound
-      value: 
-      objectReference: {fileID: 11400000, guid: 07ff7940c12048aabe44cdfed73db4c8, type: 2}
-    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: backstabThreshold
       value: 0.1
       objectReference: {fileID: 0}
@@ -40138,17 +40793,9 @@ PrefabInstance:
       value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
-      propertyPath: clothesRufflingSound
-      value: 
-      objectReference: {fileID: 11400000, guid: af9e2fa63704470cb187be1a4bebd54b, type: 2}
-    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: standingCameraHeight
       value: 1.5
       objectReference: {fileID: 0}
-    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
-      propertyPath: successfulParrySound
-      value: 
-      objectReference: {fileID: 11400000, guid: 6b6c12467a17418d9c5cacc87658c0b9, type: 2}
     - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: WeaponAvailableUIText
       value: 
@@ -40165,6 +40812,18 @@ PrefabInstance:
       propertyPath: crouchingCharacterControllerHeight
       value: 0.75
       objectReference: {fileID: 0}
+    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
+      propertyPath: attackGruntSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1337785024}
+    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
+      propertyPath: clothesRufflingSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1337785024}
+    - target: {fileID: 9156347144040445544, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
+      propertyPath: successfulParrySound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 1337785024}
     - target: {fileID: 9156347144040445546, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -39.524254
@@ -40908,6 +41567,74 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1362597652}
   m_CullTransparentMesh: 1
+--- !u!1 &1378219793
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1378219794}
+  - component: {fileID: 1378219796}
+  - component: {fileID: 1378219795}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1378219794
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378219793}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.19877052, y: 1, z: -3.0019207}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 180140415}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1378219795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378219793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1378219796
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1378219793}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.1000004, y: 4, z: 2.5499992}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1380575116
 GameObject:
   m_ObjectHideFlags: 0
@@ -42125,6 +42852,142 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1423287451
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1423287452}
+  - component: {fileID: 1423287454}
+  - component: {fileID: 1423287453}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1423287452
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423287451}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.0000001, y: 4.0715003, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1442569313}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1423287453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423287451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2423857444878229043, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1423287454
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1423287451}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.1000051, y: 9.857, z: 42.1}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1426284066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1426284067}
+  - component: {fileID: 1426284069}
+  - component: {fileID: 1426284068}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1426284067
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426284066}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5, y: 4.525, z: -21.976252}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1945520003}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1426284068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426284066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2423857444878229043, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1426284069
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1426284066}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10.1, y: 3.0500002, z: 4.0525017}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!43 &1433772052
 Mesh:
   m_ObjectHideFlags: 0
@@ -42803,6 +43666,7 @@ Transform:
   - {fileID: 1745210819}
   - {fileID: 1166274027}
   - {fileID: 4311804295472175169}
+  - {fileID: 1423287452}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1452180352
@@ -45172,6 +46036,7 @@ Transform:
   - {fileID: 1246406350}
   - {fileID: 2141368044}
   - {fileID: 1224590230}
+  - {fileID: 1122240029}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1572772891
@@ -46004,7 +46869,7 @@ PrefabInstance:
       objectReference: {fileID: 1062233350}
     - target: {fileID: 5119218843213711847, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_VersionIndex
-      value: 400
+      value: 403
       objectReference: {fileID: 0}
     - target: {fileID: 5795194029515639054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
@@ -46012,7 +46877,7 @@ PrefabInstance:
       objectReference: {fileID: 1039592123}
     - target: {fileID: 5795194029515639054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_VersionIndex
-      value: 57
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6036365669583029996, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
@@ -46267,6 +47132,7 @@ Transform:
   - {fileID: 1206290988}
   - {fileID: 1033567631}
   - {fileID: 649209665}
+  - {fileID: 42782224}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1600739130
@@ -47740,6 +48606,74 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1678825915
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1678825916}
+  - component: {fileID: 1678825918}
+  - component: {fileID: 1678825917}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1678825916
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678825915}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.22377062, y: 1, z: 4.4730797}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 525918124}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1678825917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678825915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1678825918
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678825915}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3.0500002, y: 4, z: 2.6000004}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1698316263
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48055,6 +48989,7 @@ Transform:
   - {fileID: 713052850}
   - {fileID: 731744034}
   - {fileID: 226582492}
+  - {fileID: 1052108207}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1714453268
@@ -51043,6 +51978,7 @@ Transform:
   - {fileID: 646153175}
   - {fileID: 2138557047}
   - {fileID: 1452180353}
+  - {fileID: 881925317}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1839318998
@@ -51367,6 +52303,74 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1727076053}
   m_SourcePrefab: {fileID: 100100000, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
+--- !u!1 &1852743972
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1852743973}
+  - component: {fileID: 1852743975}
+  - component: {fileID: 1852743974}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1852743973
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852743972}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.4994907, y: -0.8037, z: -2.8906898}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2899424}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1852743974
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852743972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &1852743975
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852743972}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1000004, y: 1.0500002, z: 5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1853137407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -52844,7 +53848,7 @@ PrefabInstance:
       objectReference: {fileID: 511743982}
     - target: {fileID: 2901822663034249144, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 463
+      value: 469
       objectReference: {fileID: 0}
     - target: {fileID: 3005929068522577713, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -52908,7 +53912,7 @@ PrefabInstance:
       objectReference: {fileID: 953102244}
     - target: {fileID: 4496053567861886087, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 200
+      value: 206
       objectReference: {fileID: 0}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -52916,7 +53920,7 @@ PrefabInstance:
       objectReference: {fileID: 350037175}
     - target: {fileID: 4549458607557992273, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_VersionIndex
-      value: 123
+      value: 129
       objectReference: {fileID: 0}
     - target: {fileID: 4587557596473791736, guid: 29fec14daad9e2e49bda2b51a0fde4fc, type: 3}
       propertyPath: m_Mesh
@@ -54374,6 +55378,7 @@ Transform:
   - {fileID: 2141344535}
   - {fileID: 129443956}
   - {fileID: 348389219}
+  - {fileID: 1426284067}
   m_Father: {fileID: 1961273135}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1952554314
@@ -54446,7 +55451,7 @@ PrefabInstance:
       objectReference: {fileID: 1356849023}
     - target: {fileID: 5119218843213711847, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_VersionIndex
-      value: 400
+      value: 403
       objectReference: {fileID: 0}
     - target: {fileID: 5795194029515639054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
@@ -54454,7 +55459,7 @@ PrefabInstance:
       objectReference: {fileID: 1349631877}
     - target: {fileID: 5795194029515639054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_VersionIndex
-      value: 57
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 6036365669583029996, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
@@ -54494,6 +55499,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9951bfbeeffcc63549b4a8b499ee0524, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Door
+--- !u!1 &1958451878 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6380271818770101149, guid: d2393b5613742d943aa457d609fe45c8, type: 3}
+  m_PrefabInstance: {fileID: 1166274026}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1961273134
 GameObject:
   m_ObjectHideFlags: 0
@@ -54602,6 +55612,2943 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2999091277816871013, guid: 4c10d2b4f66a39d4aaed1465f2da64ca, type: 3}
   m_PrefabInstance: {fileID: 1965580718}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1979737842
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1979737844}
+  - component: {fileID: 1979737843}
+  m_Layer: 0
+  m_Name: Steam Audio Probe Batch
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1979737843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979737842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 286962cac82a4fa4e9ec38ab663c9578, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioProbeBatch
+  placementStrategy: 1
+  horizontalSpacing: 2
+  heightAboveFloor: 1.5
+  asset: {fileID: 11400000, guid: c0c2fd8ee92bbd4419cda3b40c77b808, type: 2}
+  probeDataSize: 884772
+  mProbeSpheres:
+  - center:
+      x: -3.0500002
+      y: 1.5
+      z: 25.05
+    radius: 1.75
+  - center:
+      x: -3.0500002
+      y: 1.5
+      z: 24.05
+    radius: 1.75
+  - center:
+      x: -3.0500002
+      y: 1.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: -3.0500002
+      y: 1.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: -3.0500002
+      y: 1.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: -3.0500002
+      y: 1.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: -2.0500002
+      y: 1.5
+      z: 25.05
+    radius: 1.75
+  - center:
+      x: -2.0500002
+      y: 1.5
+      z: 24.05
+    radius: 1.75
+  - center:
+      x: -2.0500002
+      y: 1.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: -2.0500002
+      y: 1.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: -2.0500002
+      y: 1.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: -2.0500002
+      y: 1.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: -1.0500002
+      y: 1.5
+      z: 25.05
+    radius: 1.75
+  - center:
+      x: -1.0500002
+      y: 1.5
+      z: 24.05
+    radius: 1.75
+  - center:
+      x: -1.0500002
+      y: 1.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: -1.0500002
+      y: 1.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: -1.0500002
+      y: 1.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: -1.0500002
+      y: 1.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: -0.05000019
+      y: 1.5
+      z: 25.05
+    radius: 1.75
+  - center:
+      x: -0.05000019
+      y: 1.5
+      z: 24.05
+    radius: 1.75
+  - center:
+      x: -0.05000019
+      y: 1.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: -0.05000019
+      y: 1.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: -0.05000019
+      y: 1.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: -0.05000019
+      y: 1.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 0.4499998
+      y: 0.99500006
+      z: 20.05
+    radius: 0.5
+  - center:
+      x: 0.44999468
+      y: 0.99500006
+      z: -21.95
+    radius: 0.5
+  - center:
+      x: 0.9499998
+      y: 1.5
+      z: 25.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 1.5
+      z: 24.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 0.95000005
+      y: 4.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 1.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 4.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 1.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 0.9499999
+      y: 4.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 1.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 4.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 0.99500006
+      z: 20.05
+    radius: 0.5
+  - center:
+      x: 0.950004
+      y: 1.5
+      z: 16.050005
+    radius: 1.75
+  - center:
+      x: 0.95000356
+      y: 1.5
+      z: 15.050009
+    radius: 1.75
+  - center:
+      x: 0.9500034
+      y: 1.5
+      z: 14.050005
+    radius: 1.75
+  - center:
+      x: 0.9500032
+      y: 1.5
+      z: 13.050005
+    radius: 1.75
+  - center:
+      x: 0.9500029
+      y: 1.5
+      z: 12.050005
+    radius: 1.75
+  - center:
+      x: 0.9500027
+      y: 1.5
+      z: 11.050009
+    radius: 1.75
+  - center:
+      x: 0.95000243
+      y: 1.5
+      z: 10.050009
+    radius: 1.75
+  - center:
+      x: 0.9500022
+      y: 1.5
+      z: 9.050009
+    radius: 1.75
+  - center:
+      x: 0.950002
+      y: 1.5
+      z: 8.050011
+    radius: 1.75
+  - center:
+      x: 0.9500017
+      y: 1.5
+      z: 7.050009
+    radius: 1.75
+  - center:
+      x: 0.9500014
+      y: 1.5
+      z: 6.050007
+    radius: 1.75
+  - center:
+      x: 0.95000124
+      y: 1.5
+      z: 5.050007
+    radius: 1.75
+  - center:
+      x: 0.950001
+      y: 1.5
+      z: 4.050005
+    radius: 1.75
+  - center:
+      x: 0.9500007
+      y: 1.5
+      z: 3.0500069
+    radius: 1.75
+  - center:
+      x: 0.9500005
+      y: 1.5
+      z: 2.050005
+    radius: 1.75
+  - center:
+      x: 0.95000035
+      y: 1.5
+      z: 1.0500069
+    radius: 1.75
+  - center:
+      x: 0.95000005
+      y: 1.5
+      z: 0.050006866
+    radius: 1.75
+  - center:
+      x: 0.9499998
+      y: 1.5
+      z: -0.94999313
+    radius: 1.75
+  - center:
+      x: 0.94999963
+      y: 1.5
+      z: -1.949995
+    radius: 1.75
+  - center:
+      x: 0.94999933
+      y: 1.5
+      z: -2.949995
+    radius: 1.75
+  - center:
+      x: 0.94999915
+      y: 1.5
+      z: -3.949995
+    radius: 1.75
+  - center:
+      x: 0.9499989
+      y: 1.5
+      z: -4.949997
+    radius: 1.75
+  - center:
+      x: 0.9499986
+      y: 1.5
+      z: -5.949997
+    radius: 1.75
+  - center:
+      x: 0.9499984
+      y: 1.5
+      z: -6.949995
+    radius: 1.75
+  - center:
+      x: 0.94999814
+      y: 1.5
+      z: -7.949996
+    radius: 1.75
+  - center:
+      x: 0.94999796
+      y: 1.5
+      z: -8.949998
+    radius: 1.75
+  - center:
+      x: 0.94999766
+      y: 1.5
+      z: -9.949996
+    radius: 1.75
+  - center:
+      x: 0.9499975
+      y: 1.5
+      z: -10.949997
+    radius: 1.75
+  - center:
+      x: 0.9499972
+      y: 1.5
+      z: -11.949998
+    radius: 1.75
+  - center:
+      x: 0.94999695
+      y: 1.5
+      z: -12.949997
+    radius: 1.75
+  - center:
+      x: 0.94999665
+      y: 1.5
+      z: -13.949998
+    radius: 1.75
+  - center:
+      x: 0.9499965
+      y: 1.5
+      z: -14.949999
+    radius: 1.75
+  - center:
+      x: 0.9499963
+      y: 1.5
+      z: -15.949998
+    radius: 1.75
+  - center:
+      x: 0.949996
+      y: 1.5
+      z: -16.949999
+    radius: 1.75
+  - center:
+      x: 0.94999576
+      y: 1.5
+      z: -17.95
+    radius: 1.75
+  - center:
+      x: 0.9499955
+      y: 1.5
+      z: -18.949999
+    radius: 1.75
+  - center:
+      x: 0.9499953
+      y: 1.5
+      z: -19.95
+    radius: 1.75
+  - center:
+      x: 0.9499951
+      y: 1.5
+      z: -20.95
+    radius: 1.75
+  - center:
+      x: 0.94999486
+      y: 0.99500006
+      z: -21.95
+    radius: 0.5
+  - center:
+      x: 1.4499998
+      y: 0.99500006
+      z: 20.05
+    radius: 0.5
+  - center:
+      x: 1.449995
+      y: 0.99500006
+      z: -21.95
+    radius: 0.5
+  - center:
+      x: 1.9499998
+      y: 1.5
+      z: 25.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 1.5
+      z: 24.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 1.9500053
+      y: 4.5000005
+      z: 23.050001
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 1.5
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 1.950005
+      y: 4.5000005
+      z: 22.050001
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 1.5
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 1.9500048
+      y: 4.5000005
+      z: 21.050001
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 1.5
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 1.9500046
+      y: 4.5000005
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 4.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 1.5
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 1.9499998
+      y: 2.7975006
+      z: 19.05
+    radius: 0.5
+  - center:
+      x: 1.9500047
+      y: 1.5
+      z: 19.050013
+    radius: 1.75
+  - center:
+      x: 1.9500046
+      y: 1.5
+      z: 18.050009
+    radius: 1.75
+  - center:
+      x: 1.9500043
+      y: 1.5
+      z: 17.050005
+    radius: 1.75
+  - center:
+      x: 1.950004
+      y: 1.5
+      z: 16.050013
+    radius: 1.75
+  - center:
+      x: 1.9500039
+      y: 1.5
+      z: 15.050009
+    radius: 1.75
+  - center:
+      x: 1.9500036
+      y: 1.5
+      z: 14.050005
+    radius: 1.75
+  - center:
+      x: 1.9500035
+      y: 1.5
+      z: 13.050005
+    radius: 1.75
+  - center:
+      x: 1.9500031
+      y: 1.5
+      z: 12.050005
+    radius: 1.75
+  - center:
+      x: 1.9500029
+      y: 1.5
+      z: 11.050009
+    radius: 1.75
+  - center:
+      x: 1.9500027
+      y: 1.5
+      z: 10.050009
+    radius: 1.75
+  - center:
+      x: 1.9500026
+      y: 1.5
+      z: 9.050009
+    radius: 1.75
+  - center:
+      x: 1.9500024
+      y: 1.5
+      z: 8.050011
+    radius: 1.75
+  - center:
+      x: 1.950002
+      y: 1.5
+      z: 7.0500107
+    radius: 1.75
+  - center:
+      x: 1.9500018
+      y: 1.5
+      z: 6.050007
+    radius: 1.75
+  - center:
+      x: 1.9500015
+      y: 1.5
+      z: 5.050007
+    radius: 1.75
+  - center:
+      x: 1.9500011
+      y: 1.5
+      z: 4.050005
+    radius: 1.75
+  - center:
+      x: 1.950001
+      y: 1.5
+      z: 3.0500069
+    radius: 1.75
+  - center:
+      x: 1.9500006
+      y: 1.5
+      z: 2.050005
+    radius: 1.75
+  - center:
+      x: 1.9500005
+      y: 1.5
+      z: 1.0500069
+    radius: 1.75
+  - center:
+      x: 1.9500004
+      y: 1.5
+      z: 0.050006866
+    radius: 1.75
+  - center:
+      x: 1.9500002
+      y: 1.5
+      z: -0.94999313
+    radius: 1.75
+  - center:
+      x: 1.9499997
+      y: 1.5
+      z: -1.949995
+    radius: 1.75
+  - center:
+      x: 1.9499996
+      y: 1.5
+      z: -2.949995
+    radius: 1.75
+  - center:
+      x: 1.9499992
+      y: 1.5
+      z: -3.949995
+    radius: 1.75
+  - center:
+      x: 1.9499991
+      y: 1.5
+      z: -4.949997
+    radius: 1.75
+  - center:
+      x: 1.9499989
+      y: 1.5
+      z: -5.949997
+    radius: 1.75
+  - center:
+      x: 1.9499986
+      y: 1.5
+      z: -6.949997
+    radius: 1.75
+  - center:
+      x: 1.9499983
+      y: 1.5
+      z: -7.949994
+    radius: 1.75
+  - center:
+      x: 1.9499981
+      y: 1.5
+      z: -8.949996
+    radius: 1.75
+  - center:
+      x: 1.9499979
+      y: 1.5
+      z: -9.949996
+    radius: 1.75
+  - center:
+      x: 1.9499978
+      y: 1.5
+      z: -10.949997
+    radius: 1.75
+  - center:
+      x: 1.9499973
+      y: 1.5
+      z: -11.949998
+    radius: 1.75
+  - center:
+      x: 1.9499972
+      y: 1.5
+      z: -12.949997
+    radius: 1.75
+  - center:
+      x: 1.9499971
+      y: 1.5
+      z: -13.949998
+    radius: 1.75
+  - center:
+      x: 1.9499968
+      y: 1.5
+      z: -14.949997
+    radius: 1.75
+  - center:
+      x: 1.9499967
+      y: 1.5
+      z: -15.949998
+    radius: 1.75
+  - center:
+      x: 1.9499962
+      y: 1.5
+      z: -16.949999
+    radius: 1.75
+  - center:
+      x: 1.9499961
+      y: 1.5
+      z: -17.949999
+    radius: 1.75
+  - center:
+      x: 1.9499958
+      y: 1.5
+      z: -18.949999
+    radius: 1.75
+  - center:
+      x: 1.9499954
+      y: 1.5
+      z: -19.95
+    radius: 1.75
+  - center:
+      x: 1.9499955
+      y: 1.5
+      z: -20.95
+    radius: 1.75
+  - center:
+      x: 1.9499952
+      y: 1.5
+      z: -21.95
+    radius: 1.75
+  - center:
+      x: 2.9499998
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 2.9499998
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 2.9499998
+      y: 3.9950504
+      z: 21.05
+    radius: 0.5
+  - center:
+      x: 2.9499998
+      y: 3.9950504
+      z: 20.55
+    radius: 0.5
+  - center:
+      x: 2.9499998
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 3.4499998
+      y: 5.2386026
+      z: 22.05
+    radius: 0.5
+  - center:
+      x: 3.4499998
+      y: 5.192103
+      z: 22.05
+    radius: 0.5
+  - center:
+      x: 3.4499998
+      y: 5.1486025
+      z: 22.05
+    radius: 0.5
+  - center:
+      x: 3.4499998
+      y: 5.1021028
+      z: 22.05
+    radius: 0.5
+  - center:
+      x: 3.9499998
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 3.9499998
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 3.9499998
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 3.9499998
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 15.549997
+    radius: 0.5
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 15.049997
+    radius: 0.5
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 14.549997
+    radius: 0.5
+  - center:
+      x: 4.9500036
+      y: 4.97
+      z: 14.049997
+    radius: 0.5
+  - center:
+      x: 4.950003
+      y: 4.97
+      z: 13.549996
+    radius: 0.5
+  - center:
+      x: 4.9500027
+      y: 4.97
+      z: 13.049996
+    radius: 0.5
+  - center:
+      x: 4.9500027
+      y: 4.97
+      z: 12.549996
+    radius: 0.5
+  - center:
+      x: 4.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 4.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 5.45
+      y: 3.49525
+      z: 17.55
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 4.995
+      z: 12.549999
+    radius: 0.5
+  - center:
+      x: 5.45
+      y: 3.47
+      z: 12.549999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 3.49525
+      z: 17.55
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 15.549997
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 15.049997
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 14.549997
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 5.9500036
+      y: 4.97
+      z: 14.049997
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 5.950003
+      y: 4.97
+      z: 13.549996
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 5.9500027
+      y: 4.97
+      z: 13.049996
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.995
+      z: 12.549999
+    radius: 0.5
+  - center:
+      x: 5.9500027
+      y: 4.97
+      z: 12.549996
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 3.47
+      z: 12.549999
+    radius: 0.5
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 5.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 3.9950006
+      z: 19.05
+    radius: 0.5
+  - center:
+      x: 6.95
+      y: 3.9950006
+      z: 18.55
+    radius: 0.5
+  - center:
+      x: 6.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 3.9950006
+      z: 11.049999
+    radius: 0.5
+  - center:
+      x: 6.95
+      y: 3.9950006
+      z: 10.549999
+    radius: 0.5
+  - center:
+      x: 6.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 6.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 11.049998
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 7.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 8.45
+      y: 3.9950004
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 8.95
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 3.99505
+      z: 20.05
+    radius: 0.5
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 3.9950004
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 9.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 8.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 7.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 6.0499997
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 8.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 9.45
+      y: 3.99505
+      z: 20.05
+    radius: 0.5
+  - center:
+      x: 9.45
+      y: 3.9950004
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 9.95
+      y: 4.5001
+      z: 23.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5001
+      z: 22.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5001
+      z: 21.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5001
+      z: 20.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 9.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 8.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 7.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 6.0499997
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 9.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 10.950001
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 10.950001
+      y: 3.9950008
+      z: 18.55
+    radius: 0.5
+  - center:
+      x: 10.950001
+      y: 3.9950008
+      z: 18.05
+    radius: 0.5
+  - center:
+      x: 10.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 10.950001
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 10.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 10.950001
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 10.950001
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 10.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 10.950001
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 10.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 10.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 10.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 11.45
+      y: 5.575
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.5693645
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.564365
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.564365
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.5693645
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.019365
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.564365
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.564365
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.564365
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.5693645
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 11.45
+      y: 5.575
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 11.95
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 11.950001
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 11.950001
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 11.950001
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 11.950001
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 11.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 12.45
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 12.45
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 12.95
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 12.950001
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 12.950001
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 12.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 13.45
+      y: 5.575
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 13.45
+      y: 5.025
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 13.45
+      y: 5.575
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 13.45
+      y: 5.025
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 13.95
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 13.950001
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 13.950001
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 13.950001
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 13.950001
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 13.950001
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 4.5
+      z: 11.05
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 13.950001
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 13.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 14.45
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 14.45
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 14.95
+      y: 5.575
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 14.949999
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 14.949999
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 14.949999
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 14.949999
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 5.575
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 14.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 15.949999
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 5.5693645
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 5.564365
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 5.564365
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 5.5693645
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 5.019365
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 5.564365
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 5.564365
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 15.949999
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 5.5693645
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 15.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 16.45
+      y: 5.5693645
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 16.45
+      y: 5.564365
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 16.45
+      y: 5.564365
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 16.45
+      y: 5.5693645
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 16.45
+      y: 5.019365
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 16.45
+      y: 5.564365
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 16.45
+      y: 5.564365
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 16.95
+      y: 5.575
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 5.575
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 16.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 17.45
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 17.45
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 17.95
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 10.05
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 17.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 18.45
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 18.45
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 18.95
+      y: 5.575
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 18.95
+      y: 5.025
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 5.575
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 18.95
+      y: 5.025
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 18.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 19.45
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 19.45
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 19.95
+      y: 5.57
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 5.57
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 19.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 20.45
+      y: 5.575
+      z: 19.55
+    radius: 0.5
+  - center:
+      x: 20.45
+      y: 5.575
+      z: 10.049999
+    radius: 0.5
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 20.95
+      y: 3.9950004
+      z: 3.5499992
+    radius: 0.5
+  - center:
+      x: 20.95
+      y: 3.9950004
+      z: 3.0499992
+    radius: 0.5
+  - center:
+      x: 20.95
+      y: 3.9950004
+      z: 2.5499992
+    radius: 0.5
+  - center:
+      x: 20.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 19.05
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.575
+      z: 18.55
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 18.05
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 18.05
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 17.55
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.5749993
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.0249996
+      z: 17.05
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 17.05
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 16.55
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 16.05
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 16.05
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 15.549999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.575
+      z: 15.049999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 15.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 14.549999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 14.049999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 14.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 13.549999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.5749993
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.0249996
+      z: 13.049999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 13.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 12.549999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 5.5699997
+      z: 12.049999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 12.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 5.575
+      z: 11.549999
+    radius: 0.5
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 11.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 10.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 1.0499992
+    radius: 1.75
+  - center:
+      x: 21.95
+      y: 4.5
+      z: 0.049999237
+    radius: 1.75
+  - center:
+      x: 22.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 22.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 22.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 22.95
+      y: 4.5
+      z: 2.0499995
+    radius: 1.75
+  - center:
+      x: 22.95
+      y: 4.5
+      z: 1.0499992
+    radius: 1.75
+  - center:
+      x: 22.95
+      y: 4.5
+      z: 0.049999237
+    radius: 1.75
+  - center:
+      x: 23.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 23.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 23.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 23.95
+      y: 4.5
+      z: 2.0499997
+    radius: 1.75
+  - center:
+      x: 23.95
+      y: 4.5
+      z: 1.0499992
+    radius: 1.75
+  - center:
+      x: 23.95
+      y: 4.5
+      z: 0.049999237
+    radius: 1.75
+  - center:
+      x: 24.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 24.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 24.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 24.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 24.95
+      y: 4.5
+      z: 1.0499992
+    radius: 1.75
+  - center:
+      x: 24.95
+      y: 4.5
+      z: 0.049999237
+    radius: 1.75
+  - center:
+      x: 25.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 25.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 25.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 25.95
+      y: 4.5
+      z: 2.0499995
+    radius: 1.75
+  - center:
+      x: 25.95
+      y: 4.5
+      z: 1.0499992
+    radius: 1.75
+  - center:
+      x: 25.95
+      y: 4.5
+      z: 0.049999237
+    radius: 1.75
+  - center:
+      x: 26.95
+      y: 4.5
+      z: 5.049999
+    radius: 1.75
+  - center:
+      x: 26.95
+      y: 4.5
+      z: 4.049999
+    radius: 1.75
+  - center:
+      x: 26.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 26.95
+      y: 4.5
+      z: 2.0499997
+    radius: 1.75
+  - center:
+      x: 26.95
+      y: 4.5
+      z: 1.0499992
+    radius: 1.75
+  - center:
+      x: 26.95
+      y: 4.5
+      z: 0.049999237
+    radius: 1.75
+  - center:
+      x: 27.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 27.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  - center:
+      x: 28.95
+      y: 4.5
+      z: 3.0499992
+    radius: 1.75
+  - center:
+      x: 28.95
+      y: 4.5
+      z: 2.0499992
+    radius: 1.75
+  mBakedDataLayerInfo:
+  - gameObject: {fileID: 1979737842}
+    identifier:
+      type: 1
+      variation: 3
+      endpointInfluence:
+        center:
+          x: 0
+          y: 0
+          z: 0
+        radius: 0
+    dataSize: 861972
+--- !u!4 &1979737844
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1979737842}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.499999, y: 3.025, z: -2}
+  m_LocalScale: {x: 35.1, y: 8.05, z: 50.1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1984289928
 GameObject:
   m_ObjectHideFlags: 0
@@ -58387,7 +62334,7 @@ PrefabInstance:
       objectReference: {fileID: 1578716573}
     - target: {fileID: 5119218843213711847, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_VersionIndex
-      value: 405
+      value: 408
       objectReference: {fileID: 0}
     - target: {fileID: 5795194029515639054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
@@ -58395,7 +62342,7 @@ PrefabInstance:
       objectReference: {fileID: 353337555}
     - target: {fileID: 5795194029515639054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_VersionIndex
-      value: 49
+      value: 52
       objectReference: {fileID: 0}
     - target: {fileID: 6036365669583029996, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
@@ -58629,7 +62576,7 @@ PrefabInstance:
       objectReference: {fileID: 252762223}
     - target: {fileID: 7028020546997627227, guid: 6a9e0ce75aba08942b6daf3cf7927b38, type: 3}
       propertyPath: m_VersionIndex
-      value: 149
+      value: 152
       objectReference: {fileID: 0}
     - target: {fileID: 7861151661394509487, guid: 6a9e0ce75aba08942b6daf3cf7927b38, type: 3}
       propertyPath: m_Mesh
@@ -58823,6 +62770,74 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &2146182044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2146182045}
+  - component: {fileID: 2146182047}
+  - component: {fileID: 2146182046}
+  m_Layer: 2
+  m_Name: ReverbZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2146182045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146182044}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 818084963}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2146182046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146182044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43e827677c4820a23960931a27719449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReverbZone
+  snapshot: {fileID: 2952567349290426821, guid: 91e62da81fa848f1a75cf510648446ae, type: 2}
+  transitionTime: 1
+--- !u!65 &2146182047
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2146182044}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 3, y: 4, z: 0.10000038}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1890006648586506489
 GameObject:
   m_ObjectHideFlags: 0
@@ -59100,3 +63115,5 @@ SceneRoots:
   - {fileID: 1620600734}
   - {fileID: 1961273135}
   - {fileID: 1420004807}
+  - {fileID: 1144990295}
+  - {fileID: 1979737844}

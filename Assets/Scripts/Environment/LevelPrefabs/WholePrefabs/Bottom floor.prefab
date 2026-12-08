@@ -497,6 +497,7 @@ GameObject:
   - component: {fileID: 7603114089478673285}
   - component: {fileID: 2408360032006010974}
   - component: {fileID: 1333064441978928701}
+  - component: {fileID: 5152690630472656165}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -840,6 +841,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &5152690630472656165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7597586842234878909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 2a011bab5de11df4c81c68931509f73a, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &8524207993953677590
 GameObject:
   m_ObjectHideFlags: 0

@@ -276,6 +276,7 @@ MonoBehaviour:
   attackRange: 1
   attackCooldown: 0.5
   backstabThreshold: 0.3
+  faceAttackerDuration: 0.6
   parryWindowTime: 0.3
   parryCooldown: 1
   parryShakeIntensity: 1
@@ -308,10 +309,18 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  successfulParrySound: {fileID: 0}
-  attackGruntSound: {fileID: 0}
-  clothesRufflingSound: {fileID: 0}
-  parryAudioSource: {fileID: 0}
+  successfulParrySound:
+    _entity: {fileID: 11400000, guid: 1acf5648ea503126fb40fdef29dbc6fd, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  attackGruntSound:
+    _entity: {fileID: 11400000, guid: 8981fb862e1c7bfcb998243f4166b0fd, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  clothesRufflingSound:
+    _entity: {fileID: 11400000, guid: 341453ad9b6b49a9ba16e548fa50292e, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
   groundAcceleration: 50
   groundDeceleration: 60
   currentVelocity: {x: 0, y: 0, z: 0}
@@ -328,6 +337,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   WeaponAvailableUIText: {fileID: 0}
+  parryPromptText: {fileID: 0}
   walkingBobSpeed: 10
   sprintingBobSpeed: 16
   walkingBobIntensity: 0.05
