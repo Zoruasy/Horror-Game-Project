@@ -361,15 +361,13 @@ public class enemyChase : MonoBehaviour
 
         DebugRay.DrawSphereCastResult(eyePoint.position, eyePoint.forward, killRayRadius, killRange, didHit, hit);
 
-        if (didHit && isPlayerHit(hit))
-        {
-            StartAttackVisual();
-            return;
-        }
-
         //the straight-forward cast goes over the head of a crouched (smaller) player,
         //so also cast towards the center of the player's (shrunken) controller when the player is close and in front
-        if (TryAttackCastTowardsPlayer(killRayRadius, sightMask))
+        bool playerInReach = (didHit && isPlayerHit(hit)) || TryAttackCastTowardsPlayer(killRayRadius, sightMask);
+
+        //the thick sphere casts can slip around a corner or past a thin object, so only attack when
+        //a plain ray can reach at least 1 detection point (no wall or object in between)
+        if (playerInReach && hasClearRayToAnyDetectionPoint())
             StartAttackVisual();
     }
 
@@ -811,7 +809,17 @@ public class enemyChase : MonoBehaviour
     //so the view cone is ignored here, only the line of sight counts
     private bool isSeenInVisionBox()
     {
-        if (!isPlayerInVisionBox() || eyePoint == null)
+        if (!isPlayerInVisionBox())
+            return false;
+
+        return hasClearRayToAnyDetectionPoint();
+    }
+
+    //true if a ray from the eye point reaches at least 1 of the player's detection points without hitting a wall or object
+    //(the view cone is ignored, only the line of sight counts)
+    private bool hasClearRayToAnyDetectionPoint()
+    {
+        if (player == null || eyePoint == null)
             return false;
 
         Transform points = getDetectionPoints();
