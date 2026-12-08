@@ -10,7 +10,7 @@ public enum SoundRoute
 
 /// <summary>
 /// Decides whether sound can travel between two points by following the navmesh.
-/// Used both ways: the player hearing the enemy (SoundOcclusion) and the enemy hearing the player (enemyChase).
+/// Used by the enemy hearing the player (enemyChase). What the player hears is occluded by Steam Audio (Tools/Steam Audio menus, see SteamAudioSetup).
 /// </summary>
 public static class SoundPropagation
 {

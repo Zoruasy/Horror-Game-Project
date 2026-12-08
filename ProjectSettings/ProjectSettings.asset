@@ -837,8 +837,10 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY
-    WebGL: APP_UI_EDITOR_ONLY;SENTIS_ANALYTICS_ENABLED
+    Android: STEAMAUDIO_ENABLED
+    Standalone: SENTIS_ANALYTICS_ENABLED;APP_UI_EDITOR_ONLY;STEAMAUDIO_ENABLED
+    WebGL: APP_UI_EDITOR_ONLY;SENTIS_ANALYTICS_ENABLED;STEAMAUDIO_ENABLED
+    iPhone: STEAMAUDIO_ENABLED
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

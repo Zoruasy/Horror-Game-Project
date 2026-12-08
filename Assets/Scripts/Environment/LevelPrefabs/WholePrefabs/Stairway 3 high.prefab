@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3895163713186568851}
   - component: {fileID: 4287179444886073417}
   - component: {fileID: 6464685699574733379}
+  - component: {fileID: 5133754015129933238}
   m_Layer: 0
   m_Name: Stairs (2)
   m_TagString: Untagged
@@ -804,6 +805,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &5133754015129933238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354778151086661660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 2a011bab5de11df4c81c68931509f73a, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &1553596017802840001
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,6 +873,7 @@ GameObject:
   - component: {fileID: 5202194307325516716}
   - component: {fileID: 8263205626760337086}
   - component: {fileID: 9095258177061622351}
+  - component: {fileID: 3115360998194775732}
   m_Layer: 0
   m_Name: Stairs (1)
   m_TagString: Untagged
@@ -1647,6 +1664,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &3115360998194775732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1854243130117020583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 2a011bab5de11df4c81c68931509f73a, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &3703389923418177803
 GameObject:
   m_ObjectHideFlags: 0
@@ -1702,6 +1734,7 @@ GameObject:
   - component: {fileID: 7674582417868895120}
   - component: {fileID: 6597298862159726931}
   - component: {fileID: 1349177891871001552}
+  - component: {fileID: 8645659950068132958}
   m_Layer: 0
   m_Name: Stairs
   m_TagString: Untagged
@@ -2492,6 +2525,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &8645659950068132958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6481223043339771252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 2a011bab5de11df4c81c68931509f73a, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &6840310074200160090
 GameObject:
   m_ObjectHideFlags: 0
@@ -2506,6 +2554,7 @@ GameObject:
   - component: {fileID: 8260843907765268901}
   - component: {fileID: 6727810023696254595}
   - component: {fileID: 7170262056011589589}
+  - component: {fileID: 4621737792936291487}
   m_Layer: 0
   m_Name: Stairs (3)
   m_TagString: Untagged
@@ -3296,6 +3345,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &4621737792936291487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6840310074200160090}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 2a011bab5de11df4c81c68931509f73a, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1001 &61283074680647049
 PrefabInstance:
   m_ObjectHideFlags: 0
