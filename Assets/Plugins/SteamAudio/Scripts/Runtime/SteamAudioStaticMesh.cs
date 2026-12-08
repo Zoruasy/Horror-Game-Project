@@ -29,6 +29,18 @@ namespace SteamAudio
 #if STEAMAUDIO_ENABLED
         StaticMesh mStaticMesh = null;
         Task<StaticMesh> mTask = null;
+
+        // PROJECT PATCH: the walls load asynchronously, then only block sound after the next scene commit (it waits for the
+        // simulation thread to be idle). Until then nothing is occluded: SteamAudioPathingBinder keeps 3D sounds silent
+        int mAddedAtSceneCommit = -1;
+        public bool IsInScene => mAddedAtSceneCommit >= 0 && SteamAudioManager.SceneCommitCount > mAddedAtSceneCommit;
+
+        void AddToCurrentScene() // PROJECT PATCH, see IsInScene
+        {
+            mStaticMesh.AddToScene(SteamAudioManager.CurrentScene);
+            SteamAudioManager.ScheduleCommitScene();
+            mAddedAtSceneCommit = SteamAudioManager.SceneCommitCount;
+        }
         bool mShouldLoadAsync = false;
 
         void Start()
@@ -64,8 +76,7 @@ namespace SteamAudio
         {
             if (mStaticMesh != null)
             {
-                mStaticMesh.AddToScene(SteamAudioManager.CurrentScene);
-                SteamAudioManager.ScheduleCommitScene();
+                AddToCurrentScene();
             }
         }
 
@@ -75,6 +86,7 @@ namespace SteamAudio
             {
                 mStaticMesh.RemoveFromScene(SteamAudioManager.CurrentScene);
                 SteamAudioManager.ScheduleCommitScene();
+                mAddedAtSceneCommit = -1; // PROJECT PATCH, see IsInScene
             }
         }
 
@@ -94,8 +106,7 @@ namespace SteamAudio
                         mTask = null;
                         if (enabled)
                         {
-                            mStaticMesh.AddToScene(SteamAudioManager.CurrentScene);
-                            SteamAudioManager.ScheduleCommitScene();
+                            AddToCurrentScene();
                         }
                     }
                 }
@@ -104,8 +115,7 @@ namespace SteamAudio
                     mStaticMesh = new StaticMesh(SteamAudioManager.Context, SteamAudioManager.CurrentScene, asset);
                     if (enabled)
                     {
-                        mStaticMesh.AddToScene(SteamAudioManager.CurrentScene);
-                        SteamAudioManager.ScheduleCommitScene();
+                        AddToCurrentScene();
                     }
                 }
             }

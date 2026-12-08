@@ -166,6 +166,23 @@ namespace SteamAudio
         GCHandle mThis;
         SteamAudioSettings mSettings = null;
 
+        // PROJECT PATCH: Steam Audio only simulates a source added to the simulator after the next simulator commit, and
+        // SteamAudioManager commits only when its simulation thread (pathing) is idle. Until then the source's outputs are
+        // the defaults (no occlusion, full transmission: heard through every wall) or those of its previous use (BroAudio
+        // reuses pooled AudioPlayers, last played somewhere else). So the source:
+        // - stays in the simulator while disabled (in BroAudio's pool): reused, it needs no new commit
+        // - is rendered silent (direct and pathing) until simulated where it is now
+        int mAddedAtCommit = -1; // SteamAudioManager.SimulatorCommitCount when added to the simulator, -1 = not added
+        bool mDirectSimulated = false;
+        bool mPathingInputsSent = false;
+        bool mPathingSimulated = false;
+        bool mPathingSuspended = false, mPathingBeforeDisable = false;
+
+        bool IsInSimulator => mAddedAtCommit >= 0 && SteamAudioManager.SimulatorCommitCount > mAddedAtCommit;
+        public bool IsSimulated => mDirectSimulated;
+        public float RenderedDirectMixLevel => mDirectSimulated ? directMixLevel : 0.0f;
+        public float RenderedPathingMixLevel => mPathingSimulated ? pathingMixLevel : 0.0f;
+
         private void Awake()
         {
             mSimulator = SteamAudioManager.Simulator;
@@ -190,10 +207,7 @@ namespace SteamAudio
                 distanceAttenuationInput == DistanceAttenuationInput.CurveDriven) &&
                 ((reflections && useDistanceCurveForReflections) || pathing))
             {
-                mAttenuationData.rolloffMode = mAudioSource.rolloffMode;
-                mAttenuationData.minDistance = mAudioSource.minDistance;
-                mAttenuationData.maxDistance = mAudioSource.maxDistance;
-                mAttenuationData.curve = mAudioSource.GetCustomCurve(AudioSourceCurveType.CustomRolloff);
+                RefreshAttenuationData();
 
                 mCurveAttenuationModel.type = DistanceAttenuationModelType.Callback;
                 mCurveAttenuationModel.callback = EvaluateDistanceCurve;
@@ -212,6 +226,14 @@ namespace SteamAudio
 
         private void OnDestroy()
         {
+            // PROJECT PATCH: removed here, not in OnDisable (see mAddedAtCommit)
+            SteamAudioManager.RemoveSource(this);
+            if (mAddedAtCommit >= 0 && mSource != null && mSimulator != null && mSimulator.Get() != IntPtr.Zero) // not after ShutDown (quit)
+            {
+                mSource.RemoveFromSimulator(mSimulator);
+            }
+            mAddedAtCommit = -1;
+
             if (mAudioEngineSource != null)
             {
                 mAudioEngineSource.Destroy();
@@ -235,7 +257,20 @@ namespace SteamAudio
 
         private void OnEnable()
         {
-            mSource.AddToSimulator(mSimulator);
+            // PROJECT PATCH: added once (see mAddedAtCommit), and silent until simulated where it is now
+            if (mAddedAtCommit < 0)
+            {
+                mSource.AddToSimulator(mSimulator);
+                mAddedAtCommit = SteamAudioManager.SimulatorCommitCount;
+            }
+            mDirectSimulated = false;
+            mPathingInputsSent = false;
+            mPathingSimulated = false;
+            if (mPathingSuspended)
+            {
+                pathing = mPathingBeforeDisable;
+                mPathingSuspended = false;
+            }
             SteamAudioManager.AddSource(this);
 
             if (mAudioEngineSource != null)
@@ -246,8 +281,11 @@ namespace SteamAudio
 
         private void OnDisable()
         {
-            SteamAudioManager.RemoveSource(this);
-            mSource.RemoveFromSimulator(mSimulator);
+            // PROJECT PATCH: stays in the simulator and the manager (see mAddedAtCommit), but its pathing stops: the manager
+            // passes that to the simulation thread when it is idle. Back on when enabled again
+            mPathingBeforeDisable = pathing;
+            mPathingSuspended = true;
+            pathing = false;
         }
 
         private void Update()
@@ -276,8 +314,49 @@ namespace SteamAudio
             }
         }
 
+        // PROJECT PATCH: the attenuation data was only read in Awake, but BroAudio reuses pooled AudioPlayers and
+        // sets each sound's rolloff/min/max distance on play: re-read it when a new clip plays
+        AudioClip mAttenuationClip = null;
+
+        void RefreshAttenuationData()
+        {
+            mAttenuationClip = mAudioSource.clip;
+            mAttenuationData.rolloffMode = mAudioSource.rolloffMode;
+            mAttenuationData.minDistance = mAudioSource.minDistance;
+            mAttenuationData.maxDistance = mAudioSource.maxDistance;
+            mAttenuationData.curve = mAudioSource.GetCustomCurve(AudioSourceCurveType.CustomRolloff);
+        }
+
+        // PROJECT PATCH: softer diffraction around corners than Steam Audio's default model (UTD). With it, sounds heard
+        // around a corner were far more muffled than in reality (no simulated reflections here to bring the highs back).
+        // Gain per band (low / mid / high) = 1 / (1 + loss * bend angle in radians): 90 degrees = -0.6 / -2.9 / -5.8 dB
+        static readonly float[] kDiffractionLoss = { 0.05f, 0.25f, 0.6f };
+        static DeviationCallback sDeviationCallback = null;
+        static IntPtr sDeviationModel = IntPtr.Zero;
+
+        [MonoPInvokeCallback(typeof(DeviationCallback))]
+        static float EvaluateDeviation(float angle, int band, IntPtr userData)
+        {
+            return 1.0f / (1.0f + kDiffractionLoss[Mathf.Clamp(band, 0, kDiffractionLoss.Length - 1)] * angle);
+        }
+
+        static IntPtr GetDeviationModel()
+        {
+            if (sDeviationModel == IntPtr.Zero) // allocated once, kept for the whole session (the native side reads it)
+            {
+                sDeviationCallback = EvaluateDeviation;
+                var model = new DeviationModel { type = DeviationModelType.Callback, callback = sDeviationCallback, userData = IntPtr.Zero };
+                sDeviationModel = Marshal.AllocHGlobal(Marshal.SizeOf<DeviationModel>());
+                Marshal.StructureToPtr(model, sDeviationModel, false);
+            }
+            return sDeviationModel;
+        }
+
         public void SetInputs(SimulationFlags flags)
         {
+            if (mAudioSource != null && mAudioSource.clip != mAttenuationClip && mCurveAttenuationModel.type == DistanceAttenuationModelType.Callback)
+                RefreshAttenuationData();
+
             var listener = SteamAudioManager.GetSteamAudioListener();
 
             var inputs = new SimulationInputs { };
@@ -323,6 +402,7 @@ namespace SteamAudio
             inputs.pathingOrder = mSettings.realTimeAmbisonicOrder;
             inputs.enableValidation = pathValidation ? Bool.True : Bool.False;
             inputs.findAlternatePaths = findAlternatePaths ? Bool.True : Bool.False;
+            inputs.deviationModel = GetDeviationModel(); // PROJECT PATCH, see GetDeviationModel
 
             if (reflectionsType == ReflectionsType.BakedStaticSource)
             {
@@ -373,6 +453,16 @@ namespace SteamAudio
                 inputs.directFlags = inputs.directFlags | DirectSimulationFlags.Occlusion;
             if (transmission)
                 inputs.directFlags = inputs.directFlags | DirectSimulationFlags.Transmission;
+            if (!isActiveAndEnabled)
+                inputs.directFlags = 0; // PROJECT PATCH: in the pool (still in the simulator, see mAddedAtCommit): nothing to compute
+
+            // PROJECT PATCH, see mAddedAtCommit: the pathing outputs are this source's once a pathing run with these inputs ends
+            if ((flags & SimulationFlags.Pathing) != 0)
+            {
+                mPathingInputsSent = IsInSimulator && (inputs.flags & SimulationFlags.Pathing) != 0;
+                if (!mPathingInputsSent)
+                    mPathingSimulated = false;
+            }
 
             mSource.SetInputs(flags, inputs);
         }
@@ -430,6 +520,16 @@ namespace SteamAudio
                 outputs.pathing.eqCoeffsMid = Mathf.Max(0.1f, outputs.pathing.eqCoeffsMid);
                 outputs.pathing.eqCoeffsHigh = Mathf.Max(0.1f, outputs.pathing.eqCoeffsHigh);
             }
+
+            // PROJECT PATCH, see mAddedAtCommit. Direct: the manager has just set this source's inputs (where it is now)
+            // and run the direct simulation. Rendered at once, not at the next Update
+            bool simulated = false;
+            if ((flags & SimulationFlags.Direct) != 0 && !mDirectSimulated && IsInSimulator)
+                simulated = mDirectSimulated = true;
+            if ((flags & SimulationFlags.Pathing) != 0 && !mPathingSimulated && mPathingInputsSent)
+                simulated = mPathingSimulated = true;
+            if (simulated && isActiveAndEnabled && mAudioEngineSource != null)
+                mAudioEngineSource.UpdateParameters(this);
         }
 
         void InitializeDeformedSphereMesh(int nPhi, int nTheta)
