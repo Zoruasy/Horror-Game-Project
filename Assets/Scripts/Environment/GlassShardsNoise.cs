@@ -1,3 +1,4 @@
+using Ami.BroAudio;
 using UnityEngine;
 
 //put this on the glass shards object, together with a collider that covers the area of the shards.
@@ -21,9 +22,8 @@ public class GlassShardsNoise : MonoBehaviour
     [SerializeField] private UnityEngine.CharacterController player;
 
     [Header("Sound Effect (optional)")]
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioClip crunchSound;
-    [SerializeField, Range(0f, 1f)] private float crunchVolume = 1f;
+    [Tooltip("Volume and random clip/pitch are set on the entity in the BroAudio Library.")]
+    [SerializeField] private SoundID crunchSound;
 
     private Collider shardsCollider;
     private bool playerWasOnShards = false;
@@ -86,13 +86,7 @@ public class GlassShardsNoise : MonoBehaviour
 
     private void MakeNoise()
     {
-        if (crunchSound != null)
-        {
-            if (audioSource != null)
-                audioSource.PlayOneShot(crunchSound, crunchVolume);
-            else
-                AudioSource.PlayClipAtPoint(crunchSound, transform.position, crunchVolume);
-        }
+        BroAudio.Play(crunchSound, transform.position);
 
         Vector3 noisePosition = transform.position;
         float rangeSqr = noiseRange * noiseRange;

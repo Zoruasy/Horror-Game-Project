@@ -1,4 +1,5 @@
 using System;
+using Ami.BroAudio;
 using TMPro;
 using UnityEngine.UI;
 
@@ -57,10 +58,9 @@ namespace CharacterController
             AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
 
         [Header("Parry Audio")]
-        [SerializeField] private SoundCue successfulParrySound;
-        [SerializeField] private SoundCue attackGruntSound;
-        [SerializeField] private SoundCue clothesRufflingSound;
-        [SerializeField] private AudioSource parryAudioSource;
+        [SerializeField] private SoundID successfulParrySound;
+        [SerializeField] private SoundID attackGruntSound;
+        [SerializeField] private SoundID clothesRufflingSound;
 
         [Header("Movement polish")]
         public float groundAcceleration = 50f;
@@ -578,15 +578,7 @@ namespace CharacterController
             visionTurning.EndTurnNow();
         }
 
-        private void PlayPlayerSound(SoundCue cue)
-        {
-            if (cue == null) return;
-
-            if (parryAudioSource != null)
-                cue.PlayOneShot(parryAudioSource);
-            else
-                cue.PlayAtPoint(transform.position);
-        }
+        private void PlayPlayerSound(SoundID sound) => BroAudio.Play(sound);
         
         
         

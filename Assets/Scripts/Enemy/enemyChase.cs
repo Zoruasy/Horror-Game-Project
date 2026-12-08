@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Threading;
+using Ami.BroAudio;
 using CharacterController;
 using Unity.Mathematics;
 using UnityEngine;
@@ -21,21 +22,17 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private Color aggroVisionColor = Color.red;
 
     [Header("Sound Effects")]
-    [Tooltip("Plays the alert sounds. Auto-found (or added) on this enemy if left empty.")]
-    [SerializeField] private AudioSource alertAudioSource;
-    [Tooltip("Loops while the enemy is suspicious (and keeps looping while it is aggro). Slowly fades out when the enemy loses its suspicion.")]
-    [SerializeField] private SoundCue suspiciousLoopSound;
+    [Tooltip("Loops while the enemy is suspicious (and keeps looping while it is aggro). Slowly fades out when the enemy loses its suspicion. Tick Loop on the entity in the BroAudio Library.")]
+    [SerializeField] private SoundID suspiciousLoopSound;
     [Tooltip("Seconds the suspicious loop takes to fade in.")]
     [SerializeField] private float suspiciousLoopFadeInTime = 0.5f;
     [Tooltip("Seconds the suspicious loop takes to fade out after the enemy loses its suspicion.")]
     [SerializeField] private float suspiciousLoopFadeOutTime = 3f;
     [Tooltip("Played once when the enemy becomes aggro, on top of the suspicious loop.")]
-    [SerializeField] private SoundCue aggroSound;
+    [SerializeField] private SoundID aggroSound;
     [Tooltip("Played once when the enemy loses all aggro/suspicion and goes back to patrolling.")]
-    [SerializeField] private SoundCue lostSuspicionSound;
-    private AudioSource suspiciousLoopSource; //separate source, so the loop never gets cut off by the other sounds
-    private float suspiciousLoopVolume; //fade volume of the loop, before the door occlusion is applied
-    private SoundOcclusion soundOcclusion; //mutes this enemy's sounds while a closed door is between it and the player
+    [SerializeField] private SoundID lostSuspicionSound;
+    private IAudioPlayer suspiciousLoopPlayer;
     private bool wasAggro = false;
     private bool wasSuspicious = false;
 
@@ -129,7 +126,6 @@ public class enemyChase : MonoBehaviour
     float aggroTimer = 5f;
 
     bool isAggro = false;
-    bool isSuspicious = false;
 
     private bool heardPlayer = false;
     private Vector3 lastHeardPlayerPosition;
@@ -181,7 +177,7 @@ public class enemyChase : MonoBehaviour
         lastHeardPlayerPosition = noisePosition;
     }
 
-    //same rule as the player hearing the enemy (SoundOcclusion): sound travels along the navmesh,
+    //sound travels along the navmesh,
     //so it goes around walls but not through a closed door. noisePosition should be at floor height.
     private bool CanHear(Vector3 noisePosition)
     {
@@ -197,7 +193,6 @@ public class enemyChase : MonoBehaviour
     {
         TryKillPlayerAtCloseRange();
         PlayAlertSounds();
-        ApplySoundOcclusion();
 
         if (visionLight == null)
             return;
@@ -269,77 +264,36 @@ public class enemyChase : MonoBehaviour
         wasSuspicious = suspiciousNow;
     }
 
-    //one shot: doesn't replace the clip that is already playing on the alert source (e.g. the enemy's close sound)
-    private void PlayAlertSoundOnce(SoundCue cue)
-    {
-        if (cue == null || alertAudioSource == null)
-            return;
+    private Transform VoicePoint => eyePoint != null ? eyePoint : transform;
 
-        cue.PlayOneShot(alertAudioSource);
+    //one shot, 3D and following the enemy (BroAudio picks the random clip / pitch set in the Library)
+    private void PlayAlertSoundOnce(SoundID sound)
+    {
+        BroAudio.Play(sound, VoicePoint);
     }
 
     //fades the suspicious loop in while the enemy is suspicious/aggro, and slowly out when it calms down
     private void UpdateSuspiciousLoop(bool shouldPlay)
     {
-        if (suspiciousLoopSound == null || suspiciousLoopSource == null)
-            return;
+        bool playing = suspiciousLoopPlayer != null && suspiciousLoopPlayer.IsActive;
 
-        float fullVolume = suspiciousLoopSound.volume;
-
-        if (shouldPlay && !suspiciousLoopSource.isPlaying)
+        if (shouldPlay && !playing)
         {
-            suspiciousLoopSound.Play(suspiciousLoopSource); //sets the clip, mixer group and pitch from the cue
-            suspiciousLoopVolume = 0f; //start silent, then fade in
+            suspiciousLoopPlayer = BroAudio.Play(suspiciousLoopSound, VoicePoint, suspiciousLoopFadeInTime);
         }
-
-        if (!suspiciousLoopSource.isPlaying)
-            return;
-
-        float targetVolume = shouldPlay ? fullVolume : 0f;
-        float fadeTime = shouldPlay ? suspiciousLoopFadeInTime : suspiciousLoopFadeOutTime;
-        float step = fullVolume / Mathf.Max(fadeTime, 0.01f) * Time.deltaTime;
-        suspiciousLoopVolume = Mathf.MoveTowards(suspiciousLoopVolume, targetVolume, step);
-
-        if (!shouldPlay && suspiciousLoopVolume <= 0f)
-            suspiciousLoopSource.Stop(); //fully faded out
+        else if (!shouldPlay && playing)
+        {
+            suspiciousLoopPlayer.Stop(suspiciousLoopFadeOutTime);
+            suspiciousLoopPlayer = null;
+        }
     }
 
-    //no sound through closed doors: scales both sources by the occlusion volume (0 behind a closed door)
-    //the alert source's volume also scales one shots that are already playing, so they cut out when a door closes
-    private void ApplySoundOcclusion()
+    //the loop follows this enemy, so it must not outlive it
+    private void OnDisable()
     {
-        float occlusion = soundOcclusion != null ? soundOcclusion.Volume : 1f;
-
-        if (alertAudioSource != null)
-            alertAudioSource.volume = occlusion;
-        if (suspiciousLoopSource != null)
-            suspiciousLoopSource.volume = suspiciousLoopVolume * occlusion;
-    }
-
-    //a second audio source with the same 3D settings as the alert source, used for the suspicious loop
-    private void CreateSuspiciousLoopSource()
-    {
-        suspiciousLoopSource = gameObject.AddComponent<AudioSource>();
-        suspiciousLoopSource.playOnAwake = false;
-        suspiciousLoopSource.loop = true;
-        suspiciousLoopSource.volume = 0f;
-
-        if (alertAudioSource == null)
-            return;
-
-        suspiciousLoopSource.spatialBlend = alertAudioSource.spatialBlend;
-        suspiciousLoopSource.rolloffMode = alertAudioSource.rolloffMode;
-        suspiciousLoopSource.minDistance = alertAudioSource.minDistance;
-        suspiciousLoopSource.maxDistance = alertAudioSource.maxDistance;
-        suspiciousLoopSource.dopplerLevel = alertAudioSource.dopplerLevel;
-        suspiciousLoopSource.spread = alertAudioSource.spread;
-        suspiciousLoopSource.priority = alertAudioSource.priority;
-        suspiciousLoopSource.outputAudioMixerGroup = alertAudioSource.outputAudioMixerGroup;
-        if (alertAudioSource.rolloffMode == AudioRolloffMode.Custom)
-        {
-            suspiciousLoopSource.SetCustomCurve(AudioSourceCurveType.CustomRolloff,
-                alertAudioSource.GetCustomCurve(AudioSourceCurveType.CustomRolloff));
-        }
+        if (suspiciousLoopPlayer != null && suspiciousLoopPlayer.IsActive)
+            suspiciousLoopPlayer.Stop();
+        suspiciousLoopPlayer = null;
     }
 
     private void TryKillPlayerAtCloseRange()
@@ -424,20 +378,6 @@ public class enemyChase : MonoBehaviour
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshAgent.stoppingDistance = stoppingDistance; //set the stopping distance to the serialized value
 
-        if (alertAudioSource == null)
-            alertAudioSource = GetComponent<AudioSource>();
-        if (alertAudioSource == null)
-        {
-            alertAudioSource = gameObject.AddComponent<AudioSource>();
-            alertAudioSource.playOnAwake = false;
-            alertAudioSource.spatialBlend = 1f; //3D sound, so the player can hear where the enemy is
-            alertAudioSource.rolloffMode = AudioRolloffMode.Linear;
-            alertAudioSource.maxDistance = 25f;
-        }
-        CreateSuspiciousLoopSource();
-
-        if (!TryGetComponent(out soundOcclusion))
-            soundOcclusion = gameObject.AddComponent<SoundOcclusion>();
 
 
 

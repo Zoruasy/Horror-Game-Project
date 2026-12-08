@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3349099552626207289}
+  - component: {fileID: 1863696807510160965}
   m_Layer: 8
   m_Name: Left Hinge
   m_TagString: Untagged
@@ -32,6 +33,19 @@ Transform:
   - {fileID: 88740908580864734}
   m_Father: {fileID: 917134505015630441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1863696807510160965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678368806495876838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb43d10a308b2f46ad4561774f97e52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioDynamicObject
+  asset: {fileID: 11400000, guid: 51c912767e9145a278ca0e5e5025d739, type: 2}
 --- !u!1 &3121201972682343303
 GameObject:
   m_ObjectHideFlags: 0
@@ -41,6 +55,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7587626565097676058}
+  - component: {fileID: 6481828900628270703}
   m_Layer: 8
   m_Name: Right Hinge
   m_TagString: Untagged
@@ -64,6 +79,19 @@ Transform:
   - {fileID: 5010661407030868390}
   m_Father: {fileID: 917134505015630441}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6481828900628270703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3121201972682343303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb43d10a308b2f46ad4561774f97e52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioDynamicObject
+  asset: {fileID: 11400000, guid: f438efa54c57d113f8bfa72cc6748540, type: 2}
 --- !u!1 &4458868188568627232
 GameObject:
   m_ObjectHideFlags: 0
@@ -80,6 +108,7 @@ GameObject:
   - component: {fileID: 3915007647577611061}
   - component: {fileID: 2369455924566488254}
   - component: {fileID: -4688798904589361450}
+  - component: {fileID: 6005790974293924964}
   m_Layer: 0
   m_Name: TriggerDoublePivotDoor
   m_TagString: Untagged
@@ -676,10 +705,18 @@ MonoBehaviour:
   requiredCode: 1234
   requiredKey: {fileID: 0}
   lockedPrompt: locked
-  audioSource: {fileID: -4688798904589361450}
-  openSound: {fileID: 0}
-  closeSound: {fileID: 0}
-  lockedSound: {fileID: 8300000, guid: fcaf2cdc0aa87224eae755cf9bc1155d, type: 3}
+  openSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lockedSound:
+    _entity: {fileID: 11400000, guid: 9dbefe7d7e089ad34a7f8594e56819a6, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
   lockedSoundCooldown: 1.5
 --- !u!82 &-4688798904589361450
 AudioSource:
@@ -778,6 +815,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6005790974293924964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4458868188568627232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &4477625647226558121
 GameObject:
   m_ObjectHideFlags: 0
@@ -792,6 +844,7 @@ GameObject:
   - component: {fileID: 4254038969256546796}
   - component: {fileID: 4222388088216188523}
   - component: {fileID: 2666451398296174038}
+  - component: {fileID: 5852979160203094454}
   m_Layer: 8
   m_Name: Door
   m_TagString: Untagged
@@ -1135,6 +1188,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &5852979160203094454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4477625647226558121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &6516016863059152097
 GameObject:
   m_ObjectHideFlags: 0
@@ -1149,6 +1217,7 @@ GameObject:
   - component: {fileID: 7883121960287929641}
   - component: {fileID: 6351008025977585683}
   - component: {fileID: 6086900507556144680}
+  - component: {fileID: 7116876816812346101}
   m_Layer: 8
   m_Name: Door
   m_TagString: Untagged
@@ -1492,6 +1561,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &7116876816812346101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6516016863059152097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1001 &1182336408721585159
 PrefabInstance:
   m_ObjectHideFlags: 0

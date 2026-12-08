@@ -84,9 +84,9 @@ public class ElectrocuteMachineButton : Interactable
 
     void ResolveReferences()
     {
-        if (!vialPuzzle) vialPuzzle = FindObjectOfType<VialPuzzleManager>();
-        if (!breaker) breaker = FindObjectOfType<Breaker>();
-        if (!oscilloscope) oscilloscope = FindObjectOfType<OscilloscopeController>();
+        if (!vialPuzzle) vialPuzzle = FindFirstObjectByType<VialPuzzleManager>();
+        if (!breaker) breaker = FindFirstObjectByType<Breaker>();
+        if (!oscilloscope) oscilloscope = FindFirstObjectByType<OscilloscopeController>();
         if (!buttonRenderer) buttonRenderer = GetComponent<Renderer>();
         if (!vialLightRenderer) vialLightRenderer = FindRenderer("VialPuzzleLight");
         if (!breakerLightRenderer) breakerLightRenderer = FindRenderer("BreakerBoxLight");

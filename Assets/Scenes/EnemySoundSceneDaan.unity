@@ -7172,6 +7172,12 @@ MonoBehaviour:
   passiveMoveSpeed: 1
   alertedMoveSpeed: 3
   patrolPoints: {fileID: 149082376}
+  suspiciousLoopSound:
+    _entity: {fileID: 11400000, guid: 58656e7af5c3279e590114b92b8f1cd1, type: 2}
+  aggroSound:
+    _entity: {fileID: 11400000, guid: eeefba73c2ee73d2b90d235f6e9f76ce, type: 2}
+  lostSuspicionSound:
+    _entity: {fileID: 11400000, guid: eb868932a2b48d9458ddcd8bda372f6a, type: 2}
 --- !u!195 &741472329
 NavMeshAgent:
   m_ObjectHideFlags: 0
