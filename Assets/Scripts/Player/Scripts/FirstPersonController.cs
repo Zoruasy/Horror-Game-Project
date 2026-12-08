@@ -43,7 +43,7 @@ namespace CharacterController
         private bool parryInputReady;
         private bool parryTutorialCompleted;
         private float parryTutorialHintUntil;
-        private bool showBackstabTutorial;
+        private bool parriedWithEquippedWeapon;
         private Inventory inventory;
         private WeaponPickup displayedWeapon;
         private GameObject equippedWeaponView;
@@ -303,7 +303,7 @@ namespace CharacterController
             playerCamera.localRotation = Quaternion.Euler(xRotation, 0, currentTilt);
         }
 
-        public bool NeedsParryTutorialTime => HasWeapon && !parryTutorialCompleted;
+        public bool NeedsParryTutorialTime => CanParryWithWeapon && !parryTutorialCompleted;
 
         public bool TryBeginEnemyAttack(enemyChase attacker)
         {
@@ -311,15 +311,15 @@ namespace CharacterController
                 return false;
 
             pendingParryAttacker = attacker;
-            parryInputReady = !NeedsParryTutorialTime;
+            parryInputReady = false;
             parryQueued = false;
             RefreshParryHud();
             if (Debug.isDebugBuild)
-                Debug.Log($"[Parry] Attack started by {attacker.name}. Dagger equipped: {HasWeapon}. Tutorial: {!parryInputReady}.", this);
+                Debug.Log($"[Parry] Attack started by {attacker.name}. Dagger equipped: {HasWeapon}. Tutorial: {NeedsParryTutorialTime}.", this);
             return true;
         }
 
-        public void OpenTutorialParry(enemyChase attacker)
+        public void OpenParryInput(enemyChase attacker)
         {
             if (pendingParryAttacker != attacker) return;
             parryInputReady = true;
@@ -368,16 +368,16 @@ namespace CharacterController
             if (!parryPromptText) return;
 
             string message = null;
-            if (pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && HasWeapon)
+            if (pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && CanParryWithWeapon)
             {
                 if (parryQueued && !parryTutorialCompleted)
                     message = "Guard ready";
                 else if (!parryInputReady)
-                    message = "Wait for the strike...";
+                    message = "Wait for yellow...";
                 else if (CanQueueParry)
-                    message = parryTutorialCompleted ? "[LMB] Parry" : "Press [LMB] to parry now";
+                    message = parryTutorialCompleted ? "[LMB] Parry" : "YELLOW: Press [LMB] to parry";
             }
-            else if (HasWeapon && showBackstabTutorial)
+            else if (HasWeapon && parriedWithEquippedWeapon)
             {
                 message = "Parry successful!\nGet behind the enemy and press [LMB] to strike.";
             }
@@ -498,7 +498,6 @@ namespace CharacterController
                             blood.SpawnBlood(hit.point, hit.normal);
 
                         enemy.KillEnemy();
-                        showBackstabTutorial = false;
                         inventory.Consume(inventory.Get<WeaponPickup>());
                         RefreshParryHud();
                     }
@@ -514,8 +513,10 @@ namespace CharacterController
 
 
 
+        private bool CanParryWithWeapon => HasWeapon && !parriedWithEquippedWeapon;
+
         private bool CanQueueParry =>
-            pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && parryInputReady && HasWeapon && !parryQueued;
+            pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && parryInputReady && CanParryWithWeapon && !parryQueued;
 
         private bool TryQueueParry()
         {
@@ -540,7 +541,7 @@ namespace CharacterController
             bool isPendingAttack = pendingParryAttacker == enemyThatHitsPlayer;
             if (!isPendingAttack) return;
             TryQueueParry();
-            bool parried = HasWeapon && parryQueued;
+            bool parried = CanParryWithWeapon && parryQueued;
             if (Debug.isDebugBuild && !parried)
                 Debug.Log($"[Parry] Missed against {enemyThatHitsPlayer.name}. Input queued: {parryQueued}. Dagger equipped: {HasWeapon}.", this);
             pendingParryAttacker = null;
@@ -561,12 +562,9 @@ namespace CharacterController
             PlayPlayerSound(successfulParrySound);
             TriggerCameraShake(parryShakeIntensity, parryShakeDuration);
             enemyThatHitsPlayer.StaggerByPlayerParry();
-            if (!parryTutorialCompleted)
-            {
-                parryTutorialCompleted = true;
-                showBackstabTutorial = true;
-                RefreshParryHud();
-            }
+            parriedWithEquippedWeapon = true;
+            parryTutorialCompleted = true;
+            RefreshParryHud();
             if (Debug.isDebugBuild)
                 Debug.Log($"[Parry] Success. {enemyThatHitsPlayer.name} was staggered.", this);
             visionTurning.EndTurnNow();
@@ -601,6 +599,7 @@ namespace CharacterController
                 }
 
                 displayedWeapon = weapon;
+                parriedWithEquippedWeapon = false;
                 if (weapon && !parryTutorialCompleted)
                     parryTutorialHintUntil = Time.unscaledTime + 6f;
                 equippedWeaponView = weapon && playerCamera ? CreateEquippedWeaponView(weapon) : null;

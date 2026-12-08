@@ -68,8 +68,9 @@ public class enemyChase : MonoBehaviour
     private float? timeScaleBeforeParryTutorial;
     [SerializeField] private GameObject enemyAttackVisual;
     [SerializeField] private Transform attackBody;
-    private Vector3 attackBodyRestPosition;
-    private Quaternion attackBodyRestRotation;
+    [SerializeField] private Transform attackGlitchBody;
+    private Pose attackBodyRestPose;
+    private Pose attackGlitchRestPose;
     private bool attackBodyPosed;
     private bool isAttacking = false;
 
@@ -223,7 +224,6 @@ public class enemyChase : MonoBehaviour
     {
         isAttacking = true;
         bool tutorial = firstPersonController.NeedsParryTutorialTime;
-        if (firstPersonController.HasWeapon) SetAttackReveal(true);
         yield return new WaitForSeconds(0.35f);
         if (tutorial)
         {
@@ -233,24 +233,29 @@ public class enemyChase : MonoBehaviour
         firstPersonController?.FaceAttacker(this);
         Renderer attackRenderer = enemyAttackVisual ? enemyAttackVisual.GetComponent<Renderer>() : null;
         if (enemyAttackVisual) enemyAttackVisual.SetActive(true);
-        if (attackRenderer) attackRenderer.material.color = Color.blue;
-        yield return AnimateAttackWindup(tutorial ? 0.55f : 1.1f);
-        if (attackRenderer) attackRenderer.material.color = new Color(1f, 0.5f, 0f);
-        yield return new WaitForSeconds(tutorial ? 0.55f : 1.1f);
-        if (attackRenderer) attackRenderer.material.color = Color.red;
+        if (attackRenderer) attackRenderer.material.color = new Color(0.1f, 0.65f, 1f);
+        yield return AnimateAttackWindup(0.55f);
+        if (tutorial) yield return new WaitForSeconds(0.55f);
+
+        if (attackRenderer) attackRenderer.material.color = new Color(1f, 0.72f, 0.05f);
+        if (firstPersonController) firstPersonController.OpenParryInput(this);
 
         if (tutorial && firstPersonController)
         {
             Time.timeScale = 0f;
-            firstPersonController.OpenTutorialParry(this);
             yield return new WaitUntil(() => !isActiveAndEnabled || !firstPersonController
                 || !firstPersonController.IsWaitingForTutorialParry(this));
+        }
+        else
+        {
+            yield return new WaitForSeconds(2.2f);
         }
         RestoreParryTutorialTime();
         if (!isActiveAndEnabled) yield break;
 
         yield return new WaitForSeconds(0.02f);
         firstPersonController?.HitByEnemyAttack(this);
+        if (attackRenderer) attackRenderer.material.color = isStaggered ? new Color(0.2f, 1f, 0.25f) : new Color(1f, 0.12f, 0.12f);
         yield return new WaitForSeconds(0.02f);
 
         if (caughtSequence != null)
@@ -259,14 +264,12 @@ public class enemyChase : MonoBehaviour
         }
         else
         {
-            if (attackRenderer) attackRenderer.material.color = Color.green;
             yield return new WaitForSeconds(1.5f);
         }
         if (enemyAttackVisual) enemyAttackVisual.SetActive(false);
 
         attackVisualCoroutine = null;
         isAttacking = false;
-        if (!isStaggered && caughtSequence == null) SetAttackReveal(false);
 
 
 
@@ -322,22 +325,22 @@ public class enemyChase : MonoBehaviour
 
     private IEnumerator AnimateAttackWindup(float phaseDuration)
     {
-        if (!attackBody)
+        if (!attackBody && !attackGlitchBody)
         {
             yield return new WaitForSeconds(phaseDuration);
             yield break;
         }
 
-        attackBodyRestPosition = attackBody.localPosition;
-        attackBodyRestRotation = attackBody.localRotation;
+        if (attackBody) attackBodyRestPose = new Pose(attackBody.localPosition, attackBody.localRotation);
+        if (attackGlitchBody) attackGlitchRestPose = new Pose(attackGlitchBody.localPosition, attackGlitchBody.localRotation);
         attackBodyPosed = true;
 
         for (float elapsed = 0f; elapsed < phaseDuration && isActiveAndEnabled; elapsed += Time.deltaTime)
         {
             float progress = Mathf.Clamp01(elapsed / phaseDuration);
             float lean = Mathf.Sin(progress * Mathf.PI);
-            attackBody.localPosition = attackBodyRestPosition + new Vector3(0f, -0.035f, -0.06f) * lean;
-            attackBody.localRotation = Quaternion.Euler(-8f * lean, 0f, 0f) * attackBodyRestRotation;
+            ApplyAttackWindupPose(attackBody, attackBodyRestPose, lean);
+            ApplyAttackWindupPose(attackGlitchBody, attackGlitchRestPose, lean);
             yield return null;
         }
 
@@ -348,10 +351,16 @@ public class enemyChase : MonoBehaviour
     {
         if (!attackBodyPosed) return;
         attackBodyPosed = false;
-        if (!attackBody) return;
+        ApplyAttackWindupPose(attackBody, attackBodyRestPose, 0f);
+        ApplyAttackWindupPose(attackGlitchBody, attackGlitchRestPose, 0f);
+    }
 
-        attackBody.localPosition = attackBodyRestPosition;
-        attackBody.localRotation = attackBodyRestRotation;
+    private static void ApplyAttackWindupPose(Transform body, Pose restPose, float lean)
+    {
+        if (!body) return;
+
+        body.localPosition = restPose.position + new Vector3(0f, -0.035f, -0.06f) * lean;
+        body.localRotation = Quaternion.Euler(-8f * lean, 0f, 0f) * restPose.rotation;
     }
 
     private void RestoreParryTutorialTime()
@@ -1025,7 +1034,6 @@ public class enemyChase : MonoBehaviour
             return;
 
         isStaggered = true;
-        SetAttackReveal(true);
 
         if (staggerCoroutine != null)
             StopCoroutine(staggerCoroutine);
@@ -1040,7 +1048,6 @@ public class enemyChase : MonoBehaviour
 
         isStaggered = false;
         ResumeEnemyMovementAfterStagger();
-        if (!isAttacking && caughtSequence == null) SetAttackReveal(false);
         staggerCoroutine = null;
     }
 

@@ -81,8 +81,8 @@ Transform:
   m_GameObject: {fileID: 422090884714988860}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.598, y: 0.143, z: 0.38}
-  m_LocalScale: {x: 0.29999998, y: 1, z: 0.29999998}
+  m_LocalPosition: {x: -0.65, y: 1.35, z: 0.5}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1736357766905781801}
@@ -120,7 +120,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 40613aa0ecfa41ceaa570d3ccc493c56, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -161,7 +161,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -532,12 +532,13 @@ MonoBehaviour:
   aggroTimerInit: 3
   passiveMoveSpeed: 1
   alertedMoveSpeed: 2
-  staggerTime: 1.5
+  staggerTime: 8
   stoppingDistance: 1.4
   personalSpaceDistance: 1.5
   attackReachMargin: 0.3
   enemyAttackVisual: {fileID: 422090884714988860}
   attackBody: {fileID: 6773146012890813173}
+  attackGlitchBody: {fileID: 5416858155779584452}
   detectionPoints: {fileID: 0}
   pointsNeededForAggro: 4
   patrolPoints: {fileID: 0}
