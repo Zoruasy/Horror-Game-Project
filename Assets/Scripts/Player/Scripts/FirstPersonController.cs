@@ -138,6 +138,15 @@ namespace CharacterController
         [HideInInspector] public Vector3 standingCharacterControllerCenter = new Vector3(0, 0.9f, 0);
         [HideInInspector] public float targetCameraY;
 
+        [Header("Detection Points")]
+        [Tooltip("Parent object whose children are the body points the enemies look for. Auto-found as a child named 'DetectionPoints' if left empty.")]
+        public Transform detectionPoints;
+        [Tooltip("The local y of every detection point gets multiplied by this while crouching (or sliding), so the points follow the lower body.")]
+        [Range(0f, 1f)] public float crouchDetectionPointsHeightMultiplier = 0.4f;
+        private Transform[] detectionPointChildren;
+        private float[] detectionPointStandingY;
+        private float currentDetectionPointsMultiplier = 1f;
+
         // cooldown for ledge checks / climbs
         [HideInInspector] public float currentLedgeCooldown;
 
@@ -192,6 +201,7 @@ namespace CharacterController
             if (staminaSystem == null)
                 staminaSystem = GetComponent<PlayerStamina>();
 
+            CacheDetectionPoints();
 
             input = GetComponent<IInputManager>();
             if (input == null)
@@ -215,6 +225,8 @@ namespace CharacterController
 
         private void Update()
         {
+            UpdateDetectionPointsHeight();
+
             if (controlsLocked)
             {
                 if (parryAllowedWhileLocked && !parryQueued && input != null && input.attack && OpenParryWindow())
@@ -275,6 +287,51 @@ namespace CharacterController
 
         }
 
+
+        private void CacheDetectionPoints() //remembers the standing height of every detection point
+        {
+            if (detectionPoints == null)
+                detectionPoints = transform.Find("DetectionPoints");
+
+            if (detectionPoints == null)
+            {
+                Debug.LogWarning("No 'DetectionPoints' object found on the player, detection points won't lower while crouching.", this);
+                return;
+            }
+
+            int count = detectionPoints.childCount;
+            detectionPointChildren = new Transform[count];
+            detectionPointStandingY = new float[count];
+            for (int i = 0; i < count; i++)
+            {
+                detectionPointChildren[i] = detectionPoints.GetChild(i);
+                detectionPointStandingY[i] = detectionPointChildren[i].localPosition.y;
+            }
+        }
+
+        private void UpdateDetectionPointsHeight() //lowers the detection points while crouching, back to normal when standing
+        {
+            if (detectionPointChildren == null)
+                return;
+
+            bool isLow = currentState is PlayerCrouchingState || currentState is PlayerSlidingState;
+            float targetMultiplier = isLow ? crouchDetectionPointsHeightMultiplier : 1f;
+
+            //same smoothing as the camera height, so the points move along with the view
+            currentDetectionPointsMultiplier = enableSmoothCrouch
+                ? Mathf.Lerp(currentDetectionPointsMultiplier, targetMultiplier, Time.deltaTime * 8f)
+                : targetMultiplier;
+
+            for (int i = 0; i < detectionPointChildren.Length; i++)
+            {
+                Transform point = detectionPointChildren[i];
+                if (point == null) continue;
+
+                Vector3 localPosition = point.localPosition;
+                localPosition.y = detectionPointStandingY[i] * currentDetectionPointsMultiplier;
+                point.localPosition = localPosition;
+            }
+        }
 
         private void HandleRotation()
         {

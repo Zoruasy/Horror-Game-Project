@@ -95,7 +95,7 @@ public class enemyChase : MonoBehaviour
     [Header("Detection Points")]
     [Tooltip("Parent object on the player whose children are the body points. Auto-found as a child of the player named 'DetectionPoints' if left empty.")]
     [SerializeField] private Transform detectionPoints;
-    [Tooltip("The enemy only builds up aggro while it sees at least this many detection points. Fewer = it can only get suspicious (unless the player is in the vision box, that is always instant aggro).")]
+    [Tooltip("The enemy has to see at least this many detection points in its view cone to get suspicious or aggro at all. Fewer = it doesn't notice the player. Exception: the player in the vision box is always instant aggro, as long as at least 1 point is in clear line of sight (so not through walls). Once aggro, any visible point keeps the chase going.")]
     [SerializeField] private int pointsNeededForAggro = 4;
     private Transform detectionPointsOwner; //the player the detection points were looked up for
 
@@ -508,12 +508,18 @@ public class enemyChase : MonoBehaviour
             else
                 navMeshAgent.speed = passiveMoveSpeed;
 
+            int pointsNeeded = getPointsNeededForAggro();
             int visiblePoints = countVisibleDetectionPoints();
-            bool seenInVisionBox = isPlayerInVisionBox() && hasLineOfSightToPlayer();
-            bool seesPlayer = visiblePoints > 0 || seenInVisionBox;
+            //player in the vision box + at least 1 point in clear line of sight = always instant aggro
+            bool seenInVisionBox = isSeenInVisionBox();
 
-            //only builds up aggro when it sees enough of the body, otherwise it can only get suspicious
-            bool seesWholePlayer = visiblePoints >= pointsNeededForAggro;
+            //in the view cone it has to see at least pointsNeededForAggro points to get suspicious or aggro at all
+            bool seesEnoughInCone = visiblePoints >= pointsNeeded;
+            bool seesPlayer = seesEnoughInCone || seenInVisionBox;
+
+            //already chasing: any visible point is enough to keep tracking the player (it can't lose them just by them half hiding)
+            if (isAggro && !seesPlayer)
+                seesPlayer = visiblePoints > 0;
 
             if (seesPlayer)
             {
@@ -544,8 +550,8 @@ public class enemyChase : MonoBehaviour
                     {
                         aggroTimer = aggroTimerInit;
 
-                        //slowly becomes aggro while seeing the whole player: faster up close, slower far away
-                        if (seesWholePlayer)
+                        //slowly becomes aggro while seeing enough of the player: faster up close, slower far away
+                        if (seesEnoughInCone)
                             aggroBuildUp += Time.deltaTime / getTimeToAggro();
 
                         //player in the vision box with a clear line of sight = INSTANTLY aggro
@@ -762,7 +768,7 @@ public class enemyChase : MonoBehaviour
         Debug.Log("Enemy killed");
     }
 
-    public bool IsPlayerDetected => isSeeingPlayer() || (isPlayerInVisionBox() && hasLineOfSightToPlayer());
+    public bool IsPlayerDetected => isSeeingPlayer();
     public bool IsStaggered => isStaggered;
 
 
@@ -792,9 +798,41 @@ public class enemyChase : MonoBehaviour
         return false;
     }
 
-    bool isSeeingPlayer()
+    bool isSeeingPlayer() //same rule as the enemy uses to get suspicious: enough points in the view cone, or in the vision box
     {
-        return countVisibleDetectionPoints() > 0;
+        if (countVisibleDetectionPoints() >= getPointsNeededForAggro())
+            return true;
+
+        return isSeenInVisionBox();
+    }
+
+    //the player is in the vision box AND the enemy has a clear line of sight to at least 1 detection point,
+    //so it can't spot the player through a wall. the box sits next to/around the enemy, outside its view cone,
+    //so the view cone is ignored here, only the line of sight counts
+    private bool isSeenInVisionBox()
+    {
+        if (!isPlayerInVisionBox() || eyePoint == null)
+            return false;
+
+        Transform points = getDetectionPoints();
+        if (points == null || points.childCount == 0)
+            return hasLineOfSightToPlayer(); //fallback: only the center
+
+        foreach (Transform point in points)
+        {
+            if (point.gameObject.activeInHierarchy && hasClearRayTo(point.position))
+                return true;
+        }
+
+        return false;
+    }
+
+    //never more than the player actually has, otherwise the enemy could never see the player
+    private int getPointsNeededForAggro()
+    {
+        Transform points = getDetectionPoints();
+        int pointCount = points != null && points.childCount > 0 ? points.childCount : 1; //fallback = only the center
+        return Mathf.Clamp(pointsNeededForAggro, 1, pointCount);
     }
 
     //the references can be empty or point to the player prefab asset instead of the player in the scene
@@ -856,7 +894,7 @@ public class enemyChase : MonoBehaviour
 
         Transform points = getDetectionPoints();
         if (points == null || points.childCount == 0)
-            return isPointInViewCone(getPlayerTarget()) && hasLineOfSightToPlayer() ? 1 : 0; //fallback: only the center, never instant aggro
+            return isPointInViewCone(getPlayerTarget()) && hasLineOfSightToPlayer() ? 1 : 0; //fallback: only the center
 
         int visibleCount = 0;
         foreach (Transform point in points)
@@ -883,24 +921,46 @@ public class enemyChase : MonoBehaviour
         return angle <= viewAngle / 2f; //outside the view angle? not visible.
     }
 
-    private bool hasClearRayTo(Vector3 point) //true if no level geometry is between the eye point and the point
+    private readonly RaycastHit[] sightHits = new RaycastHit[32];
+
+    //true if no level geometry is between the eye point and the point.
+    //casts both ways: one-sided mesh colliders (planes, quads, single-sided walls) are only hit from their front side
+    //(Physics.queriesHitBackfaces is off in this project), so a single ray could slip through them from behind
+    private bool hasClearRayTo(Vector3 point)
     {
-        Vector3 directionToPoint = point - eyePoint.position;
+        Vector3 eye = eyePoint.position;
+        return !isSightBlocked(eye, point) && !isSightBlocked(point, eye);
+    }
+
+    //checks EVERY hit along the line, not only the first one: anything that is not the player or this enemy blocks the view
+    private bool isSightBlocked(Vector3 from, Vector3 to)
+    {
+        Vector3 direction = to - from;
+        float distance = direction.magnitude;
+        if (distance < 0.0001f)
+            return false;
 
         int sightMask = Physics.DefaultRaycastLayers & ~(1 << gameObject.layer);
-        if (Physics.Raycast(
-                eyePoint.position,
-                directionToPoint.normalized,
-                out RaycastHit hit,
-                directionToPoint.magnitude,
-                sightMask,
-                QueryTriggerInteraction.Ignore))
+        int hitCount = Physics.RaycastNonAlloc(
+            from,
+            direction / distance,
+            sightHits,
+            distance,
+            sightMask,
+            QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < hitCount; i++)
         {
-            //hitting the player's own body on the way to the point still counts as seeing it
-            return hit.transform == player || hit.transform.IsChildOf(player);
+            Transform hitTransform = sightHits[i].transform;
+            if (player != null && (hitTransform == player || hitTransform.IsChildOf(player)))
+                continue; //the player's own body doesn't block its own points
+            if (hitTransform == transform || hitTransform.IsChildOf(transform))
+                continue; //neither does the enemy's own body
+
+            return true;
         }
 
-        return true; //nothing in the way
+        return false;
     }
 
     private void OnDrawGizmosSelected() //green = visible point, red = blocked/outside the cone
@@ -931,23 +991,7 @@ public class enemyChase : MonoBehaviour
         if (player == null || eyePoint == null)
             return false;
 
-        Vector3 directionToPlayer = getPlayerTarget() - eyePoint.position;
-
-        int sightMask = Physics.DefaultRaycastLayers & ~(1 << gameObject.layer);
-        if (Physics.Raycast(
-                eyePoint.position,
-                directionToPlayer.normalized,
-                out RaycastHit hit,
-                directionToPlayer.magnitude,
-                sightMask,
-                QueryTriggerInteraction.Ignore))
-        {
-            bool hitPlayer = hit.transform == player.transform || hit.transform.IsChildOf(player);
-            bool isOnPlayerLayer = (playerDetectMask.value & (1 << hit.transform.gameObject.layer)) != 0;
-            return hitPlayer && isOnPlayerLayer;
-        }
-
-        return false;
+        return hasClearRayTo(getPlayerTarget());
     }
 
 

@@ -276,6 +276,7 @@ MonoBehaviour:
   attackRange: 1
   attackCooldown: 0.5
   backstabThreshold: 0.3
+  faceAttackerDuration: 0.6
   parryWindowTime: 0.3
   parryCooldown: 1
   parryShakeIntensity: 1
@@ -328,6 +329,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   WeaponAvailableUIText: {fileID: 0}
+  parryPromptText: {fileID: 0}
   walkingBobSpeed: 10
   sprintingBobSpeed: 16
   walkingBobIntensity: 0.05
@@ -353,6 +355,8 @@ MonoBehaviour:
   standingCharacterControllerHeight: 1.8
   standingCharacterControllerCenter: {x: 0, y: 0.9, z: 0}
   targetCameraY: 0
+  detectionPoints: {fileID: 0}
+  crouchDetectionPointsHeightMultiplier: 0.35
   currentLedgeCooldown: 0
   ledgeLayer:
     serializedVersion: 2
