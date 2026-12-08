@@ -370,16 +370,16 @@ namespace CharacterController
             string message = null;
             if (pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && CanParryWithWeapon)
             {
-                if (parryQueued && !parryTutorialCompleted)
-                    message = "Guard ready";
+                if (parryQueued)
+                    message = "<color=#FFE34F><b>Guard ready</b></color>";
                 else if (!parryInputReady)
-                    message = "Wait for yellow...";
+                    message = "<color=#57C9FF><b>WAIT</b></color>";
                 else if (CanQueueParry)
-                    message = parryTutorialCompleted ? "[LMB] Parry" : "YELLOW: Press [LMB] to parry";
+                    message = "<color=#FFE34F><size=48><b>[LMB] PARRY NOW</b></size></color>";
             }
             else if (HasWeapon && parriedWithEquippedWeapon)
             {
-                message = "Parry successful!\nGet behind the enemy and press [LMB] to strike.";
+                message = "<color=#72FF87><b>Parry successful!</b></color>\nGet behind the enemy and press [LMB] to strike.";
             }
             else if (HasWeapon && !parryTutorialCompleted && Time.unscaledTime < parryTutorialHintUntil)
             {
