@@ -21,7 +21,9 @@ public class RealityObject : MonoBehaviour
     [SerializeField] private float glitchRadius = 6f;
     [SerializeField] private Renderer[] glitchOverRealObjects; // shimmer shown over invisible enemies
 
-    public bool TriggersGlitch => triggersUIGlitch;
+    private bool revealedWithoutGlitch;
+
+    public bool TriggersGlitch => triggersUIGlitch && !revealedWithoutGlitch;
     public float GlitchRadius => glitchRadius;
 
     private void Reset() => realObjectRenderers = GetComponentsInChildren<Renderer>();
@@ -31,16 +33,24 @@ public class RealityObject : MonoBehaviour
 
     public void Apply(bool flash)
     {
-        bool visible = mode == RevealMode.VisibleOnlyInFlash ? flash : !flash;
+        bool visible = revealedWithoutGlitch || (mode == RevealMode.VisibleOnlyInFlash ? flash : !flash);
 
         foreach (var r in realObjectRenderers) if (r) r.enabled = visible;
         foreach (var r in realLights) if (r) r.enabled = visible;
-        if (flash) SetGlitch(0f);
+        if (flash || revealedWithoutGlitch) SetGlitch(0f);
+    }
+
+    public void SetRevealedWithoutGlitch(bool reveal)
+    {
+        revealedWithoutGlitch = reveal;
+        Apply(FlashActive);
     }
 
     // 0 = no glitch, 1 = strongest
     public void SetGlitch(float intensity)
     {
+        if (revealedWithoutGlitch) intensity = 0f;
+
         foreach (var g in glitchOverRealObjects)
         {
             if (!g) continue;

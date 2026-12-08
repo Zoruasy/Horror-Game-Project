@@ -65,7 +65,12 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private float attackReachMargin = 0.3f;
     private bool isHoldingNearPlayer = false;
     private Coroutine attackVisualCoroutine;
+    private float? timeScaleBeforeParryTutorial;
     [SerializeField] private GameObject enemyAttackVisual;
+    [SerializeField] private Transform attackBody;
+    private Vector3 attackBodyRestPosition;
+    private Quaternion attackBodyRestRotation;
+    private bool attackBodyPosed;
     private bool isAttacking = false;
 
 
@@ -207,7 +212,7 @@ public class enemyChase : MonoBehaviour
 
     private void StartAttackVisual()
     {
-        if (isAttacking == false)
+        if (!isAttacking && firstPersonController && firstPersonController.TryBeginEnemyAttack(this))
         {
             attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
         }
@@ -217,24 +222,51 @@ public class enemyChase : MonoBehaviour
     private IEnumerator AttackVisualSequence()
     {
         isAttacking = true;
-        firstPersonController.FaceAttacker(transform);
-        enemyAttackVisual.SetActive(true);
-        enemyAttackVisual.GetComponent<Renderer>().material.color = Color.blue;
-        yield return new WaitForSeconds(0.4f);
-        enemyAttackVisual.GetComponent<Renderer>().material.color = new Color(1f, 0.5f, 0f);
-        yield return new WaitForSeconds(0.4f);
-        enemyAttackVisual.GetComponent<Renderer>().material.color = Color.red;
+        bool tutorial = firstPersonController.NeedsParryTutorialTime;
+        if (firstPersonController.HasWeapon) SetAttackReveal(true);
+        yield return new WaitForSeconds(0.35f);
+        if (tutorial)
+        {
+            timeScaleBeforeParryTutorial = Time.timeScale;
+            Time.timeScale *= 0.35f;
+        }
+        firstPersonController?.FaceAttacker(this);
+        Renderer attackRenderer = enemyAttackVisual ? enemyAttackVisual.GetComponent<Renderer>() : null;
+        if (enemyAttackVisual) enemyAttackVisual.SetActive(true);
+        if (attackRenderer) attackRenderer.material.color = Color.blue;
+        yield return AnimateAttackWindup(tutorial ? 0.55f : 1.1f);
+        if (attackRenderer) attackRenderer.material.color = new Color(1f, 0.5f, 0f);
+        yield return new WaitForSeconds(tutorial ? 0.55f : 1.1f);
+        if (attackRenderer) attackRenderer.material.color = Color.red;
+
+        if (tutorial && firstPersonController)
+        {
+            Time.timeScale = 0f;
+            firstPersonController.OpenTutorialParry(this);
+            yield return new WaitUntil(() => !isActiveAndEnabled || !firstPersonController
+                || !firstPersonController.IsWaitingForTutorialParry(this));
+        }
+        RestoreParryTutorialTime();
+        if (!isActiveAndEnabled) yield break;
 
         yield return new WaitForSeconds(0.02f);
         firstPersonController?.HitByEnemyAttack(this);
         yield return new WaitForSeconds(0.02f);
 
-        enemyAttackVisual.GetComponent<Renderer>().material.color = Color.green;
-        yield return new WaitForSeconds(1.5f);
-        enemyAttackVisual.SetActive(false);
+        if (caughtSequence != null)
+        {
+            yield return caughtSequence;
+        }
+        else
+        {
+            if (attackRenderer) attackRenderer.material.color = Color.green;
+            yield return new WaitForSeconds(1.5f);
+        }
+        if (enemyAttackVisual) enemyAttackVisual.SetActive(false);
 
         attackVisualCoroutine = null;
         isAttacking = false;
+        if (!isStaggered && caughtSequence == null) SetAttackReveal(false);
 
 
 
@@ -288,9 +320,61 @@ public class enemyChase : MonoBehaviour
         }
     }
 
+    private IEnumerator AnimateAttackWindup(float phaseDuration)
+    {
+        if (!attackBody)
+        {
+            yield return new WaitForSeconds(phaseDuration);
+            yield break;
+        }
+
+        attackBodyRestPosition = attackBody.localPosition;
+        attackBodyRestRotation = attackBody.localRotation;
+        attackBodyPosed = true;
+
+        for (float elapsed = 0f; elapsed < phaseDuration && isActiveAndEnabled; elapsed += Time.deltaTime)
+        {
+            float progress = Mathf.Clamp01(elapsed / phaseDuration);
+            float lean = Mathf.Sin(progress * Mathf.PI);
+            attackBody.localPosition = attackBodyRestPosition + new Vector3(0f, -0.035f, -0.06f) * lean;
+            attackBody.localRotation = Quaternion.Euler(-8f * lean, 0f, 0f) * attackBodyRestRotation;
+            yield return null;
+        }
+
+        ResetAttackWindupPose();
+    }
+
+    private void ResetAttackWindupPose()
+    {
+        if (!attackBodyPosed) return;
+        attackBodyPosed = false;
+        if (!attackBody) return;
+
+        attackBody.localPosition = attackBodyRestPosition;
+        attackBody.localRotation = attackBodyRestRotation;
+    }
+
+    private void RestoreParryTutorialTime()
+    {
+        if (timeScaleBeforeParryTutorial is not float previousTimeScale) return;
+        Time.timeScale = previousTimeScale;
+        timeScaleBeforeParryTutorial = null;
+    }
+
     //the loop follows this enemy, so it must not outlive it
     private void OnDisable()
     {
+        ResetAttackWindupPose();
+        RestoreParryTutorialTime();
+        SetAttackReveal(false);
+
+        if (timeScaleBeforeCaught is float previousTimeScale)
+        {
+            Time.timeScale = previousTimeScale;
+            if (firstPersonController) firstPersonController.SetCaughtControlsLocked(false);
+            timeScaleBeforeCaught = null;
+        }
+
         if (suspiciousLoopPlayer != null && suspiciousLoopPlayer.IsActive)
             suspiciousLoopPlayer.Stop();
         suspiciousLoopPlayer = null;
@@ -368,9 +452,53 @@ public class enemyChase : MonoBehaviour
                (playerDetectMask.value & (1 << hit.transform.gameObject.layer)) != 0;
     }
 
+    private Coroutine caughtSequence;
+    private float? timeScaleBeforeCaught;
+
+    private void SetAttackReveal(bool reveal)
+    {
+        if (TryGetComponent(out RealityObject reality))
+            reality.SetRevealedWithoutGlitch(reveal);
+    }
+
     public void PlayerDies()
     {
+        if (caughtSequence != null) return;
+
+        SetAttackReveal(true);
+        caughtSequence = StartCoroutine(ShowCaughtThenReset());
+    }
+
+    private IEnumerator ShowCaughtThenReset() // overlay of getting caught
+    {
+        yield return new WaitForSecondsRealtime(0.35f);
+
+        var overlay = new GameObject("Caught Overlay", typeof(RectTransform), typeof(Canvas));
+        overlay.transform.SetParent(transform, false);
+        Canvas canvas = overlay.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+
+        var message = new GameObject("Caught Message", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI));
+        message.transform.SetParent(overlay.transform, false);
+        var label = message.GetComponent<TMPro.TextMeshProUGUI>();
+        label.text = "You got caught.."; // text when you get caught with the enemy
+        label.alignment = TMPro.TextAlignmentOptions.Center;
+        label.fontSize = 42f;
+        label.color = Color.white;
+        label.raycastTarget = false;
+        label.rectTransform.sizeDelta = new Vector2(420f, 90f);
+
+        if (firstPersonController) firstPersonController.SetCaughtControlsLocked(true);
+        timeScaleBeforeCaught = Time.timeScale;
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(2f);
+
+        Time.timeScale = 1f;
+        timeScaleBeforeCaught = null;
         SaveSystem.ResetLevel();
+        Destroy(overlay);
+        caughtSequence = null;
     }
 
     private void Start()
@@ -897,6 +1025,7 @@ public class enemyChase : MonoBehaviour
             return;
 
         isStaggered = true;
+        SetAttackReveal(true);
 
         if (staggerCoroutine != null)
             StopCoroutine(staggerCoroutine);
@@ -911,6 +1040,7 @@ public class enemyChase : MonoBehaviour
 
         isStaggered = false;
         ResumeEnemyMovementAfterStagger();
+        if (!isAttacking && caughtSequence == null) SetAttackReveal(false);
         staggerCoroutine = null;
     }
 

@@ -37,17 +37,22 @@ namespace CharacterController
         public float backstabThreshold = 0.3f;
         [Tooltip("VisionTurningSE turn duration when an enemy attacks. Keep it short: the hit lands ~0.8s after the attack starts.")]
         public float faceAttackerDuration = 0.6f;
-        private bool parryAllowedWhileLocked;
+        private bool caughtControlsLocked;
+        private enemyChase pendingParryAttacker;
         private bool parryQueued;
+        private bool parryInputReady;
+        private bool parryTutorialCompleted;
+        private float parryTutorialHintUntil;
+        private bool showBackstabTutorial;
         private Inventory inventory;
+        private WeaponPickup displayedWeapon;
+        private GameObject equippedWeaponView;
+        private static readonly Vector3 EquippedWeaponPosition = new Vector3(0.19f, -0.15f, 0.52f);
+        private static readonly Quaternion EquippedWeaponRotation = Quaternion.Euler(-35f, -20f, 16f);
+        private float parryPoseStartedAt = float.NegativeInfinity;
         public bool HasWeapon => inventory && inventory.Has<WeaponPickup>();
 
         [Header("Parry Settings")] 
-        public float parryWindowTime = 0.3f;
-        [HideInInspector] private Coroutine parryCoroutine;
-        [HideInInspector] private bool isParryWindowOpen = false;
-        public float parryCooldown = 1f; // not used but can be used later
-        [HideInInspector] private bool isParryOnCooldown = false;
         [SerializeField, Min(0f)] private float parryShakeIntensity = 1f;
         [SerializeField, Min(0.01f)] private float parryShakeDuration = 0.16f;
         [SerializeField, Min(0f)] private float parryShakePositionAmplitude = 0.018f;
@@ -171,6 +176,7 @@ namespace CharacterController
             visionTurning = GetComponent<VisionTurningSE>();
             if (visionTurning == null)
                 visionTurning = gameObject.AddComponent<VisionTurningSE>();
+            if (parryPromptText) parryPromptText.rectTransform.sizeDelta = new Vector2(560f, 90f);
             ShowParryPrompt(false);
             interactor = GetComponent<PlayerInteractor>();
             cam = playerCamera.GetComponent<Camera>();
@@ -207,7 +213,7 @@ namespace CharacterController
 
             currentState = states.Grounded();
             currentState?.EnterState();
-            RefreshWeaponUi();
+            RefreshEquippedWeapon();
 
             if ((Application.isEditor || Debug.isDebugBuild) && !TryGetComponent<GodModeHotkeys>(out _))
                 gameObject.AddComponent<GodModeHotkeys>();
@@ -215,14 +221,12 @@ namespace CharacterController
 
         private void Update()
         {
-            if (controlsLocked)
+            if (caughtControlsLocked) return;
+
+            bool pressedParry = TryQueueParry();
+            RefreshParryHud();
+            if (controlsLocked || pressedParry)
             {
-                if (parryAllowedWhileLocked && !parryQueued && input != null && input.attack && OpenParryWindow())
-                {
-                    parryQueued = true;
-                    ShowParryPrompt(false);
-                    Debug.Log("Parry sucess.");
-                }
                 UpdateVisuals();
                 return;
             }
@@ -299,15 +303,36 @@ namespace CharacterController
             playerCamera.localRotation = Quaternion.Euler(xRotation, 0, currentTilt);
         }
 
-        public void FaceAttacker(Transform attacker)
-        {
-            if (GodMode.Protects(this)) return;
-            if (!HasWeapon) return;
+        public bool NeedsParryTutorialTime => HasWeapon && !parryTutorialCompleted;
 
-            parryAllowedWhileLocked = true;
+        public bool TryBeginEnemyAttack(enemyChase attacker)
+        {
+            if (caughtControlsLocked || (pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled))
+                return false;
+
+            pendingParryAttacker = attacker;
+            parryInputReady = !NeedsParryTutorialTime;
             parryQueued = false;
-            ShowParryPrompt(true);
-            visionTurning.TurnTo(attacker.position, faceAttackerDuration);
+            RefreshParryHud();
+            if (Debug.isDebugBuild)
+                Debug.Log($"[Parry] Attack started by {attacker.name}. Dagger equipped: {HasWeapon}. Tutorial: {!parryInputReady}.", this);
+            return true;
+        }
+
+        public void OpenTutorialParry(enemyChase attacker)
+        {
+            if (pendingParryAttacker != attacker) return;
+            parryInputReady = true;
+            RefreshParryHud();
+        }
+
+        public bool IsWaitingForTutorialParry(enemyChase attacker) =>
+            isActiveAndEnabled && pendingParryAttacker == attacker && CanQueueParry;
+
+        public void FaceAttacker(enemyChase attacker)
+        {
+            if (pendingParryAttacker == attacker)
+                visionTurning.TurnTo(attacker.transform.position, faceAttackerDuration, adjustPitch: false);
         }
 
         public void SetPitchFromExternal(float pitch)
@@ -320,20 +345,55 @@ namespace CharacterController
             visionZoomAmount = Mathf.Max(0f, amount);
         }
 
+        public void SetCaughtControlsLocked(bool locked)
+        {
+            caughtControlsLocked = locked;
+            if (locked)
+            {
+                visionTurning.EndTurnNow();
+                ShowParryPrompt(false);
+            }
+
+            SetControlsLocked(locked);
+            if (interactor) interactor.SetControlsLocked(locked);
+        }
+
         public void SetControlsLocked(bool locked)
         {
             controlsLocked = locked;
-            if (!locked)
+        }
+
+        private void RefreshParryHud()
+        {
+            if (!parryPromptText) return;
+
+            string message = null;
+            if (pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && HasWeapon)
             {
-                parryAllowedWhileLocked = false;
-                parryQueued = false;
-                ShowParryPrompt(false);
+                if (parryQueued && !parryTutorialCompleted)
+                    message = "Guard ready";
+                else if (!parryInputReady)
+                    message = "Wait for the strike...";
+                else if (CanQueueParry)
+                    message = parryTutorialCompleted ? "[LMB] Parry" : "Press [LMB] to parry now";
             }
+            else if (HasWeapon && showBackstabTutorial)
+            {
+                message = "Parry successful!\nGet behind the enemy and press [LMB] to strike.";
+            }
+            else if (HasWeapon && !parryTutorialCompleted && Time.unscaledTime < parryTutorialHintUntil)
+            {
+                message = "Dagger equipped\nPress [LMB] when the enemy attacks";
+            }
+
+            if (message != null && parryPromptText.text != message)
+                parryPromptText.text = message;
+            ShowParryPrompt(message != null);
         }
 
         private void ShowParryPrompt(bool show)
         {
-            if (parryPromptText != null)
+            if (parryPromptText && parryPromptText.gameObject.activeSelf != show)
                 parryPromptText.gameObject.SetActive(show);
         }
 
@@ -344,6 +404,8 @@ namespace CharacterController
 
         public void UpdateVisuals()
         {
+            UpdateParryWeaponPose();
+
             if (!useFovKick)
             {
                 targetFov = normalFov;
@@ -423,16 +485,12 @@ namespace CharacterController
                 if (enemy != null)
                 {
 
-                    Vector3 myForward = transform.forward;
-                    Vector3 enemyForward = enemy.transform.forward;
-                    myForward.y = 0f;
-                    enemyForward.y = 0f;
-                    
-
-                    float dot = Vector3.Dot(myForward.normalized, enemyForward.normalized);
-
-                    bool canBackstab = dot >= backstabThreshold && !enemy.IsPlayerDetected;
-                    if (HasWeapon && (canBackstab || enemy.IsStaggered))
+                    Vector3 toPlayer = Vector3.ProjectOnPlane(transform.position - enemy.transform.position, Vector3.up);
+                    Vector3 enemyForward = Vector3.ProjectOnPlane(enemy.transform.forward, Vector3.up);
+                    float dot = Vector3.Dot(toPlayer.normalized, enemyForward.normalized);
+                    bool isBehindEnemy = dot < -backstabThreshold;
+                    bool canBackstab = isBehindEnemy && (!enemy.IsPlayerDetected || enemy.IsStaggered);
+                    if (HasWeapon && canBackstab)
                     {
                         // Bloed eerst spawnen, voordat de enemy eventueel vernietigd wordt
                         BloodSpatterScript blood = hit.collider.GetComponentInParent<BloodSpatterScript>();
@@ -440,7 +498,9 @@ namespace CharacterController
                             blood.SpawnBlood(hit.point, hit.normal);
 
                         enemy.KillEnemy();
+                        showBackstabTutorial = false;
                         inventory.Consume(inventory.Get<WeaponPickup>());
+                        RefreshParryHud();
                     }
                     else
                     {
@@ -454,60 +514,45 @@ namespace CharacterController
 
 
 
-        private bool OpenParryWindow()
+        private bool CanQueueParry =>
+            pendingParryAttacker && pendingParryAttacker.isActiveAndEnabled && parryInputReady && HasWeapon && !parryQueued;
+
+        private bool TryQueueParry()
         {
-            if (!HasWeapon)
-                return false;
+            if (!CanQueueParry) return false;
 
-            if (isParryOnCooldown == false)
-            {
-                PlayPlayerSound(attackGruntSound);
-                PlayPlayerSound(clothesRufflingSound);
-                parryCoroutine = StartCoroutine(ParryWindow());
-                return true;
-            }
+            bool pressed = (input != null && input.attack)
+                || (Mouse.current?.leftButton.wasPressedThisFrame ?? false)
+                || (Keyboard.current?.enterKey.wasPressedThisFrame ?? false);
+            if (!pressed) return false;
 
-            Debug.Log("parry is on cooldown");
-            return false;
-        }
-
-        private IEnumerator ParryWindow()
-        {
-            isParryOnCooldown = true;
-            isParryWindowOpen = true;
-            
-            Debug.Log("OpenParryWindow");
-            yield return new WaitForSeconds(parryWindowTime);
-            Debug.Log("Parry Window Closed");
-            
-            isParryWindowOpen = false;
-            
-            yield return new WaitForSeconds(parryCooldown - parryWindowTime);
-            isParryOnCooldown = false;
-            parryCoroutine = null;
-            Debug.Log("Parry cooldown OVER");
-            
+            parryQueued = true;
+            parryPoseStartedAt = Time.time;
+            if (Debug.isDebugBuild)
+                Debug.Log($"[Parry] Input accepted for {pendingParryAttacker.name}.", this);
+            PlayPlayerSound(attackGruntSound);
+            PlayPlayerSound(clothesRufflingSound);
+            return true;
         }
 
         public void HitByEnemyAttack(enemyChase enemyThatHitsPlayer)
         {
-            ShowParryPrompt(false);
-            bool parried = isParryWindowOpen || parryQueued;
+            bool isPendingAttack = pendingParryAttacker == enemyThatHitsPlayer;
+            if (!isPendingAttack) return;
+            TryQueueParry();
+            bool parried = HasWeapon && parryQueued;
+            if (Debug.isDebugBuild && !parried)
+                Debug.Log($"[Parry] Missed against {enemyThatHitsPlayer.name}. Input queued: {parryQueued}. Dagger equipped: {HasWeapon}.", this);
+            pendingParryAttacker = null;
             parryQueued = false;
-            if (GodMode.Protects(this))
-            {
-                visionTurning.EndTurnNow();
-                return;
-            }
+            ShowParryPrompt(false);
 
             if (parried)
-            {
                 triggerParry(enemyThatHitsPlayer);
-            }
+            else if (GodMode.Protects(this))
+                visionTurning.EndTurnNow();
             else
-            {
                 enemyThatHitsPlayer.PlayerDies();
-            }
         }
         
 
@@ -515,9 +560,15 @@ namespace CharacterController
         {
             PlayPlayerSound(successfulParrySound);
             TriggerCameraShake(parryShakeIntensity, parryShakeDuration);
-            // stagger enemy functionality on the correct enemy that attacks you
-            Debug.Log("will stagger the attacking enemy rn:) ( after attack is implemented");
             enemyThatHitsPlayer.StaggerByPlayerParry();
+            if (!parryTutorialCompleted)
+            {
+                parryTutorialCompleted = true;
+                showBackstabTutorial = true;
+                RefreshParryHud();
+            }
+            if (Debug.isDebugBuild)
+                Debug.Log($"[Parry] Success. {enemyThatHitsPlayer.name} was staggered.", this);
             visionTurning.EndTurnNow();
         }
 
@@ -528,20 +579,89 @@ namespace CharacterController
         public void PickUpWeapon(){}
         private void OnEnable()
         {
-            if (inventory) inventory.Changed += RefreshWeaponUi;
+            if (inventory) inventory.Changed += RefreshEquippedWeapon;
+            RefreshEquippedWeapon();
         }
 
         private void OnDisable()
         {
-            if (inventory) inventory.Changed -= RefreshWeaponUi;
+            if (inventory) inventory.Changed -= RefreshEquippedWeapon;
+            if (equippedWeaponView) equippedWeaponView.SetActive(false);
         }
 
-        private void RefreshWeaponUi()
+        private void RefreshEquippedWeapon()
         {
+            WeaponPickup weapon = inventory ? inventory.Get<WeaponPickup>() : null;
+            if (weapon != displayedWeapon)
+            {
+                if (equippedWeaponView)
+                {
+                    equippedWeaponView.SetActive(false);
+                    Destroy(equippedWeaponView);
+                }
+
+                displayedWeapon = weapon;
+                if (weapon && !parryTutorialCompleted)
+                    parryTutorialHintUntil = Time.unscaledTime + 6f;
+                equippedWeaponView = weapon && playerCamera ? CreateEquippedWeaponView(weapon) : null;
+            }
+
+            if (equippedWeaponView) equippedWeaponView.SetActive(isActiveAndEnabled);
             if (WeaponAvailableUIText != null)
             {
                 WeaponAvailableUIText.text = HasWeapon ? "Weapon: Equipped" : "Weapon: Not Equipped";
             }
+        }
+
+        private void UpdateParryWeaponPose()
+        {
+            if (!equippedWeaponView || float.IsNegativeInfinity(parryPoseStartedAt)) return;
+
+            const float raiseDuration = 0.08f;
+            const float returnDuration = 0.22f;
+            float elapsed = Time.time - parryPoseStartedAt;
+            float amount = elapsed < raiseDuration
+                ? Mathf.SmoothStep(0f, 1f, elapsed / raiseDuration)
+                : Mathf.SmoothStep(1f, 0f, (elapsed - raiseDuration) / returnDuration);
+
+            Transform weaponPose = equippedWeaponView.transform;
+            weaponPose.localPosition = EquippedWeaponPosition + new Vector3(-0.09f, 0.08f, -0.03f) * amount;
+            Quaternion guardRotation = Quaternion.Euler(-62f, -52f, 62f);
+            weaponPose.localRotation = Quaternion.Slerp(EquippedWeaponRotation, guardRotation, amount);
+
+            if (elapsed >= raiseDuration + returnDuration)
+                parryPoseStartedAt = float.NegativeInfinity;
+        }
+
+        private GameObject CreateEquippedWeaponView(WeaponPickup weapon)
+        {
+            var view = new GameObject("Equipped Dagger");
+            view.transform.SetParent(playerCamera, false);
+            view.transform.localPosition = EquippedWeaponPosition;
+            view.transform.localRotation = EquippedWeaponRotation;
+            view.transform.localScale = Vector3.one * 0.12f;
+
+            foreach (MeshRenderer source in weapon.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (!source.enabled || !source.TryGetComponent(out MeshFilter mesh) || !mesh.sharedMesh)
+                    continue;
+
+                var part = new GameObject(source.name);
+                part.layer = playerCamera.gameObject.layer;
+                part.transform.SetParent(view.transform, false);
+
+                Matrix4x4 relativePose = weapon.transform.worldToLocalMatrix * source.transform.localToWorldMatrix;
+                part.transform.localPosition = relativePose.GetColumn(3);
+                part.transform.localRotation = relativePose.rotation;
+                part.transform.localScale = relativePose.lossyScale;
+
+                part.AddComponent<MeshFilter>().sharedMesh = mesh.sharedMesh;
+                MeshRenderer renderer = part.AddComponent<MeshRenderer>();
+                renderer.sharedMaterials = source.sharedMaterials;
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+            }
+
+            return view;
         }
 
         public bool CheckLedge(out Vector3 climbPosition)

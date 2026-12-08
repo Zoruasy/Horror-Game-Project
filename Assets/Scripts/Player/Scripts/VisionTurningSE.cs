@@ -70,7 +70,7 @@ public class VisionTurningSE : MonoBehaviour
 
     public void TurnTo(Vector3 worldPoint) => TurnTo(worldPoint, turnDuration);
 
-    public void TurnTo(Vector3 worldPoint, float duration)
+    public void TurnTo(Vector3 worldPoint, float duration, bool adjustPitch = true)
     {
         if (playerController == null || isTurning)
             return;
@@ -100,7 +100,7 @@ public class VisionTurningSE : MonoBehaviour
         startBodyRotation = playerController.transform.rotation;
         targetBodyRotation = startBodyRotation * Quaternion.Euler(0f, yaw, 0f);
         startCameraRotation = playerCamera.localRotation;
-        targetCameraRotation = Quaternion.Euler(targetPitch, 0f, 0f);
+        targetCameraRotation = adjustPitch ? Quaternion.Euler(targetPitch, 0f, 0f) : startCameraRotation;
         startPitch = Mathf.DeltaAngle(0f, startCameraRotation.eulerAngles.x);
         turnTimer = 0f;
         activeDuration = duration;
