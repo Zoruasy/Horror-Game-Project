@@ -270,6 +270,7 @@ public class enemyChase : MonoBehaviour
 
         attackVisualCoroutine = null;
         isAttacking = false;
+        if (!isStaggered) SetParryGlitch(false);
 
 
 
@@ -376,6 +377,7 @@ public class enemyChase : MonoBehaviour
         ResetAttackWindupPose();
         RestoreParryTutorialTime();
         SetAttackReveal(false);
+        SetParryGlitch(false);
 
         if (timeScaleBeforeCaught is float previousTimeScale)
         {
@@ -463,6 +465,12 @@ public class enemyChase : MonoBehaviour
 
     private Coroutine caughtSequence;
     private float? timeScaleBeforeCaught;
+
+    public void SetParryGlitch(bool active)
+    {
+        if (TryGetComponent(out RealityObject reality))
+            reality.SetParryGlitch(active);
+    }
 
     private void SetAttackReveal(bool reveal)
     {
@@ -1047,6 +1055,7 @@ public class enemyChase : MonoBehaviour
         yield return new WaitForSeconds(staggerTime);
 
         isStaggered = false;
+        SetParryGlitch(false);
         ResumeEnemyMovementAfterStagger();
         staggerCoroutine = null;
     }
