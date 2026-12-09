@@ -29,6 +29,7 @@ public class VisionTurningSE : MonoBehaviour
     private bool isTurning;
     private bool startedByTrigger;
     private float activeDuration;
+    private float activeZoomAmount;
     private bool isReturning;
     private float turnTimer;
     private float startPitch;
@@ -70,7 +71,7 @@ public class VisionTurningSE : MonoBehaviour
 
     public void TurnTo(Vector3 worldPoint) => TurnTo(worldPoint, turnDuration);
 
-    public void TurnTo(Vector3 worldPoint, float duration, bool adjustPitch = true)
+    public void TurnTo(Vector3 worldPoint, float duration, bool adjustPitch = true, float zoomMultiplier = 1f)
     {
         if (playerController == null || isTurning)
             return;
@@ -104,6 +105,7 @@ public class VisionTurningSE : MonoBehaviour
         startPitch = Mathf.DeltaAngle(0f, startCameraRotation.eulerAngles.x);
         turnTimer = 0f;
         activeDuration = duration;
+        activeZoomAmount = zoomAmount * zoomMultiplier;
         startedByTrigger = false;
         isReturning = false;
         isTurning = true;
@@ -183,6 +185,6 @@ public class VisionTurningSE : MonoBehaviour
             Quaternion.Slerp(startBodyRotation, targetBodyRotation, turnProgress);
         playerController.playerCamera.localRotation =
             Quaternion.Slerp(startCameraRotation, targetCameraRotation, turnProgress);
-        playerController.SetVisionZoom(zoomAmount * zoomProgress);
+        playerController.SetVisionZoom(activeZoomAmount * zoomProgress);
     }
 }

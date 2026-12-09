@@ -53,7 +53,8 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private float alertedMoveSpeed = 3f;
 
     [Header("Parry")]
-    [SerializeField] private float staggerTime = 5f;
+    [SerializeField] private float staggerTime = 3f;
+    public float StaggerDuration => staggerTime;
     private bool isStaggered;
     private Coroutine staggerCoroutine;
 
@@ -480,6 +481,8 @@ public class enemyChase : MonoBehaviour
     {
         if (caughtSequence != null) return;
 
+        if (firstPersonController) firstPersonController.SetCaughtControlsLocked(true);
+        timeScaleBeforeCaught = Time.timeScale;
         SetAttackReveal(true);
         caughtSequence = StartCoroutine(ShowCaughtThenReset());
     }
@@ -504,8 +507,6 @@ public class enemyChase : MonoBehaviour
         label.raycastTarget = false;
         label.rectTransform.sizeDelta = new Vector2(420f, 90f);
 
-        if (firstPersonController) firstPersonController.SetCaughtControlsLocked(true);
-        timeScaleBeforeCaught = Time.timeScale;
         Time.timeScale = 0f;
         yield return new WaitForSecondsRealtime(2f);
 
