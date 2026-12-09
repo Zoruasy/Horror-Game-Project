@@ -5,10 +5,13 @@ public class LightTrigger : MonoBehaviour
 {
     [Tooltip("Leave empty = all children lights")]
     [SerializeField] Light[] lights;
+    [Tooltip("Unlit lamp bulbs, turned black while the lights are off")]
+    [SerializeField] Renderer[] bulbs;
     [SerializeField] string playerTag = "Player";
     [SerializeField] string enemyTag = "Enemy";
 
     int occupants;
+    MaterialPropertyBlock bulbOff;
 
     void Awake()
     {
@@ -16,6 +19,8 @@ public class LightTrigger : MonoBehaviour
         if (lights == null || lights.Length == 0)
             lights = GetComponentsInChildren<Light>();
 
+        bulbOff = new MaterialPropertyBlock();
+        bulbOff.SetColor("_BaseColor", Color.black);
         SetLights(false);
     }
 
@@ -41,5 +46,7 @@ public class LightTrigger : MonoBehaviour
     void SetLights(bool on)
     {
         foreach (Light l in lights) l.enabled = on;
+        if (bulbs == null) return;
+        foreach (Renderer r in bulbs) r.SetPropertyBlock(on ? null : bulbOff);
     }
 }
