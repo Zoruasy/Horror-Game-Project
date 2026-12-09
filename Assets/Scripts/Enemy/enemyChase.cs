@@ -224,6 +224,7 @@ public class enemyChase : MonoBehaviour
     private IEnumerator AttackVisualSequence()
     {
         isAttacking = true;
+        if (firstPersonController.HasWeapon) SetParryReveal(true);
         bool tutorial = firstPersonController.NeedsParryTutorialTime;
         yield return new WaitForSeconds(0.35f);
         if (tutorial)
@@ -271,7 +272,7 @@ public class enemyChase : MonoBehaviour
 
         attackVisualCoroutine = null;
         isAttacking = false;
-        if (!isStaggered) SetParryGlitch(false);
+        if (!isStaggered) SetParryReveal(false);
 
 
 
@@ -378,7 +379,7 @@ public class enemyChase : MonoBehaviour
         ResetAttackWindupPose();
         RestoreParryTutorialTime();
         SetAttackReveal(false);
-        SetParryGlitch(false);
+        SetParryReveal(false);
 
         if (timeScaleBeforeCaught is float previousTimeScale)
         {
@@ -465,10 +466,10 @@ public class enemyChase : MonoBehaviour
     private Coroutine caughtSequence;
     private float? timeScaleBeforeCaught;
 
-    public void SetParryGlitch(bool active)
+    public void SetParryReveal(bool active)
     {
         if (TryGetComponent(out RealityObject reality))
-            reality.SetParryGlitch(active);
+            reality.SetParryReveal(active);
     }
 
     private void SetAttackReveal(bool reveal)
@@ -1108,7 +1109,7 @@ public class enemyChase : MonoBehaviour
         yield return new WaitForSeconds(staggerTime);
 
         isStaggered = false;
-        SetParryGlitch(false);
+        SetParryReveal(false);
         ResumeEnemyMovementAfterStagger();
         staggerCoroutine = null;
     }

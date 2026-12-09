@@ -22,9 +22,9 @@ public class RealityObject : MonoBehaviour
     [SerializeField] private Renderer[] glitchOverRealObjects; // shimmer shown over invisible enemies
 
     private bool revealedWithoutGlitch;
-    private bool parryGlitchActive;
+    private bool revealedByParry;
 
-    public bool TriggersGlitch => triggersUIGlitch && !revealedWithoutGlitch;
+    public bool TriggersGlitch => triggersUIGlitch && !revealedWithoutGlitch && !revealedByParry;
     public float GlitchRadius => glitchRadius;
 
     private void Reset() => realObjectRenderers = GetComponentsInChildren<Renderer>();
@@ -34,11 +34,11 @@ public class RealityObject : MonoBehaviour
 
     public void Apply(bool flash)
     {
-        bool visible = revealedWithoutGlitch || (mode == RevealMode.VisibleOnlyInFlash ? flash : !flash);
+        bool visible = revealedWithoutGlitch || revealedByParry || (mode == RevealMode.VisibleOnlyInFlash ? flash : !flash);
 
-        foreach (var r in realObjectRenderers) if (r) r.enabled = visible && !parryGlitchActive;
+        foreach (var r in realObjectRenderers) if (r) r.enabled = visible;
         foreach (var r in realLights) if (r) r.enabled = visible;
-        if (flash || revealedWithoutGlitch || parryGlitchActive) SetGlitch(0f);
+        if (flash || revealedWithoutGlitch || revealedByParry) SetGlitch(0f);
     }
 
     public void SetRevealedWithoutGlitch(bool reveal)
@@ -47,18 +47,17 @@ public class RealityObject : MonoBehaviour
         Apply(FlashActive);
     }
 
-    public void SetParryGlitch(bool active)
+    public void SetParryReveal(bool active)
     {
-        if (parryGlitchActive == active) return;
-        parryGlitchActive = active;
+        if (revealedByParry == active) return;
+        revealedByParry = active;
         Apply(FlashActive);
     }
 
     // 0 = no glitch, 1 = strongest
     public void SetGlitch(float intensity)
     {
-        if (parryGlitchActive) intensity = 1f;
-        else if (revealedWithoutGlitch) intensity = 0f;
+        if (revealedWithoutGlitch || revealedByParry) intensity = 0f;
 
         foreach (var g in glitchOverRealObjects)
         {

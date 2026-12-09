@@ -531,7 +531,7 @@ namespace CharacterController
             if (!pressed) return false;
 
             parryQueued = true;
-            pendingParryAttacker.SetParryGlitch(true);
+            pendingParryAttacker.SetParryReveal(true);
             parryPoseStartedAt = Time.time;
             if (Debug.isDebugBuild)
                 Debug.Log($"[Parry] Input accepted for {pendingParryAttacker.name}.", this);
