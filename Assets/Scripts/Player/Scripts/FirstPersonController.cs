@@ -231,21 +231,15 @@ namespace CharacterController
 
         private void Update()
         {
-<<<<<<< HEAD
+
             if (caughtControlsLocked) return;
+
+            UpdateDetectionPointsHeight();
 
             bool pressedParry = TryQueueParry();
             RefreshParryHud();
-<<<<<<< Updated upstream
-            if (controlsLocked || HasPendingEnemyAttack || pressedParry)
-=======
-            if (controlsLocked || pressedParry)
-=======
-            UpdateDetectionPointsHeight();
 
-            if (controlsLocked)
->>>>>>> dev
->>>>>>> Stashed changes
+            if (controlsLocked || HasPendingEnemyAttack || pressedParry)
             {
                 UpdateVisuals();
                 return;
