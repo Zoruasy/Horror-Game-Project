@@ -69061,7 +69061,12 @@ MonoBehaviour:
   eye: {fileID: 1396051163}
   player: {fileID: 1337785025}
   elevatorSpawn: {fileID: 7600000000081}
-  bounceDelay: 4
+  elevatorShake: {fileID: 7471000000000101}
+  elevatorCabin: {fileID: 160169521}
+  ascentDuration: 0.3
+  startingHeight: 10
+  ascentHeight: 0.7
+  dropDuration: 3.2
 --- !u!1 &1890006648586506489
 GameObject:
   m_ObjectHideFlags: 0
@@ -69587,6 +69592,17 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7471000000000101 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 800000000000000003, guid: c82236c16aae9d34fbd437f8dea6e2c9, type: 3}
+  m_PrefabInstance: {fileID: 1337785022}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52acb9ec466bd0b43a74801a4623be9a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ScreenShake
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
