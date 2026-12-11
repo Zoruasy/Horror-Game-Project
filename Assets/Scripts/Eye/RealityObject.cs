@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,11 +19,13 @@ public class RealityObject : MonoBehaviour
 
     [Header("Glitch (when NOT in flash)")]
     [SerializeField] private bool triggersUIGlitch;
-    [SerializeField] private float glitchRadius = 6f;
+    const float glitchRadius = 10f;
     [SerializeField] private Renderer[] glitchOverRealObjects; // shimmer shown over invisible enemies
+    [SerializeField] private bool rotateGlitchRandomly;
 
     private bool revealedWithoutGlitch;
     private bool revealedByParry;
+    private Coroutine glitchRoutine;
 
     public bool TriggersGlitch => triggersUIGlitch && !revealedWithoutGlitch && !revealedByParry;
     public float GlitchRadius => glitchRadius;
@@ -30,7 +33,7 @@ public class RealityObject : MonoBehaviour
     private void Reset() => realObjectRenderers = GetComponentsInChildren<Renderer>();
 
     private void OnEnable() { All.Add(this); Apply(FlashActive); }
-    private void OnDisable() { All.Remove(this); }
+    private void OnDisable() { All.Remove(this); glitchRoutine = null; }
 
     public void Apply(bool flash)
     {
@@ -64,6 +67,27 @@ public class RealityObject : MonoBehaviour
             if (!g) continue;
             g.enabled = intensity > 0.01f;
             g.material.SetFloat("_Intensity", intensity);
+        }
+
+        if (intensity > 0.01f)
+        {
+            if (glitchRoutine == null && rotateGlitchRandomly) glitchRoutine = StartCoroutine(GlitchRoutine());
+        }
+        else if (glitchRoutine != null)
+        {
+            StopCoroutine(glitchRoutine);
+            glitchRoutine = null;
+        }
+    }
+
+    private IEnumerator GlitchRoutine()
+    {
+        while (true)
+        {
+            foreach (Renderer r in glitchOverRealObjects)
+                if (r) r.transform.localRotation = Quaternion.Euler(-90, r.transform.localRotation.y, Random.Range(0, 360));
+
+            yield return new WaitForSeconds(0.5f);
         }
     }
 }
