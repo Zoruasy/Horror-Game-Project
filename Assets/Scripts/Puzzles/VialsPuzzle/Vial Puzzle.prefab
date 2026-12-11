@@ -43,12 +43,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 437640740851769548}
+  - component: {fileID: 7050740510942715558}
   - component: {fileID: 4794970622240937592}
   - component: {fileID: 6298007842102099427}
   - component: {fileID: 454104936242082223}
   - component: {fileID: 8672735095674828243}
   - component: {fileID: 8976752462506736249}
-  - component: {fileID: 7050740510942715558}
   m_Layer: 0
   m_Name: Liquid
   m_TagString: Untagged
@@ -71,6 +71,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3730549918364370183}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7050740510942715558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132385444443269819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95232b072720d6a4cb460cffb5b3ffa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vial
+  maxLevel: 3
+  targetLevel: 1
+  tolerance: 0.01
+  liquid: {fileID: 0}
+  fillSpeed: 4
 --- !u!114 &4794970622240937592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1703,23 +1720,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &7050740510942715558
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2132385444443269819}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95232b072720d6a4cb460cffb5b3ffa0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vial
-  maxLevel: 10
-  targetLevel: 5
-  tolerance: 0.01
-  liquid: {fileID: 0}
-  fillSpeed: 4
 --- !u!1 &3198048427302349283
 GameObject:
   m_ObjectHideFlags: 0
@@ -3244,10 +3244,10 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 6366151913619268534}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!1 &4159999494764412505
 GameObject:
   m_ObjectHideFlags: 0
@@ -4772,10 +4772,10 @@ MonoBehaviour:
   mode: 0
   realObjectRenderers:
   - {fileID: 827146814327452931}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!1 &4386747569708227051
 GameObject:
   m_ObjectHideFlags: 0
@@ -4785,12 +4785,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7264995559218418530}
+  - component: {fileID: 34722672264333999}
   - component: {fileID: 578311458427541727}
   - component: {fileID: 7939402723459266578}
   - component: {fileID: 7506751319987380535}
   - component: {fileID: 602467486527476621}
   - component: {fileID: 3002459871471447555}
-  - component: {fileID: 34722672264333999}
   m_Layer: 0
   m_Name: Liquid
   m_TagString: Untagged
@@ -4813,6 +4813,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4605855535489468197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &34722672264333999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4386747569708227051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95232b072720d6a4cb460cffb5b3ffa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vial
+  maxLevel: 3
+  targetLevel: 3
+  tolerance: 0.01
+  liquid: {fileID: 0}
+  fillSpeed: 4
 --- !u!114 &578311458427541727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6445,23 +6462,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &34722672264333999
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4386747569708227051}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95232b072720d6a4cb460cffb5b3ffa0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vial
-  maxLevel: 10
-  targetLevel: 5
-  tolerance: 0.01
-  liquid: {fileID: 0}
-  fillSpeed: 4
 --- !u!1 &4710741507952759206
 GameObject:
   m_ObjectHideFlags: 0
@@ -6471,12 +6471,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3795953715711477502}
+  - component: {fileID: 9002708318201564419}
   - component: {fileID: 6268155209824286188}
   - component: {fileID: 6746208946588667248}
   - component: {fileID: 8113450159152537668}
   - component: {fileID: 7524932156706729181}
   - component: {fileID: 5285562873810359170}
-  - component: {fileID: 9002708318201564419}
   m_Layer: 0
   m_Name: Button 1
   m_TagString: Untagged
@@ -6499,6 +6499,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5544872141221546209}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9002708318201564419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4710741507952759206}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d5c2f5cf5fb7024e80e7a563a2af9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleLever
+  prompt: Interact
+  breakpoints: 3
+  startStep: 0
+  handle: {fileID: 3795953715711477502}
+  slideDirection: {x: 0, y: 1, z: 0}
+  stepDistance: 0.25
+  slideSpeed: 10
+  isGazeLock: 0
+  pixelsPerStep: 30
+  onGrab:
+    m_PersistentCalls:
+      m_Calls: []
+  onRelease:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  amountPerStep:
+  - 0
+  - 0
+  - 1
 --- !u!114 &6268155209824286188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6844,42 +6878,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &9002708318201564419
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4710741507952759206}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d5c2f5cf5fb7024e80e7a563a2af9da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleLever
-  breakpoints: 7
-  startStep: 0
-  amountPerStep:
-  - 0.5
-  - 0.5
-  - 1
-  handle: {fileID: 3795953715711477502}
-  slideDirection: {x: 0, y: 1, z: 0}
-  stepDistance: 0.2
-  slideSpeed: 10
-  pixelsPerStep: 30
-  maxInteractDistance: 3
-  interactMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  onGrab:
-    m_PersistentCalls:
-      m_Calls: []
-  onRelease:
-    m_PersistentCalls:
-      m_Calls: []
-  onStepChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &4837807499922717231
 GameObject:
   m_ObjectHideFlags: 0
@@ -6889,12 +6887,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7551902240323847388}
+  - component: {fileID: 6168645331188002772}
   - component: {fileID: 3837665024511518916}
   - component: {fileID: 5567333073615704766}
   - component: {fileID: 5999822143631065559}
   - component: {fileID: 6246244460087645815}
   - component: {fileID: 4717760038988140931}
-  - component: {fileID: 6168645331188002772}
   m_Layer: 0
   m_Name: Button 2
   m_TagString: Untagged
@@ -6917,6 +6915,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5544872141221546209}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6168645331188002772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4837807499922717231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d5c2f5cf5fb7024e80e7a563a2af9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleLever
+  prompt: Interact
+  breakpoints: 3
+  startStep: 0
+  handle: {fileID: 7551902240323847388}
+  slideDirection: {x: 0, y: 1, z: 0}
+  stepDistance: 0.25
+  slideSpeed: 10
+  isGazeLock: 0
+  pixelsPerStep: 30
+  onGrab:
+    m_PersistentCalls:
+      m_Calls: []
+  onRelease:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  amountPerStep:
+  - 1
+  - 1
+  - 0
 --- !u!114 &3837665024511518916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7262,42 +7294,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &6168645331188002772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4837807499922717231}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d5c2f5cf5fb7024e80e7a563a2af9da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleLever
-  breakpoints: 7
-  startStep: 0
-  amountPerStep:
-  - 1.5
-  - 2
-  - 1.5
-  handle: {fileID: 7551902240323847388}
-  slideDirection: {x: 0, y: 1, z: 0}
-  stepDistance: 0.2
-  slideSpeed: 10
-  pixelsPerStep: 30
-  maxInteractDistance: 3
-  interactMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  onGrab:
-    m_PersistentCalls:
-      m_Calls: []
-  onRelease:
-    m_PersistentCalls:
-      m_Calls: []
-  onStepChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &5508652188571542575
 GameObject:
   m_ObjectHideFlags: 0
@@ -8822,10 +8818,10 @@ MonoBehaviour:
   mode: 0
   realObjectRenderers:
   - {fileID: 3162615585256643512}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!1 &6816982148241491963
 GameObject:
   m_ObjectHideFlags: 0
@@ -10350,10 +10346,10 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 4535438860281591969}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!1 &6893128566436067752
 GameObject:
   m_ObjectHideFlags: 0
@@ -11912,10 +11908,10 @@ MonoBehaviour:
   mode: 0
   realObjectRenderers:
   - {fileID: 1672896569014989374}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!1 &7221664215660840333
 GameObject:
   m_ObjectHideFlags: 0
@@ -11964,6 +11960,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b54475a2f3f34e948974d1621b9274c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VialPuzzleManager
+  progressionId: vials
   vials:
   - {fileID: 5669230968235392971}
   - {fileID: 34722672264333999}
@@ -11987,12 +11984,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4774399821592014660}
+  - component: {fileID: 495790502455937468}
   - component: {fileID: 5650142391265619033}
   - component: {fileID: 7190288852536909487}
   - component: {fileID: 1382832810023966854}
   - component: {fileID: 1339183025485775750}
   - component: {fileID: 6777202577203624313}
-  - component: {fileID: 495790502455937468}
   m_Layer: 0
   m_Name: Button 3
   m_TagString: Untagged
@@ -12015,6 +12012,40 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5544872141221546209}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &495790502455937468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7594279558957137507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d5c2f5cf5fb7024e80e7a563a2af9da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleLever
+  prompt: Interact
+  breakpoints: 3
+  startStep: 0
+  handle: {fileID: 4774399821592014660}
+  slideDirection: {x: 0, y: 1, z: 0}
+  stepDistance: 0.25
+  slideSpeed: 10
+  isGazeLock: 0
+  pixelsPerStep: 30
+  onGrab:
+    m_PersistentCalls:
+      m_Calls: []
+  onRelease:
+    m_PersistentCalls:
+      m_Calls: []
+  onStepChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  amountPerStep:
+  - 0
+  - 1
+  - 0
 --- !u!114 &5650142391265619033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12360,42 +12391,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &495790502455937468
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7594279558957137507}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d5c2f5cf5fb7024e80e7a563a2af9da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PuzzleLever
-  breakpoints: 7
-  startStep: 0
-  amountPerStep:
-  - 1
-  - 1.5
-  - 0.5
-  handle: {fileID: 4774399821592014660}
-  slideDirection: {x: 0, y: 1, z: 0}
-  stepDistance: 0.2
-  slideSpeed: 10
-  pixelsPerStep: 30
-  maxInteractDistance: 3
-  interactMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  onGrab:
-    m_PersistentCalls:
-      m_Calls: []
-  onRelease:
-    m_PersistentCalls:
-      m_Calls: []
-  onStepChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &7874526909060251355
 GameObject:
   m_ObjectHideFlags: 0
@@ -12405,12 +12400,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3821261636930524277}
+  - component: {fileID: 5669230968235392971}
   - component: {fileID: 3279580298397415210}
   - component: {fileID: 4728015715196542084}
   - component: {fileID: 1888008434777835616}
   - component: {fileID: 4332646580636203296}
   - component: {fileID: 2231869354961303085}
-  - component: {fileID: 5669230968235392971}
   m_Layer: 0
   m_Name: Liquid
   m_TagString: Untagged
@@ -12433,6 +12428,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7486691812765096992}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5669230968235392971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7874526909060251355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95232b072720d6a4cb460cffb5b3ffa0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vial
+  maxLevel: 3
+  targetLevel: 2
+  tolerance: 0.01
+  liquid: {fileID: 0}
+  fillSpeed: 4
 --- !u!114 &3279580298397415210
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14065,23 +14077,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &5669230968235392971
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7874526909060251355}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95232b072720d6a4cb460cffb5b3ffa0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Vial
-  maxLevel: 10
-  targetLevel: 5
-  tolerance: 0.01
-  liquid: {fileID: 0}
-  fillSpeed: 4
 --- !u!1 &7980863016245303301
 GameObject:
   m_ObjectHideFlags: 0
@@ -15606,10 +15601,10 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 4039276494242667955}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!1 &8714595106876561093
 GameObject:
   m_ObjectHideFlags: 0
