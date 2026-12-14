@@ -22,6 +22,8 @@ public class RealityObject : MonoBehaviour
     const float glitchRadius = 10f;
     [SerializeField] private Renderer[] glitchOverRealObjects; // shimmer shown over invisible enemies
     [SerializeField] private bool rotateGlitchRandomly;
+    [SerializeField] private float moveGlitchRandomlyDistance;
+    private List<Vector3> glitchStartPositions;
 
     private bool revealedWithoutGlitch;
     private bool revealedByParry;
@@ -34,6 +36,14 @@ public class RealityObject : MonoBehaviour
 
     private void OnEnable() { All.Add(this); Apply(FlashActive); }
     private void OnDisable() { All.Remove(this); glitchRoutine = null; }
+
+    void Start()
+    {
+        foreach (Renderer ren in glitchOverRealObjects)
+        {
+            glitchStartPositions.Add(ren.transform.position);
+        }
+    }
 
     public void Apply(bool flash)
     {
@@ -71,7 +81,7 @@ public class RealityObject : MonoBehaviour
 
         if (intensity > 0.01f)
         {
-            if (glitchRoutine == null && rotateGlitchRandomly) glitchRoutine = StartCoroutine(GlitchRoutine());
+            if (glitchRoutine == null && rotateGlitchRandomly || moveGlitchRandomlyDistance != 0) glitchRoutine = StartCoroutine(GlitchRoutine());
         }
         else if (glitchRoutine != null)
         {
@@ -84,8 +94,18 @@ public class RealityObject : MonoBehaviour
     {
         while (true)
         {
-            foreach (Renderer r in glitchOverRealObjects)
-                if (r) r.transform.localRotation = Quaternion.Euler(-90, r.transform.localRotation.y, Random.Range(0, 360));
+            if (rotateGlitchRandomly)
+                foreach (Renderer r in glitchOverRealObjects)
+                    if (r) r.transform.localRotation = Quaternion.Euler(-90, r.transform.localRotation.y, Random.Range(0, 360));
+            if (moveGlitchRandomlyDistance != 0)
+                for (int i = 0; i < glitchOverRealObjects.Length; i++)
+                {
+                    Renderer r = glitchOverRealObjects[i];
+                    if (r) r.transform.position = glitchStartPositions[i] + new Vector3(
+                        Random.Range(-moveGlitchRandomlyDistance, moveGlitchRandomlyDistance),
+                        Random.Range(-moveGlitchRandomlyDistance, moveGlitchRandomlyDistance),
+                        Random.Range(-moveGlitchRandomlyDistance, moveGlitchRandomlyDistance));
+                }
 
             yield return new WaitForSeconds(0.5f);
         }
