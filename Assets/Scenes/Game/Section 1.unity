@@ -38233,6 +38233,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 180140415}
     m_Modifications:
+    - target: {fileID: 3732604702487789160, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value:
+      objectReference: {fileID: 2100000, guid: 6fd8ddef83b4b83468461f02c274cfd5, type: 2}
     - target: {fileID: 23639838921273621, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
       propertyPath: m_Name
       value: Floor
@@ -66163,6 +66167,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 525918124}
     m_Modifications:
+    - target: {fileID: 3732604702487789160, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value:
+      objectReference: {fileID: 2100000, guid: 6fd8ddef83b4b83468461f02c274cfd5, type: 2}
     - target: {fileID: 23639838921273621, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
       propertyPath: m_Name
       value: Floor
