@@ -73,18 +73,39 @@ public sealed class SectionOneElevatorRide : MonoBehaviour
         }
         elevatorFade.gameObject.SetActive(false);
 
+        ScreenShake shake = rideController.playerCamera ?
+            rideController.playerCamera.GetComponentInParent<ScreenShake>() : null;
+        if (shake && elapsed < bounceDelay)
+        {
+            var liftMotion = new AnimationCurve(
+                new Keyframe(0f, 0f),
+                new Keyframe(0.35f, 0.035f),
+                new Keyframe(0.75f, -0.012f),
+                new Keyframe(1f, 0f));
+            shake.TriggerShake(intensity: 0.4f, duration: 1.2f,
+                positionAmplitude: 0.012f, rotationAmplitude: 0.35f, frequency: 10f,
+                directionInfluence: 0f, fadeOut: AnimationCurve.EaseInOut(0f, 1f, 1f, 0f),
+                verticalOffset: liftMotion);
+        }
+
         while (elapsed < bounceDelay)
         {
             yield return null;
             if (Time.timeScale > 0f) elapsed += Time.unscaledDeltaTime;
         }
 
-        ScreenShake shake = rideController.playerCamera ?
-            rideController.playerCamera.GetComponentInParent<ScreenShake>() : null;
         if (shake)
         {
-            shake.TriggerShake(0.85f, 0.85f, 0.055f, 1.6f, 16f, 1f,
-                AnimationCurve.EaseInOut(0f, 1f, 1f, 0f), Vector3.up);
+            var crashMotion = new AnimationCurve(
+                new Keyframe(0f, 0f),
+                new Keyframe(0.085f, -0.22f),
+                new Keyframe(0.24f, 0.08f),
+                new Keyframe(0.62f, -0.035f),
+                new Keyframe(1f, 0f));
+            shake.TriggerShake(intensity: 1f, duration: 1.5f,
+                positionAmplitude: 0.045f, rotationAmplitude: 3.2f, frequency: 16f,
+                directionInfluence: 0f, fadeOut: AnimationCurve.EaseInOut(0f, 1f, 1f, 0f),
+                verticalOffset: crashMotion);
         }
 
         FinishElevatorRide();

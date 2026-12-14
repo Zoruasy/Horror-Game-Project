@@ -13,6 +13,7 @@ public class ScreenShake : MonoBehaviour
     private float activeFrequency;
     private float activeDirectionInfluence;
     private AnimationCurve activeFadeOut;
+    private AnimationCurve activeVerticalOffset;
     private float noiseSeed;
 
     private void Awake()
@@ -39,6 +40,8 @@ public class ScreenShake : MonoBehaviour
 
         Vector3 directionalKick = -localDirection * activeDirectionInfluence;
         Vector3 positionOffset = (noise + directionalKick) * (activePositionAmplitude * envelope);
+        if (activeVerticalOffset != null)
+            positionOffset.y += activeVerticalOffset.Evaluate(normalizedTime);
         Vector3 rotationOffset = new Vector3(
             noise.y,
             noise.x,
@@ -64,7 +67,8 @@ public class ScreenShake : MonoBehaviour
         float frequency,
         float directionInfluence,
         AnimationCurve fadeOut,
-        Vector3 direction = default)
+        Vector3 direction = default,
+        AnimationCurve verticalOffset = null)
     {
         activeIntensity = Mathf.Max(0f, intensity);
         activeDuration = Mathf.Max(0.01f, duration);
@@ -73,6 +77,7 @@ public class ScreenShake : MonoBehaviour
         activeFrequency = Mathf.Max(0.01f, frequency);
         activeDirectionInfluence = Mathf.Clamp01(directionInfluence);
         activeFadeOut = fadeOut;
+        activeVerticalOffset = verticalOffset;
         elapsed = 0f;
         localDirection = direction.sqrMagnitude > 0f ? direction.normalized : Vector3.zero;
         noiseSeed = Random.Range(0f, 1000f);
