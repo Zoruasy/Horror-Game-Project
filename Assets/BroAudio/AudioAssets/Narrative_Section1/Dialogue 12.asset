@@ -15,9 +15,17 @@ MonoBehaviour:
   <ID>k__BackingField: 0
   MulticlipsPlayMode: 0
   _group: {fileID: 0}
-  Clips: []
+  Clips:
+  - AudioClip: {fileID: 8300000, guid: ad223550e82278b6095639150f686541, type: 3}
+    Volume: 1
+    Delay: 0
+    StartPosition: 0
+    EndPosition: 0
+    FadeIn: 0
+    FadeOut: 0
+    Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: c96c391ba8343e02aaa0b89bbcf7ca1e, type: 2}
-  <AudioType>k__BackingField: 0
+  <AudioType>k__BackingField: 16
   <MasterVolume>k__BackingField: 1
   <Loop>k__BackingField: 0
   <SeamlessLoop>k__BackingField: 0

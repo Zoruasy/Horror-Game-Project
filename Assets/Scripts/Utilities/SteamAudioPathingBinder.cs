@@ -76,14 +76,21 @@ public class SteamAudioPathingBinder : MonoBehaviour
             }
             audible = wallsInAt < 0f ? 0f : Mathf.Clamp01((Time.unscaledTime - wallsInAt - WallsSettleTime) / FadeInTime);
         }
-        source.directMixLevel = audible;
+        //2D sounds (HUD voice, player sounds): BroAudio parks them at the world origin, and Steam Audio attenuated,
+        //occluded and pathed them as if they were played there (HUD voice inaudible). Its direct effect is for 3D sounds only
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+        bool is3D = audioSource.spatialBlend > 0f;
+        source.distanceAttenuation = source.airAbsorption = source.occlusion = source.transmission = is3D;
+
+        source.directMixLevel = is3D ? audible : 1f;
         lastAudible = audible;
 
         //pathing on with no batch = Steam Audio warning, so off in scenes without probes (menus).
         //Only for sounds that can be heard: pathing every enemy of the map kept Steam Audio's simulation thread always
         //busy, and the walls (committed only when it is idle) were never used: sounds went through all walls
         source.pathingProbeBatch = sceneBatch;
-        source.pathing = sceneBatch != null && CanBeHeard();
+        source.pathing = is3D && sceneBatch != null && CanBeHeard();
 
         //voices are louder in front of the enemy (SoundDirectivity on what the sound follows). BroAudio only moves the
         //player to its target: turned here so Steam Audio knows which way the source faces
