@@ -101,19 +101,19 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1590011759046517703}
   m_SourcePrefab: {fileID: 100100000, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
---- !u!23 &1173701991717146394 stripped
+--- !u!23 &583543063571324347 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3750686720325886666, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3196965701885325419, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
+  m_PrefabInstance: {fileID: 2613440239224794576}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3395368631554680481 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 817979248322448241, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
   m_PrefabInstance: {fileID: 2613440239224794576}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &3954446917375766540 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 1343702749805977052, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
-  m_PrefabInstance: {fileID: 2613440239224794576}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &6680320450005488675 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8714898500450417139, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
   m_PrefabInstance: {fileID: 2613440239224794576}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &7174675863286176270 stripped
@@ -141,12 +141,18 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 3954446917375766540}
-  - {fileID: 6680320450005488675}
-  - {fileID: 1173701991717146394}
-  collidersToToggle: []
+  - {fileID: 8940703523687960717}
+  - {fileID: 583543063571324347}
+  - {fileID: 3395368631554680481}
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
+--- !u!23 &8940703523687960717 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6365570278574374237, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
+  m_PrefabInstance: {fileID: 2613440239224794576}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7660517105903720822
 PrefabInstance:
   m_ObjectHideFlags: 0

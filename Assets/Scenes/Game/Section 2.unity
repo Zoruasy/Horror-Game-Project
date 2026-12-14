@@ -11063,6 +11063,7 @@ MonoBehaviour:
     renderer: {fileID: 1595224170}
   cableGlowShader: {fileID: 4800000, guid: d7d2f3ae8a52401e8650d19f93bb2a41, type: 3}
   cableGlowColor: {r: 1, g: 0.72, b: 0.08, a: 1}
+  cableGlowWidth: 0.012
   onPressed:
     m_PersistentCalls:
       m_Calls:
@@ -69132,6 +69133,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SinglePivotDoor
       objectReference: {fileID: 0}
+    - target: {fileID: 7301934142450679902, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.8865312
+      objectReference: {fileID: 0}
     - target: {fileID: 8187591351803845700, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -69140,6 +69145,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 796934750}
+    - target: {fileID: 8670167015577756830, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.8865312
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -94912,6 +94921,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SinglePivotDoor (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7301934142450679902, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.8865312
+      objectReference: {fileID: 0}
     - target: {fileID: 7882982212903654054, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
       propertyPath: m_Size.x
       value: 1
@@ -94932,6 +94945,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1021213483}
+    - target: {fileID: 8670167015577756830, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.8865312
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -160310,6 +160327,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightTrigger
   lights:
   - {fileID: 6823259581731198079}
+  bulbs: []
   playerTag: Player
   enemyTag: Enemy
 --- !u!114 &8020561777337068780
@@ -160326,6 +160344,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightTrigger
   lights:
   - {fileID: 1281909575495089545}
+  bulbs: []
   playerTag: Player
   enemyTag: Enemy
 --- !u!114 &8020561777488971470
@@ -160342,6 +160361,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightTrigger
   lights:
   - {fileID: 1281909575645157291}
+  bulbs: []
   playerTag: Player
   enemyTag: Enemy
 --- !u!114 &8020561778145734169
@@ -160358,6 +160378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightTrigger
   lights:
   - {fileID: 1281909576303492988}
+  bulbs: []
   playerTag: Player
   enemyTag: Enemy
 --- !u!1 &8051650272397936383
