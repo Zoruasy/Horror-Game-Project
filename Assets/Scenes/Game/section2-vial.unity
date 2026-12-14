@@ -42889,7 +42889,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.942894
+      value: -36.19
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -42897,7 +42897,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.79289246
+      value: 34.112
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -61205,25 +61205,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1270519542}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7471000000000210
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 891417354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1340148ff49592b42956562a0c22c550, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::RealityObject
-  mode: 1
-  realObjectRenderers:
-  - {fileID: 891417357}
-  realLights: []
-  triggersUIGlitch: 0
-  glitchOverRealObjects: []
-  rotateGlitchRandomly: 0
 --- !u!1001 &891779762
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -89344,25 +89325,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1270519542}
     m_Modifications:
-    - target: {fileID: 5669230968235392971, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
-      propertyPath: fillSpeed
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 34722672264333999, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
       propertyPath: fillSpeed
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7050740510942715558, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
-      propertyPath: fillSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9002708318201564419, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
-      propertyPath: hideHandWhenLocked
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6168645331188002772, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
-      propertyPath: hideHandWhenLocked
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 495790502455937468, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
       propertyPath: hideHandWhenLocked
@@ -89656,6 +89621,14 @@ PrefabInstance:
       propertyPath: m_VersionIndex
       value: 128
       objectReference: {fileID: 0}
+    - target: {fileID: 5669230968235392971, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
+      propertyPath: fillSpeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6168645331188002772, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
+      propertyPath: hideHandWhenLocked
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6246244460087645815, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -89679,6 +89652,10 @@ PrefabInstance:
     - target: {fileID: 6792445745066041904, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
       propertyPath: m_VersionIndex
       value: 264
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050740510942715558, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
+      propertyPath: fillSpeed
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7194038869435279465, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
       propertyPath: m_Mesh
@@ -89760,6 +89737,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1747497947}
+    - target: {fileID: 9002708318201564419, guid: dd92669bd8ca4f348b1855f09492c316, type: 3}
+      propertyPath: hideHandWhenLocked
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -162852,6 +162833,25 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 536d8ff2ae9d48d4ca2dac1e4bc1ccb6, type: 3}
+--- !u!114 &7471000000000210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891417354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1340148ff49592b42956562a0c22c550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealityObject
+  mode: 1
+  realObjectRenderers:
+  - {fileID: 891417357}
+  realLights: []
+  triggersUIGlitch: 0
+  glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
 --- !u!114 &112841207625021163
 MonoBehaviour:
   m_ObjectHideFlags: 0
