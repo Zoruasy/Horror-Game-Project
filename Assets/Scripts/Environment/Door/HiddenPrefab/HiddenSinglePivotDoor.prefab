@@ -163,6 +163,21 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1232582503066981638}
   m_SourcePrefab: {fileID: 100100000, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+--- !u!23 &1167015651085371132 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 9186310459386171555, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+  m_PrefabInstance: {fileID: 8020425210482710111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1505689241322395996 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8911232089157717763, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+  m_PrefabInstance: {fileID: 8020425210482710111}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2099426319146583166 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8245227943135957537, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+  m_PrefabInstance: {fileID: 8020425210482710111}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &3784991657920245833 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6613742657133864470, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
@@ -183,8 +198,11 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 5808949936116728158}
-  - {fileID: 7005540438824402898}
-  collidersToToggle: []
+  - {fileID: 1505689241322395996}
+  - {fileID: 2099426319146583166}
+  - {fileID: 6772544379634271180}
+  - {fileID: 1167015651085371132}
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -198,8 +216,8 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 4599247297978357505, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
   m_PrefabInstance: {fileID: 8020425210482710111}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &7005540438824402898 stripped
+--- !u!23 &6772544379634271180 stripped
 MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1042279666555808141, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3653174693286090131, guid: f9a92d32b40f1a8419626ba051189db7, type: 3}
   m_PrefabInstance: {fileID: 8020425210482710111}
   m_PrefabAsset: {fileID: 0}
