@@ -8,6 +8,8 @@ public abstract class Interactable : MonoBehaviour
 
     public virtual bool CanInteract(GameObject interactor) => true;
 
+    public virtual bool AcceptsCollider(Collider col) => true;
+
     public virtual bool ShowHandWhenUnavailable => true;
 
     public virtual bool KeepActiveWhileInteracting => false;

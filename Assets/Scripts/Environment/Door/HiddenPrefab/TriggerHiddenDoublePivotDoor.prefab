@@ -130,8 +130,11 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 8365391627809748499}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 319198755407879152}
+  - {fileID: 443389450632220946}
+  - {fileID: 1609272793704098985}
+  - {fileID: 63415875074058458}
+  - {fileID: 54590363401030306}
   realLights: []
   triggersUIGlitch: 0
   glitchOverRealObjects: []
@@ -342,4 +345,29 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5551368274654980849, guid: 6a9e0ce75aba08942b6daf3cf7927b38, type: 3}
   m_PrefabInstance: {fileID: 8564557210648840869}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &319198755407879152 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 219170900865916800, guid: 095b58bac6925c840bea8d1495d7e543, type: 3}
+  m_PrefabInstance: {fileID: 532730246905087088}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &443389450632220946 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 91091297438569826, guid: 095b58bac6925c840bea8d1495d7e543, type: 3}
+  m_PrefabInstance: {fileID: 532730246905087088}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1609272793704098985 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1239028942104209625, guid: 095b58bac6925c840bea8d1495d7e543, type: 3}
+  m_PrefabInstance: {fileID: 532730246905087088}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &63415875074058458 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 542102325058776234, guid: 095b58bac6925c840bea8d1495d7e543, type: 3}
+  m_PrefabInstance: {fileID: 532730246905087088}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &54590363401030306 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 550937733947707090, guid: 095b58bac6925c840bea8d1495d7e543, type: 3}
+  m_PrefabInstance: {fileID: 532730246905087088}
   m_PrefabAsset: {fileID: 0}

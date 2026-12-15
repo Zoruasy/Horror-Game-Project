@@ -127,6 +127,8 @@ public class PlayerInteractor : MonoBehaviour
         {
             lastCollider = col;
             lastColliderInteractable = col.GetComponentInParent<Interactable>();
+            if (lastColliderInteractable && !lastColliderInteractable.AcceptsCollider(col))
+                lastColliderInteractable = null;
         }
         return lastColliderInteractable;
     }
