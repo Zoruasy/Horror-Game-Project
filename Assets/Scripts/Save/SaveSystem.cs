@@ -56,7 +56,7 @@ public static class SaveSystem
     {
         Scene activeScene = SceneManager.GetActiveScene();
 #if UNITY_EDITOR
-        if (activeScene.buildIndex < 0 && activeScene.path == Section2Path)
+        if (activeScene.buildIndex < 0 && (activeScene.path == Section2Path || activeScene.path == "Assets/Scenes/Game/Section-Cables.unity"))
         {
             UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(
                 activeScene.path, new LoadSceneParameters(LoadSceneMode.Single));

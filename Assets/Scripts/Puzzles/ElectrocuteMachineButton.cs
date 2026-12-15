@@ -10,6 +10,7 @@ public class ElectrocuteMachineButton : Interactable
     [SerializeField] PuzzleCable breakerCable = new PuzzleCable();
     [SerializeField] Shader cableGlowShader;
     [SerializeField, ColorUsage(false, true)] Color cableGlowColor = new Color(1f, 0.72f, 0.08f);
+    [SerializeField, Min(0f)] float cableGlowWidth = 0.012f;
     [SerializeField] UnityEvent onPressed = new UnityEvent();
 
     const float PressDepth = 0.075f;
@@ -18,6 +19,7 @@ public class ElectrocuteMachineButton : Interactable
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
     static readonly int ColorId = Shader.PropertyToID("_Color");
 
+    static readonly int GlowWidthId = Shader.PropertyToID("_GlowWidth");
     static readonly int GlowColorId = Shader.PropertyToID("_GlowColor");
 
     MaterialPropertyBlock propertyBlock;
@@ -99,9 +101,9 @@ public class ElectrocuteMachineButton : Interactable
         bool breakerOn = breaker && breaker.breakerOn;
         bool oscilloscopeSolved = oscilloscope && oscilloscope.Completed;
 
-        vialCable.SetPowered(vialSolved, cableGlowShader, cableGlowColor);
-        breakerCable.SetPowered(breakerOn, cableGlowShader, cableGlowColor);
-        oscilloscopeCable.SetPowered(oscilloscopeSolved, cableGlowShader, cableGlowColor);
+        vialCable.SetPowered(vialSolved, cableGlowShader, cableGlowColor, cableGlowWidth);
+        breakerCable.SetPowered(breakerOn, cableGlowShader, cableGlowColor, cableGlowWidth);
+        oscilloscopeCable.SetPowered(oscilloscopeSolved, cableGlowShader, cableGlowColor, cableGlowWidth);
 
         if (hasAppliedColors && buttonRenderer && vialLightRenderer && breakerLightRenderer && oscilloscopeLightRenderer
             && vialSolved == lastVialSolved
@@ -128,9 +130,9 @@ public class ElectrocuteMachineButton : Interactable
     void OnDisable()
     {
         if (releaseTime > 0f) ReleaseButton();
-        vialCable.SetPowered(false, cableGlowShader, cableGlowColor);
-        breakerCable.SetPowered(false, cableGlowShader, cableGlowColor);
-        oscilloscopeCable.SetPowered(false, cableGlowShader, cableGlowColor);
+        vialCable.SetPowered(false, cableGlowShader, cableGlowColor, cableGlowWidth);
+        breakerCable.SetPowered(false, cableGlowShader, cableGlowColor, cableGlowWidth);
+        oscilloscopeCable.SetPowered(false, cableGlowShader, cableGlowColor, cableGlowWidth);
     }
 
     void OnDestroy()
@@ -150,7 +152,7 @@ public class ElectrocuteMachineButton : Interactable
         Material glowingMaterial;
         bool isPowered;
 
-        public void SetPowered(bool powered, Shader shader, Color color)
+        public void SetPowered(bool powered, Shader shader, Color color, float width)
         {
             if (!renderer || powered == isPowered) return;
 
@@ -163,6 +165,7 @@ public class ElectrocuteMachineButton : Interactable
 
                 glowingMaterial = new Material(shader);
                 glowingMaterial.SetColor(GlowColorId, color);
+                glowingMaterial.SetFloat(GlowWidthId, width);
                 poweredMaterials = new Material[originalMaterials.Length + 1];
                 originalMaterials.CopyTo(poweredMaterials, 0);
                 poweredMaterials[originalMaterials.Length] = glowingMaterial;
