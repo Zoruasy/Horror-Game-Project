@@ -67,8 +67,11 @@ public static class GameSettings
     public static event Action BindingsChanged;
 
     public static AudioMixerGroup Output { get; private set; }
+    public static AudioMixerGroup VoiceOutput { get; private set; }
     static AudioMixer mixer;
     const string GameVolumeParam = "GameVolume";
+    const string VoiceVolumeParam = "VoiceVolume";
+    static bool audioPaused;
     static readonly Dictionary<AudioSource, float> rawSources = new();
     static PostVolume brightnessVolume;
     static LiftGammaGain brightnessGamma;
@@ -133,6 +136,7 @@ public static class GameSettings
         Sfx = Mathf.Clamp01(value);
         BroAudio.SetVolume(SfxTypes, Sfx);
         ApplyRawSources();
+        ApplyVoiceVolume();
         SaveSystem.Set(File, SfxKey, Sfx);
     }
 
@@ -141,13 +145,21 @@ public static class GameSettings
         BroAudio.SetVolume(BroAudioType.Music, Music);
         BroAudio.SetVolume(SfxTypes, Sfx);
         ApplyRawSources();
+        ApplyVoiceVolume();
     }
 
     public static void SetGameAudioPaused(bool paused)
     {
         if (!mixer) return;
+        audioPaused = paused;
         if (paused) mixer.SetFloat(GameVolumeParam, -80f);
         else mixer.ClearFloat(GameVolumeParam);
+        ApplyVoiceVolume();
+    }
+
+    static void ApplyVoiceVolume()
+    {
+        if (mixer) mixer.SetFloat(VoiceVolumeParam, audioPaused ? -80f : Mathf.Max(-80f, 20f * Mathf.Log10(Sfx)));
     }
 
     static void LoadMixer()
@@ -159,6 +171,7 @@ public static class GameSettings
             return;
         }
         Output = mixer.FindMatchingGroups("Master/Game")[0];
+        VoiceOutput = mixer.FindMatchingGroups("Master/Voice").FirstOrDefault();
 
         var broMixer = Resources.Load<AudioMixer>(BroAudioMixerPath);
         if (broMixer) broMixer.outputAudioMixerGroup = Output;

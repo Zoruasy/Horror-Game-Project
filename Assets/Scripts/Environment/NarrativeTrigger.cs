@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Ami.BroAudio;
+using Ami.BroAudio.Data;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -65,6 +66,13 @@ public class NarrativeTrigger : MonoBehaviour
     static void PlayNext(int id)
     {
         if (id != chain || queue.Count == 0) return;
-        speaking = BroAudio.Play(queue.Dequeue()).OnEnd(_ => PlayNext(id));
+        speaking = BroAudio.Play(queue.Dequeue()).OnStart(InHead).OnEnd(_ => PlayNext(id));
+    }
+
+    static void InHead(IAudioPlayer player)
+    {
+        if (!GameSettings.VoiceOutput || !BroAudio.TryGetEntityInfo(player.ID, out IReadOnlyAudioEntity entity)) return;
+        player.AudioSource.outputAudioMixerGroup = GameSettings.VoiceOutput;
+        player.AudioSource.volume = Mathf.Clamp01(entity.MasterVolume * player.CurrentPlayingClip.Volume);
     }
 }
