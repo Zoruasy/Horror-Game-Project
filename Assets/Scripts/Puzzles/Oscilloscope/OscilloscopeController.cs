@@ -34,6 +34,7 @@ public class OscilloscopeController : MonoBehaviour
     {
         [Tooltip("Own GameObject: Unity allows only one LineRenderer per GameObject")]
         public LineRenderer line;
+        public LineRenderer glitchLine;
         [Range(0f, 1f)] public float amplitudeRatio = 0.5f;
         [Range(0f, 1f)] public float frequencyRatio = 0.5f;
         [Tooltip("Shown on the screen instead of the waves while this target is reached")]
@@ -99,7 +100,10 @@ public class OscilloscopeController : MonoBehaviour
     void Start()
     {
         for (int i = 0; i < targets.Count; i++)
+        {
             if (targets[i].line) targets[i].line.sortingOrder = i;
+            if (targets[i].glitchLine) targets[i].line.sortingOrder = -i;
+        }
         lineRenderer.sortingOrder = targets.Count;
     }
 
@@ -160,10 +164,14 @@ public class OscilloscopeController : MonoBehaviour
 
         lineRenderer.enabled = !showText;
         foreach (Target target in targets)
-            if (target.line) target.line.gameObject.SetActive(!showText && !target.issueFixed);
+        {
+            bool isShow = !showText && !target.issueFixed;
+            if (target.line) target.line.gameObject.SetActive(isShow);
+            if (target.glitchLine) target.glitchLine.gameObject.SetActive(isShow);
+        }
     }
 
-        void CheckSolved(Target target, float amplitudeRatio, float frequencyRatio)
+    void CheckSolved(Target target, float amplitudeRatio, float frequencyRatio)
     {
         bool matched = Mathf.Abs(amplitudeRatio - target.amplitudeRatio) <= tolerance
                     && Mathf.Abs(frequencyRatio - target.frequencyRatio) <= tolerance;
