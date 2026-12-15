@@ -75,7 +75,13 @@ public class enemyChase : MonoBehaviour
     private bool attackBodyPosed;
     private bool isAttacking = false;
 
-
+    [Header("Ping")]
+    [Tooltip("Seconds that the enemy stays at the ping point while suspicious. 0 = immediately back to patrouilleren/post.")]
+    [SerializeField] private float suspiciousTimeAfterPing = 3f;
+    private bool pingRequested = false;
+    private Vector3 pingPosition;
+    private bool isPinged = false;
+    private float pingSearchTimer = 0f;
 
     private void StopEnemyMovementForStagger()
     {
@@ -150,8 +156,17 @@ public class enemyChase : MonoBehaviour
     //when detected form the sphere, this function is called by the sphere
     public void isHearingPlayer(Transform playerTransform)
     {
+        
         Debug.Log("HEARING HEARING HEARING");
         player = playerTransform;
+
+        if (isPinged && CanHear(playerTransform.position))
+        {
+            isPinged = false; //normal aggro logic takes over
+            heardPlayer = true;
+            lastHeardPlayerPosition = playerTransform.position;
+            return;
+        }
 
         //already investigating (suspicious or aggro)? then ignore new sounds, so it walks to where it
         //first heard/last saw the player instead of tracking the player's live position through walls.
@@ -167,6 +182,16 @@ public class enemyChase : MonoBehaviour
 
 
 
+    }
+
+    //called by the player's ping: the enemy goes aggro towards that position
+    public void PingAt(Vector3 position)
+    {
+        if (isStaggered)
+            return;
+
+        pingRequested = true;
+        pingPosition = position;
     }
 
     //called by a noise in the world (e.g. glass shards): the enemy gets suspicious and walks to that spot.
@@ -608,6 +633,9 @@ public class enemyChase : MonoBehaviour
 
             if (seesPlayer)
             {
+                isPinged = false;
+                pingSearchTimer = 0f;
+                aggroTimer = aggroTimerInit;
                 lastSeenPlayerPosition = player.position;
                 hasLastSeenPlayerPosition = true;
             }
@@ -622,6 +650,20 @@ public class enemyChase : MonoBehaviour
                 keepSuspicionTimer = keepSuspicionTimerInit;
             }
 
+            if (pingRequested)
+            {
+                pingRequested = false;
+                isPinged = true;
+                pingSearchTimer = 0f;
+                lastSeenPlayerPosition = pingPosition;
+                hasLastSeenPlayerPosition = true;
+                isAggro = true;
+                aggroBuildUp = 1f;
+                aggroTimer = aggroTimerInit;
+                keepsSuspiciousForABit = true;
+                keepSuspicionTimer = keepSuspicionTimerInit;
+                navMeshAgent.speed = alertedMoveSpeed;
+            }
 
             if (keepWatch || (hasPatrolPoint && patrolPointsArray[i] != null)) //just a check
             {
@@ -653,7 +695,24 @@ public class enemyChase : MonoBehaviour
                     else
                     {
                         //lose suspicion when it has reached the location of the spotted player
-                        if (isAggro)
+                        if (isAggro && isPinged)
+                        {
+                            //pinged: stay aggro until the spot is reached (the aggro timer doesn't run out on the way)
+                            bool arrivedAtPing = !navMeshAgent.pathPending &&
+                                                 navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance;
+                            if (arrivedAtPing)
+                            {
+                                //nobody found: aggro ends, stays suspicious for a bit, then back to normal
+                                isPinged = false;
+                                isAggro = false;
+                                aggroBuildUp = 0f;
+                                navMeshAgent.speed = passiveMoveSpeed;
+                                pingSearchTimer = suspiciousTimeAfterPing;
+                            }
+                            keepsSuspiciousForABit = true;
+                            keepSuspicionTimer = keepSuspicionTimerInit;
+                        }
+                        else if (isAggro)
                         {
                             aggroTimer = Mathf.Max(0f, aggroTimer - Time.deltaTime);
                             if (aggroTimer <= 0f)
@@ -665,6 +724,11 @@ public class enemyChase : MonoBehaviour
                             keepSuspicionTimer = keepSuspicionTimerInit; //reset the sus timer so it stays sus when ending aggro
 
 
+                        }
+                        else if (pingSearchTimer > 0f)
+                        {
+                            pingSearchTimer -= Time.deltaTime; //looking around at the pinged spot
+                            keepsSuspiciousForABit = true;
                         }
                         else if ((navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance && !navMeshAgent.pathPending) || keepSuspicionTimer <= 0)
                         {
