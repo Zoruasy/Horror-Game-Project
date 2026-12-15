@@ -487,7 +487,7 @@ public class enemyChase : MonoBehaviour
         if (firstPersonController) firstPersonController.SetCaughtControlsLocked(true);
         timeScaleBeforeCaught = Time.timeScale;
         SetAttackReveal(true);
-        if (caughtVoiceLine.IsValid()) NarrativeTrigger.Say(caughtVoiceLine);
+        if (caughtVoiceLine.IsValid()) NarrativeTrigger.Say(new[] { caughtVoiceLine }, interrupt: true);
         caughtSequence = StartCoroutine(ShowCaughtThenReset());
     }
 
