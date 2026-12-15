@@ -32,6 +32,8 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private SoundID aggroSound;
     [Tooltip("Played once when the enemy loses all aggro/suspicion and goes back to patrolling.")]
     [SerializeField] private SoundID lostSuspicionSound;
+    [Tooltip("HUD voice line when the player gets caught (optional).")]
+    [SerializeField] private SoundID caughtVoiceLine;
     private IAudioPlayer suspiciousLoopPlayer;
     private bool wasAggro = false;
     private bool wasSuspicious = false;
@@ -510,6 +512,7 @@ public class enemyChase : MonoBehaviour
         if (firstPersonController) firstPersonController.SetCaughtControlsLocked(true);
         timeScaleBeforeCaught = Time.timeScale;
         SetAttackReveal(true);
+        if (caughtVoiceLine.IsValid()) NarrativeTrigger.Say(new[] { caughtVoiceLine }, interrupt: true);
         caughtSequence = StartCoroutine(ShowCaughtThenReset());
     }
 
