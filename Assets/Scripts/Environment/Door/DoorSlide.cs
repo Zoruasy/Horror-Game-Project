@@ -29,6 +29,7 @@ public class DoorSlide : Interactable, ILockableDoor
     [Header("Audio")]
     [SerializeField] SoundID openSound;
     [SerializeField] SoundID closeSound;
+    const float MoveSoundFadeOut = 0.15f;
 
     bool locked;
 
@@ -37,6 +38,7 @@ public class DoorSlide : Interactable, ILockableDoor
 
     bool isOpen;
     new Coroutine animation;
+    IAudioPlayer moveSound;
     DoorNavBlocker navBlocker;
 
     void Awake()
@@ -107,9 +109,11 @@ public class DoorSlide : Interactable, ILockableDoor
         locked = true;
     }
 
+    //stopped when the door stops (MoveAll): the sound lasts as long as the movement
     void PlaySound(SoundID sound)
     {
-        if (sound.IsValid()) BroAudio.Play(sound, transform.position);
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = sound.IsValid() ? BroAudio.Play(sound, transform.position) : null;
     }
 
     bool HasKey(GameObject interactor)
@@ -140,6 +144,8 @@ public class DoorSlide : Interactable, ILockableDoor
         foreach (Leaf leaf in leaves)
             leaf.hinge.localPosition = open ? leaf.openPosition : leaf.closedPosition;
 
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = null;
         animation = null;
     }
 
