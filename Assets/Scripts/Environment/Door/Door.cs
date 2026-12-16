@@ -75,6 +75,8 @@ public class Door : Interactable, ILockableDoor
 
     public override bool CanInteract(GameObject interactor) => !locked || (lockType == LockType.Item && HasKey(interactor));
 
+    public override bool AcceptsCollider(Collider col) => System.Array.Exists(leaves, l => col.transform.IsChildOf(l.hinge));
+
     public override void Interact(GameObject interactor)
     {
         if (locked)

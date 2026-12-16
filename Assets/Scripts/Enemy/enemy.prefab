@@ -451,6 +451,7 @@ GameObject:
   - component: {fileID: 7900945700031159883}
   - component: {fileID: 6459915021856764591}
   - component: {fileID: 4611535094917764238}
+  - component: {fileID: 8832034888149158102}
   m_Layer: 7
   m_Name: enemy
   m_TagString: Enemy
@@ -576,6 +577,7 @@ MonoBehaviour:
   enemyAttackVisual: {fileID: 422090884714988860}
   attackBody: {fileID: 6773146012890813173}
   attackGlitchBody: {fileID: 5416858155779584452}
+  suspiciousTimeAfterPing: 3
   detectionPoints: {fileID: 0}
   pointsNeededForAggro: 4
   patrolPoints: {fileID: 0}
@@ -610,6 +612,30 @@ MonoBehaviour:
   glitchOverRealObjects:
   - {fileID: 1089239426063594506}
   rotateGlitchRandomly: 1
+--- !u!114 &8832034888149158102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4121942676374554951}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d256a2c66d261e048afd27a35dbeeab8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPingPlayer
+  pingKey: 102
+  pingRange: 0
+  cooldown: 1
+  navMeshSnapRadius: 2
+  allowedScenes:
+  - Section 2
+  requireOpenSky: 1
+  skyBlockMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  skyCheckDistance: 100
+  skyCheckStartHeight: 1.8
 --- !u!1 &7337153452319529870
 GameObject:
   m_ObjectHideFlags: 0

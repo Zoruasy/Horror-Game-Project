@@ -343,7 +343,7 @@ MonoBehaviour:
   mode: 0
   realObjectRenderers:
   - {fileID: 123730659}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -420,7 +420,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectInspector
   cam: {fileID: 2104777744}
-  closeAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   root: {fileID: 2005773312}
   hintLabel: {fileID: 140277204}
   rotationSpeed: 0.3
@@ -2716,6 +2715,16 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1138043325}
   m_SourcePrefab: {fileID: 100100000, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
+--- !u!23 &140513975 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3897658939309334381, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
+  m_PrefabInstance: {fileID: 140513974}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &140513976 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4492312674129705941, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
+  m_PrefabInstance: {fileID: 140513974}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &142883612
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6870,12 +6879,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashCooldownUI
   eye: {fileID: 1001191484}
-  slider: {fileID: 304999674}
-  fillImage: {fileID: 1671694061}
-  timerText: {fileID: 1877606383}
-  flashColor: {r: 0, g: 1, b: 1, a: 1}
-  cooldownColor: {r: 1, g: 0, b: 0, a: 1}
-  readyColor: {r: 0, g: 1, b: 0, a: 1}
+  flashOverlayImage: {fileID: 0}
+  flashOverlayColor: {r: 0, g: 0, b: 0, a: 0}
+  hudParts: []
+  minOffset: -50
+  maxOffset: 50
+  minGlitchInterval: 0.03
+  maxGlitchInterval: 0.12
 --- !u!43 &436810638
 Mesh:
   m_ObjectHideFlags: 0
@@ -9103,6 +9113,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPickup
   prompt: Interact
+  resetOnSceneReload: 0
 --- !u!136 &813025684
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -9213,7 +9224,7 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 813025685}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -9794,7 +9805,7 @@ MonoBehaviour:
   mode: 0
   realObjectRenderers:
   - {fileID: 916087678}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -10416,7 +10427,7 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 924609286}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -12579,11 +12590,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3289967070579599611, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
   m_PrefabInstance: {fileID: 140513974}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &1138043322 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8759734924533164651, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
-  m_PrefabInstance: {fileID: 140513974}
-  m_PrefabAsset: {fileID: 0}
 --- !u!208 &1138043325
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -13225,8 +13231,9 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 1286088755}
-  - {fileID: 1138043322}
-  collidersToToggle: []
+  - {fileID: 140513976}
+  - {fileID: 140513975}
+  realLights: []
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -18262,7 +18269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RealityObject
   mode: 1
   realObjectRenderers: []
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
