@@ -57,6 +57,7 @@ GameObject:
   - component: {fileID: 7953881758037897506}
   - component: {fileID: 9181653592469364751}
   - component: {fileID: 6753334220783715525}
+  - component: {fileID: 8131717780981013819}
   m_Layer: 0
   m_Name: RedKnotsDoors(ACTIVE)
   m_TagString: Untagged
@@ -137,6 +138,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8131717780981013819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2027982606814766309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &2684757226889973129
 GameObject:
   m_ObjectHideFlags: 0
@@ -737,6 +753,7 @@ GameObject:
   - component: {fileID: 2315396084293808912}
   - component: {fileID: 4208874038352892371}
   - component: {fileID: 5147278572411212889}
+  - component: {fileID: 1454442655199922331}
   m_Layer: 8
   m_Name: Door.001
   m_TagString: Untagged
@@ -818,6 +835,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1454442655199922331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6840775760534770654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &6912994899517798381
 GameObject:
   m_ObjectHideFlags: 0
@@ -1507,8 +1539,9 @@ MonoBehaviour:
   realObjectRenderers: []
   realLights: []
   triggersUIGlitch: 0
-  glitchRadius: 6
   glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
+  moveGlitchRandomlyDistance: 0
 --- !u!114 &581997681875448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1535,6 +1568,7 @@ GameObject:
   - component: {fileID: 3082829633512820267}
   - component: {fileID: 5808520305161373710}
   - component: {fileID: 4224889448887629560}
+  - component: {fileID: 6180548683090635952}
   m_Layer: 8
   m_Name: Door.002
   m_TagString: Untagged
@@ -1614,6 +1648,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &6180548683090635952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7637031428519298746}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &8070779305276691698
 GameObject:
   m_ObjectHideFlags: 0
@@ -1625,6 +1674,7 @@ GameObject:
   - component: {fileID: 6563493756382630567}
   - component: {fileID: 1409096707058957242}
   - component: {fileID: 3215919584091728267}
+  - component: {fileID: 7592387171594949768}
   m_Layer: 8
   m_Name: Screws
   m_TagString: Untagged
@@ -1704,3 +1754,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &7592387171594949768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8070779305276691698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0

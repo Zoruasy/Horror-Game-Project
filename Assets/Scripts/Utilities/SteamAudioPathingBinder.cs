@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 /// this hands it over, or turns pathing off when the scene has none (menus).
 /// </summary>
 [RequireComponent(typeof(SteamAudioSource))]
+[DefaultExecutionOrder(100)] //after BroAudio's SoundManager (0), before SteamAudioSource (200) sends the parameters
 public class SteamAudioPathingBinder : MonoBehaviour
 {
     static SteamAudioProbeBatch sceneBatch;
@@ -49,8 +50,9 @@ public class SteamAudioPathingBinder : MonoBehaviour
     }
 
     //not in OnEnable: Steam Audio's Awake must see pathing on (it builds the distance curve model then).
-    //Update always runs before Steam Audio's LateUpdate reads it
-    void Update()
+    //LateUpdate: BroAudio starts its sounds in its LateUpdate. In Update, a sound started this frame was still set up as
+    //the idle 2D player (no attenuation): enemies breathing at full volume at the scene start
+    void LateUpdate()
     {
         if (!searched)
         {

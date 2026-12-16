@@ -57,6 +57,7 @@ GameObject:
   - component: {fileID: 1174359490012183341}
   - component: {fileID: 6788528580514876593}
   - component: {fileID: 3196965701885325419}
+  - component: {fileID: 484982570134334018}
   m_Layer: 8
   m_Name: frame.002
   m_TagString: Untagged
@@ -136,6 +137,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &484982570134334018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 861512401637332639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &983101202830171760
 GameObject:
   m_ObjectHideFlags: 0
@@ -193,6 +209,7 @@ GameObject:
   - component: {fileID: 9147213707853102999}
   - component: {fileID: 1527975986793926718}
   - component: {fileID: 817979248322448241}
+  - component: {fileID: 5400036006556151692}
   m_Layer: 0
   m_Name: frame.001
   m_TagString: Untagged
@@ -272,6 +289,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5400036006556151692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2303283461206849230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &3746113045067515366
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,6 +2051,7 @@ GameObject:
   - component: {fileID: 4516747386494248841}
   - component: {fileID: 1458752669943084030}
   - component: {fileID: 6365570278574374237}
+  - component: {fileID: 5619953501614296213}
   m_Layer: 8
   m_Name: frame.003
   m_TagString: Untagged
@@ -2098,6 +2131,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5619953501614296213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8510470704380795705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &9067782659133900377
 GameObject:
   m_ObjectHideFlags: 0

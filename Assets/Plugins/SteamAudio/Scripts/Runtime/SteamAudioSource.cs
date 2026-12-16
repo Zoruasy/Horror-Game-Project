@@ -67,6 +67,7 @@ namespace SteamAudio
     }
 
     [AddComponentMenu("Steam Audio/Steam Audio Source")]
+    [DefaultExecutionOrder(200)] // PROJECT PATCH: parameters sent last in the frame, see LateUpdate
     public class SteamAudioSource : MonoBehaviour
     {
         [Header("HRTF Settings")]
@@ -288,7 +289,10 @@ namespace SteamAudio
             pathing = false;
         }
 
-        private void Update()
+        // PROJECT PATCH: was Update. BroAudio starts its sounds in its LateUpdate, and SteamAudioPathingBinder sets them up
+        // after it: sent in Update, a 3D sound played its first frames with the settings of the idle pooled player
+        // (2D: no distance attenuation, no occlusion). At a scene start (first frame ~1 s) every enemy was heard at full volume
+        private void LateUpdate()
         {
             if (mAudioEngineSource != null)
             {

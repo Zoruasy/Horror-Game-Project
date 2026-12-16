@@ -52,7 +52,7 @@ public static partial class SteamAudioSetup
         ("Assets/BroAudio/AudioAssets/Enemy/EnemyAggro.asset", "Assets/SFX/Enemy/EnemyAggro_Spatial.asset"),                   // 2-60 m
         ("Assets/BroAudio/AudioAssets/Enemy/EnemySuspiciousLoop.asset", "Assets/SFX/Enemy/EnemySuspiciousLoop_Spatial.asset"), // 1-20 m
         ("Assets/BroAudio/AudioAssets/Enemy/EnemyLostSuspicion.asset", "Assets/SFX/Enemy/EnemyLostSuspicion_Spatial.asset"),   // 1-25 m
-        ("Assets/BroAudio/AudioAssets/Environment/LockedDoor.asset", "Assets/SFX/Environment/LockedDoor_Spatial.asset"),       // 1-30 m
+        ("Assets/BroAudio/AudioAssets/Interaction/LockedDoor.asset", "Assets/SFX/Interaction/LockedDoor_Spatial.asset"),       // 1-30 m
     };
 
     // through Unity: BroAudio's library files must not be edited by hand (they break silently)
