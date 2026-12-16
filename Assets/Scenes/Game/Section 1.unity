@@ -30024,6 +30024,14 @@ PrefabInstance:
       propertyPath: id
       value: 6c838d4a529245848afba168631ee189
       objectReference: {fileID: 0}
+    - target: {fileID: 3641879349165469887, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8525466468170938945, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
+      propertyPath: mode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8921862126789011413, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       propertyPath: m_Name
       value: Note
@@ -30036,6 +30044,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8921862126789011413, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1056479377}
+    - targetCorrespondingSourceObject: {fileID: 8921862126789011413, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1056479380}
   m_SourcePrefab: {fileID: 100100000, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
 --- !u!1 &1056479376 stripped
 GameObject:
@@ -30068,6 +30079,31 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 611881363493773235, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
   m_PrefabInstance: {fileID: 1056479375}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1056479379 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1434492261014361365, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
+  m_PrefabInstance: {fileID: 1056479375}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1056479380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056479376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1340148ff49592b42956562a0c22c550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RealityObject
+  mode: 1
+  realObjectRenderers:
+  - {fileID: 1056479379}
+  realLights: []
+  triggersUIGlitch: 0
+  glitchOverRealObjects: []
+  rotateGlitchRandomly: 0
+  moveGlitchRandomlyDistance: 0
 --- !u!23 &1057353186 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 976856109284957717, guid: b9fc8623af874520bf5790ead271cee3, type: 3}
@@ -38082,11 +38118,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.08
+      value: 13.3
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.1
+      value: 3.109
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.z

@@ -198,6 +198,7 @@ public class ObjectInspector : MonoBehaviour
         }
 
         if (Time.frameCount != openedFrame) HandleInput();
+        if (!target.IsVisible) Close(); // the reality flash ended while inspecting
         if (returning) return;
 
         float distance = Mathf.Max(baseDistance * zoom, minDistance);
