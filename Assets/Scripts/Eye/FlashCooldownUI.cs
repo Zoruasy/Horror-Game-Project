@@ -32,27 +32,40 @@ public class FlashCooldownUI : MonoBehaviour
     private const float FadeSharpness = 5f;
 
     private RectTransform[][] rects;
+    private Vector2[][] originalPositions;
 
     private void Awake()
     {
         rects = new RectTransform[hudParts.Length][];
+        originalPositions = new Vector2[hudParts.Length][];
         for (int i = 0; i < hudParts.Length; i++)
         {
             GameObject[] objects = hudParts[i].hudParts;
             rects[i] = new RectTransform[objects.Length];
+            originalPositions[i] = new Vector2[objects.Length];
             for (int j = 0; j < objects.Length; j++)
-                rects[i][j] = objects[j].GetComponent<RectTransform>();
+            {
+                if (objects[j] && objects[j].TryGetComponent(out RectTransform rect))
+                {
+                    rects[i][j] = rect;
+                    originalPositions[i][j] = rect.anchoredPosition;
+                }
+            }
         }
     }
 
     private void OnEnable()
     {
-        eye.OnVisionActivate += HandleVisionActivate;
+        if (!eye)
+            eye = FindFirstObjectByType<EyeController>();
+        if (eye)
+            eye.OnVisionActivate += HandleVisionActivate;
     }
 
     private void OnDisable()
     {
-        eye.OnVisionActivate -= HandleVisionActivate;
+        if (eye)
+            eye.OnVisionActivate -= HandleVisionActivate;
     }
 
     private void HandleVisionActivate(EyeController controller)
@@ -66,11 +79,12 @@ public class FlashCooldownUI : MonoBehaviour
         for (int i = 0; i < hudParts.Length; i++)
         {
             foreach (GameObject part in hudParts[i].hudParts)
-                part.SetActive(false);
+                if (part)
+                    part.SetActive(false);
             ResetPositions(i);
         }
 
-        yield return new WaitUntil(() => !eye.VisionActive);
+        yield return new WaitUntil(() => !eye || !eye.VisionActive);
 
         for (int i = 0; i < hudParts.Length; i++)
             StartCoroutine(PartRoutine(i));
@@ -84,18 +98,21 @@ public class FlashCooldownUI : MonoBehaviour
             yield return new WaitForSeconds(part.afterFlashDelay);
 
         foreach (GameObject obj in part.hudParts)
-            obj.SetActive(true);
+            if (obj)
+                obj.SetActive(true);
 
         float elapsed = 0f;
         while (elapsed < part.glitchDuration || elapsed < part.fadeInDuration)
         {
             if (elapsed < part.glitchDuration)
             {
-                foreach (RectTransform rect in rects[index])
+                for (int i = 0; i < rects[index].Length; i++)
                 {
-                    rect.anchoredPosition = new Vector2(
-                        Random.Range(minOffset, maxOffset),
-                        Random.Range(minOffset, maxOffset));
+                    RectTransform rect = rects[index][i];
+                    if (rect)
+                        rect.anchoredPosition = originalPositions[index][i] + new Vector2(
+                            Random.Range(minOffset, maxOffset),
+                            Random.Range(minOffset, maxOffset));
                 }
             }
             if (elapsed < part.fadeInDuration)
@@ -104,7 +121,8 @@ public class FlashCooldownUI : MonoBehaviour
             }
             float wait = Mathf.Min(
                 Random.Range(minGlitchInterval, maxGlitchInterval),
-                part.glitchDuration - elapsed);
+                Mathf.Max(part.glitchDuration, part.fadeInDuration) - elapsed);
+            wait = Mathf.Max(0.001f, wait);
             yield return new WaitForSeconds(wait);
             elapsed += wait;
         }
@@ -117,6 +135,9 @@ public class FlashCooldownUI : MonoBehaviour
     {
         foreach (GameObject hudPart in part.hudParts)
         {
+            if (!hudPart)
+                continue;
+
             Image[] imgs = hudPart.GetComponentsInChildren<Image>();
             foreach (Image img in imgs)
                 img.color = new Color(img.color.r, img.color.g, img.color.b, alpha);
@@ -128,13 +149,22 @@ public class FlashCooldownUI : MonoBehaviour
 
     private void ResetPositions(int index)
     {
-        foreach (RectTransform rect in rects[index])
-            rect.anchoredPosition = Vector2.zero;
+        for (int i = 0; i < rects[index].Length; i++)
+        {
+            RectTransform rect = rects[index][i];
+            if (rect)
+                rect.anchoredPosition = originalPositions[index][i];
+        }
     }
 
     private void Update()
     {
-        float t = eye.VisionActive ? Mathf.Clamp01(eye.VisionTimeLeft / eye.SwitchDuration) : 0f;
+        if (!flashOverlayImage)
+            return;
+
+        float t = eye && eye.VisionActive && eye.SwitchDuration > 0f
+            ? Mathf.Clamp01(eye.VisionTimeLeft / eye.SwitchDuration)
+            : 0f;
         Color c = flashOverlayColor;
         c.a = flashOverlayColor.a * (Mathf.Exp(FadeSharpness * t) - 1f) / (Mathf.Exp(FadeSharpness) - 1f);
         flashOverlayImage.color = c;

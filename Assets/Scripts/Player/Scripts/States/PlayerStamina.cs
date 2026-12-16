@@ -24,6 +24,7 @@ namespace CharacterController
         public RawImage staminaFillImage;
         public RectTransform staminaBar;
         public GameObject staminaBarUI;
+        [SerializeField] private bool keepBarVisible;
         public float hideAfterFullSeconds = 1f;
 
         private bool staminaExhausted;
@@ -39,7 +40,7 @@ namespace CharacterController
             stamina = Mathf.Clamp(stamina, 0f, maxStamina);
             staminaExhausted = stamina <= 0f;
             if (staminaBarUI != null)
-                staminaBarUI.SetActive(false);
+                staminaBarUI.SetActive(keepBarVisible);
             UpdateBar();
             staminaSystem = GetComponent<PlayerStamina>();
         }
@@ -82,7 +83,7 @@ namespace CharacterController
             if (staminaExhausted && stamina >= maxStamina)
                 staminaExhausted = false;
 
-            if (!sprinting && staminaBarUI != null && staminaBarUI.activeSelf)
+            if (!keepBarVisible && !sprinting && staminaBarUI != null && staminaBarUI.activeSelf)
             {
                 if (stamina >= maxStamina)
                 {
