@@ -37282,7 +37282,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashCooldownUI
   eye: {fileID: 1396051163}
-  flashOverlayImage: {fileID: 0}
+  flashOverlayImage: {fileID: 1891606165}
   flashOverlayColor: {r: 0, g: 0, b: 0, a: 0}
   hudParts: []
   minOffset: -50
@@ -38117,10 +38117,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 180140415}
     m_Modifications:
-    - target: {fileID: 3732604702487789160, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value:
-      objectReference: {fileID: 2100000, guid: 6fd8ddef83b4b83468461f02c274cfd5, type: 2}
     - target: {fileID: 23639838921273621, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
       propertyPath: m_Name
       value: Floor
@@ -38133,6 +38129,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 840155859}
+    - target: {fileID: 3732604702487789160, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fd8ddef83b4b83468461f02c274cfd5, type: 2}
     - target: {fileID: 6737921772956745610, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
       propertyPath: m_Size.x
       value: 3
@@ -65362,10 +65362,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 525918124}
     m_Modifications:
-    - target: {fileID: 3732604702487789160, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value:
-      objectReference: {fileID: 2100000, guid: 6fd8ddef83b4b83468461f02c274cfd5, type: 2}
     - target: {fileID: 23639838921273621, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
       propertyPath: m_Name
       value: Floor
@@ -65378,6 +65374,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1763904531}
+    - target: {fileID: 3732604702487789160, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fd8ddef83b4b83468461f02c274cfd5, type: 2}
     - target: {fileID: 6737921772956745610, guid: 8be1d30959f04dd4ea7d38b109132516, type: 3}
       propertyPath: m_Size.x
       value: 3
@@ -67714,6 +67714,10 @@ PrefabInstance:
     - target: {fileID: 4121942676374554951, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: m_Name
       value: enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4121942676374554951, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4168130939193979028, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: m_LocalPosition.y
