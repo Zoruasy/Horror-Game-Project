@@ -4390,6 +4390,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 214127023}
+    - target: {fileID: 3196965701885325419, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c33c7d30fac67e6198b1b2fa83e41122, type: 2}
     - target: {fileID: 3338287307595881205, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -4458,6 +4462,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1333528556}
+    - target: {fileID: 6365570278574374237, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 96a9bd849a1629d93a0e457483fdde8d, type: 2}
     - target: {fileID: 6912994899517798381, guid: 497cbd02c5e03f84b914dac88cfe6566, type: 3}
       propertyPath: m_Name
       value: DoubleSlideDoor
