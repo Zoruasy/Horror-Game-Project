@@ -61268,16 +61268,16 @@ PrefabInstance:
       propertyPath: glitchRadius
       value: 75
       objectReference: {fileID: 0}
+    - target: {fileID: 4611535094917764238, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
+      propertyPath: rotateGlitchRandomly
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5416858155779584452, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5755960205818371883, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
       propertyPath: _playOnEnable
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6242323353425928799, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}
-      propertyPath: m_Materials.Array.size
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6459915021856764591, guid: 0864d8f25f31f8a4ab279f6e2209aab5, type: 3}

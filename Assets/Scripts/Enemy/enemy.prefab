@@ -368,6 +368,7 @@ MonoBehaviour:
   triggersUIGlitch: 0
   glitchOverRealObjects: []
   rotateGlitchRandomly: 0
+  moveGlitchRandomlyDistance: 0
 --- !u!1 &1340636626485050311
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,6 +560,10 @@ MonoBehaviour:
     _entity: {fileID: 11400000, guid: eb868932a2b48d9458ddcd8bda372f6a, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 4121942676374554951}
+  caughtVoiceLine:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4121942676374554951}
   viewDistance: 10
   viewAngle: 90
   playerDetectMask:
@@ -608,6 +613,7 @@ MonoBehaviour:
   glitchOverRealObjects:
   - {fileID: 1089239426063594506}
   rotateGlitchRandomly: 1
+  moveGlitchRandomlyDistance: 0
 --- !u!114 &8832034888149158102
 MonoBehaviour:
   m_ObjectHideFlags: 0
