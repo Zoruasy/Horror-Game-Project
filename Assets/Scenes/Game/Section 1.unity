@@ -29757,11 +29757,11 @@ PrefabInstance:
       objectReference: {fileID: 2800000, guid: b2ded1ec3af67c044a665747fa1d8308, type: 3}
     - target: {fileID: 611881363493773235, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.3
+      value: 0.35
       objectReference: {fileID: 0}
     - target: {fileID: 611881363493773235, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.3
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 611881363493773235, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       propertyPath: m_LocalPosition.x
@@ -29773,7 +29773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 611881363493773235, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -16.313
+      value: -16.227
       objectReference: {fileID: 0}
     - target: {fileID: 611881363493773235, guid: 640cf1c9fad511148a21e25ad20ec6c0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29849,9 +29849,9 @@ MonoBehaviour:
   faceCamera: 0
   inspectRotation: {x: 0, y: 0, z: 0}
   inspectSize: 1
-  image: {fileID: 2800000, guid: b2ded1ec3af67c044a665747fa1d8308, type: 3}
+  image: {fileID: 2800000, guid: 0d071ba42c1eb804cae348ee6fbe4873, type: 3}
   surface: {fileID: 0}
-  size: 0.3
+  size: 0.7
   back: {fileID: 0}
   backColor: {r: 0.86, g: 0.82, b: 0.72, a: 1}
 --- !u!4 &1056479378 stripped
