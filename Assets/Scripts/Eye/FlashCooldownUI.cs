@@ -7,6 +7,7 @@ using TMPro;
 public class HUDPart
 {
     public GameObject[] hudParts;
+    public bool keepVisible;
     public float afterFlashDelay = 1;
     public float glitchDuration = 0.25f;
     public float fadeInDuration = 0.25f;
@@ -78,9 +79,13 @@ public class FlashCooldownUI : MonoBehaviour
     {
         for (int i = 0; i < hudParts.Length; i++)
         {
-            foreach (GameObject part in hudParts[i].hudParts)
-                if (part)
-                    part.SetActive(false);
+            HUDPart group = hudParts[i];
+            if (!group.keepVisible)
+            {
+                foreach (GameObject part in group.hudParts)
+                    if (part)
+                        part.SetActive(false);
+            }
             ResetPositions(i);
         }
 
@@ -101,8 +106,9 @@ public class FlashCooldownUI : MonoBehaviour
             if (obj)
                 obj.SetActive(true);
 
+        float fadeDuration = part.keepVisible ? 0f : part.fadeInDuration;
         float elapsed = 0f;
-        while (elapsed < part.glitchDuration || elapsed < part.fadeInDuration)
+        while (elapsed < part.glitchDuration || elapsed < fadeDuration)
         {
             if (elapsed < part.glitchDuration)
             {
@@ -115,20 +121,21 @@ public class FlashCooldownUI : MonoBehaviour
                             Random.Range(minOffset, maxOffset));
                 }
             }
-            if (elapsed < part.fadeInDuration)
+            if (elapsed < fadeDuration)
             {
-                SetAlpha(part, Mathf.Clamp01(elapsed / part.fadeInDuration));
+                SetAlpha(part, Mathf.Clamp01(elapsed / fadeDuration));
             }
             float wait = Mathf.Min(
                 Random.Range(minGlitchInterval, maxGlitchInterval),
-                Mathf.Max(part.glitchDuration, part.fadeInDuration) - elapsed);
+                Mathf.Max(part.glitchDuration, fadeDuration) - elapsed);
             wait = Mathf.Max(0.001f, wait);
             yield return new WaitForSeconds(wait);
             elapsed += wait;
         }
 
         ResetPositions(index);
-        SetAlpha(part, 1);
+        if (!part.keepVisible)
+            SetAlpha(part, 1);
     }
 
     private void SetAlpha(HUDPart part, float alpha)
