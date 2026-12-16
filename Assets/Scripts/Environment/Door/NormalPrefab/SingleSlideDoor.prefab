@@ -1025,6 +1025,14 @@ MonoBehaviour:
   requiredCode: 1234
   requiredKey: {fileID: 0}
   lockedPrompt: locked
+  openSound:
+    _entity: {fileID: 11400000, guid: 612f14dfbd2ad6b40a11fe5ac9032711, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 11400000, guid: af18eac5bc18ab44fa5f7c193c6a437c, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!114 &1177039154998624080
 MonoBehaviour:
   m_ObjectHideFlags: 0

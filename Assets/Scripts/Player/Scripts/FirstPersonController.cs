@@ -67,6 +67,18 @@ namespace CharacterController
         [SerializeField] private SoundID attackGruntSound;
         [SerializeField] private SoundID clothesRufflingSound;
 
+        [Header("Footstep Audio")]
+        [Tooltip("Played every stride on floors without a FootstepSurface.")]
+        [SerializeField] private SoundID footstepSound;
+        [Tooltip("Played when landing after being in the air for a bit.")]
+        [SerializeField] private SoundID landingSound;
+        [Tooltip("Meters walked between two footsteps.")]
+        [SerializeField, Min(0.1f)] private float footstepStride = 1.6f;
+        [Tooltip("Seconds in the air before touching the ground plays the landing sound (so small bumps stay silent).")]
+        [SerializeField, Min(0f)] private float minAirTimeForLanding = 0.25f;
+        private float strideProgress;
+        private float airTime;
+
         [Header("Movement polish")]
         public float groundAcceleration = 50f;
         public float groundDeceleration = 60f;
@@ -279,6 +291,7 @@ namespace CharacterController
             if (currentState != null)
                 currentState.UpdateState();
 
+            PlayFootsteps();
 
 
             HandleRotation();
@@ -640,6 +653,49 @@ namespace CharacterController
         }
 
         private void PlayPlayerSound(SoundID sound) => BroAudio.Play(sound);
+
+        private void PlayFootsteps()
+        {
+            if (!isGrounded)
+            {
+                airTime += Time.deltaTime;
+                return;
+            }
+
+            if (airTime >= minAirTimeForLanding)
+            {
+                FootstepSurface surface = SurfaceBelow();
+                PlayIfValid(surface && surface.landing.IsValid() ? surface.landing : landingSound);
+                strideProgress = 0f;
+            }
+            airTime = 0f;
+
+            if (currentState is PlayerSlidingState)
+                return;
+
+            Vector3 velocity = characterController.velocity;
+            velocity.y = 0f;
+            strideProgress += velocity.magnitude * Time.deltaTime;
+            if (strideProgress < footstepStride)
+                return;
+
+            strideProgress = 0f;
+            FootstepSurface floor = SurfaceBelow();
+            PlayIfValid(floor && floor.footstep.IsValid() ? floor.footstep : footstepSound);
+        }
+
+        private FootstepSurface SurfaceBelow()
+        {
+            return Physics.Raycast(transform.position + Vector3.up * 0.2f, Vector3.down, out RaycastHit hit, 0.6f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                ? hit.collider.GetComponentInParent<FootstepSurface>()
+                : null;
+        }
+
+        private static void PlayIfValid(SoundID sound)
+        {
+            if (sound.IsValid()) BroAudio.Play(sound);
+        }
         
         
         

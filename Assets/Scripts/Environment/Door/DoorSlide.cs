@@ -1,4 +1,5 @@
 using System.Collections;
+using Ami.BroAudio;
 using UnityEngine;
 
 public class DoorSlide : Interactable, ILockableDoor
@@ -24,6 +25,10 @@ public class DoorSlide : Interactable, ILockableDoor
     [SerializeField] string requiredCode = "1234"; //only for codelocks
     [SerializeField] Key requiredKey; //only for item locks
     [SerializeField] string lockedPrompt = "locked";
+
+    [Header("Audio")]
+    [SerializeField] SoundID openSound;
+    [SerializeField] SoundID closeSound;
 
     bool locked;
 
@@ -81,6 +86,7 @@ public class DoorSlide : Interactable, ILockableDoor
         navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(MoveAll(isOpen));
+        PlaySound(isOpen ? openSound : closeSound);
     }
 
     public void Unlock() => locked = false;
@@ -94,8 +100,14 @@ public class DoorSlide : Interactable, ILockableDoor
             navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(MoveAll(false));
+            PlaySound(closeSound);
         }
         locked = true;
+    }
+
+    void PlaySound(SoundID sound)
+    {
+        if (sound.IsValid()) BroAudio.Play(sound, transform.position);
     }
 
     bool HasKey(GameObject interactor)

@@ -105,6 +105,7 @@ public class Door : Interactable, ILockableDoor
         navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(RotateAll(isOpen));
+        PlaySound(isOpen ? openSound : closeSound);
     }
 
     public void Unlock() => locked = false;
@@ -118,6 +119,7 @@ public class Door : Interactable, ILockableDoor
             navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(RotateAll(false));   // DoorSlide: MoveAll(false)
+            PlaySound(closeSound);
         }
         locked = true;
     }
@@ -129,7 +131,10 @@ public class Door : Interactable, ILockableDoor
         PlaySound(lockedSound);
     }
 
-    void PlaySound(SoundID sound) => BroAudio.Play(sound, transform.position);
+    void PlaySound(SoundID sound)
+    {
+        if (sound.IsValid()) BroAudio.Play(sound, transform.position);
+    }
 
     bool HasKey(GameObject interactor)
     {

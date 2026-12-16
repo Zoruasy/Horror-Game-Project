@@ -146649,6 +146649,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1872233052}
+  - component: {fileID: 233485596859036387}
   m_Layer: 0
   m_Name: Vent 3
   m_TagString: Untagged
@@ -151490,6 +151491,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1985265336}
+  - component: {fileID: 283818866456006090}
   m_Layer: 0
   m_Name: Vent 1
   m_TagString: Untagged
@@ -156002,6 +156004,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2053491002}
+  - component: {fileID: 755949490866281871}
   m_Layer: 0
   m_Name: Vent 2
   m_TagString: Untagged
@@ -167612,3 +167615,63 @@ SceneRoots:
   - {fileID: 1567336877}
   - {fileID: 1633650546}
   - {fileID: 139219832}
+--- !u!114 &283818866456006090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985265335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ed16c8c5d4786aa6d3e7b89c1d4cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  footstep:
+    _entity: {fileID: 11400000, guid: 22f23429f772bdb4a80345163afe5cfb, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+--- !u!114 &755949490866281871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053491001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ed16c8c5d4786aa6d3e7b89c1d4cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  footstep:
+    _entity: {fileID: 11400000, guid: 22f23429f772bdb4a80345163afe5cfb, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+--- !u!114 &233485596859036387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1872233051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ed16c8c5d4786aa6d3e7b89c1d4cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  footstep:
+    _entity: {fileID: 11400000, guid: 22f23429f772bdb4a80345163afe5cfb, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}

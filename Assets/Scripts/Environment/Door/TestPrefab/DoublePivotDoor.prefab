@@ -1569,15 +1569,15 @@ MonoBehaviour:
   requiredKey: {fileID: 0}
   lockedPrompt: locked
   openSound:
-    _entity: {fileID: 0}
+    _entity: {fileID: 11400000, guid: 612f14dfbd2ad6b40a11fe5ac9032711, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 0}
   closeSound:
-    _entity: {fileID: 0}
+    _entity: {fileID: 11400000, guid: af18eac5bc18ab44fa5f7c193c6a437c, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 0}
   lockedSound:
-    _entity: {fileID: 11400000, guid: 9dbefe7d7e089ad34a7f8594e56819a6, type: 2}
+    _entity: {fileID: 11400000, guid: 72ac1b3568abe434488f8076edabfd7c, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 0}
   lockedSoundCooldown: 0.5
