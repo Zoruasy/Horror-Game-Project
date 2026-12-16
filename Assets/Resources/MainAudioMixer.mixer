@@ -30,7 +30,7 @@ AudioMixerController:
     - 2d1a8a4ce22c4b9c908def2ba1e74146
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 2423857444878229043}
+  m_TargetSnapshot: {fileID: 24500006}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -100,6 +100,26 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
+--- !u!245 &24500006
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Outdoor
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: 398bd85dde93420ebfb4cd238a4a4f05
+  m_FloatValues:
+    9c419c53c9574e098665ba289f780a53: 0.179
+    6e17de631e764744b76fa7c03544474b: 21
+    a56ed92473944e23b45b6cb3f51245e6: -1926
+    10edf6d4041e4bed9e232ad2bb28fbc6: 0.1
+    8946bd35c67f4c0ba612b6c74e16ab7e: 0.5
+    1096a596d68d4ccf9f3b455b8b57c25f: -1000
+    54877109a8504e3d812f68aa918e5b5d: -2000
+    11f362bae4204b6e85b1301be431743b: -2466
+    a1bbb1ea51984fc48741dde4ba3025e5: 1.49
+  m_TransitionOverrides: {}
 --- !u!243 &942994647857521735
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -133,26 +153,6 @@ AudioMixerEffectController:
   m_SendTarget: {fileID: 0}
   m_EnableWetMix: 0
   m_Bypass: 0
---- !u!245 &24500006
-AudioMixerSnapshotController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Outdoor
-  m_AudioMixer: {fileID: 24100000}
-  m_SnapshotID: 398bd85dde93420ebfb4cd238a4a4f05
-  m_FloatValues:
-    9c419c53c9574e098665ba289f780a53: 0.179
-    6e17de631e764744b76fa7c03544474b: 21
-    a56ed92473944e23b45b6cb3f51245e6: -1926
-    10edf6d4041e4bed9e232ad2bb28fbc6: 0.1
-    8946bd35c67f4c0ba612b6c74e16ab7e: 0.5
-    1096a596d68d4ccf9f3b455b8b57c25f: -1000
-    54877109a8504e3d812f68aa918e5b5d: -2000
-    11f362bae4204b6e85b1301be431743b: -2466
-    a1bbb1ea51984fc48741dde4ba3025e5: 1.49
-  m_TransitionOverrides: {}
 --- !u!245 &2423857444878229043
 AudioMixerSnapshotController:
   m_ObjectHideFlags: 0
