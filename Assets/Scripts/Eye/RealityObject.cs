@@ -23,7 +23,7 @@ public class RealityObject : MonoBehaviour
     [SerializeField] private Renderer[] glitchOverRealObjects; // shimmer shown over invisible enemies
     [SerializeField] private bool rotateGlitchRandomly;
     [SerializeField] private float moveGlitchRandomlyDistance;
-    private List<Vector3> glitchStartPositions;
+    private List<Vector3> glitchStartPositions = new List<Vector3>();
 
     private bool revealedWithoutGlitch;
     private bool revealedByParry;
