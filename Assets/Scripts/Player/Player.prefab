@@ -390,6 +390,7 @@ GameObject:
   - component: {fileID: 1028991571080914912}
   - component: {fileID: 2786271665765526723}
   - component: {fileID: 7383630331545444003}
+  - component: {fileID: 2216407486465404766}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -441,6 +442,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisibilityController
   eye: {fileID: 2786271665765526723}
+--- !u!114 &2216407486465404766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8242538248253717077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc5977ba565ebeec29cc73fafded6c14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectInspector
+  cam: {fileID: 0}
+  root: {fileID: 0}
+  hintLabel: {fileID: 0}
+  rotationSpeed: 0.3
+  zoomStep: 0.1
+  zoomRange: {x: 0.5, y: 1.5}
+  screenFill: 0.5
+  moveSpeed: 10
+  inspectLayer: Inspect
+  blur: 1.5
+  darken: 1.5
+  vignette: 0.4
+  putdownSound:
+    _entity: {fileID: 11400000, guid: 36f7e493b6d40664eb95a92e62a3cb29, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!1 &8325776747705275317
 GameObject:
   m_ObjectHideFlags: 0
