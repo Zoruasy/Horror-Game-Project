@@ -14,7 +14,7 @@ public class Door : Interactable, ILockableDoor
     }
 
     [SerializeField] Leaf[] leaves;
-    [SerializeField] float degreesPerSecond = 180f;
+    const float transitionSpeed = 6f;
 
     [Header("Hold")]
     [SerializeField] bool requireHold;
@@ -150,8 +150,7 @@ public class Door : Interactable, ILockableDoor
                 Quaternion target = open ? leaf.openRotation : leaf.closedRotation;
                 if (Quaternion.Angle(leaf.hinge.localRotation, target) > 0.01f)
                 {
-                    leaf.hinge.localRotation = Quaternion.RotateTowards(
-                        leaf.hinge.localRotation, target, degreesPerSecond * Time.deltaTime);
+                    leaf.hinge.localRotation = Easing.Ease(leaf.hinge.localRotation, target, transitionSpeed);
                     moving = true;
                 }
             }

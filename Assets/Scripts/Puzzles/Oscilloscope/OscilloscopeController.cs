@@ -114,13 +114,6 @@ public class OscilloscopeController : MonoBehaviour
         lineRenderer.sortingOrder = targets.Count;
     }
 
-    float Ease(float current, float target)
-    {
-        return lineTransitionSpeed <= 0f
-            ? target
-            : Mathf.Lerp(current, target, 1f - Mathf.Exp(-lineTransitionSpeed * Time.deltaTime));
-    }
-
     void Update()
     {
         float amplitudeRatio = amplitudeLever ? amplitudeLever.Ratio : 0f;
@@ -137,8 +130,8 @@ public class OscilloscopeController : MonoBehaviour
             return;
         }
 
-        displayedAmplitudeRatio = Ease(displayedAmplitudeRatio, amplitudeRatio);
-        displayedFrequencyRatio = Ease(displayedFrequencyRatio, frequencyRatio);
+        displayedAmplitudeRatio = Easing.Ease(displayedAmplitudeRatio, amplitudeRatio, lineTransitionSpeed);
+        displayedFrequencyRatio = Easing.Ease(displayedFrequencyRatio, frequencyRatio, lineTransitionSpeed);
 
         DrawWave(displayedAmplitudeRatio, displayedFrequencyRatio, lineRenderer);
         DrawTargets();
