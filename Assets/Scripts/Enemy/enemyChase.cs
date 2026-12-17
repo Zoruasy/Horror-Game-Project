@@ -241,11 +241,16 @@ public class enemyChase : MonoBehaviour
 
     private void StartAttackVisual()
     {
-        if (!isAttacking && firstPersonController && firstPersonController.TryBeginEnemyAttack(this))
+        if (isAttacking || !firstPersonController || !firstPersonController.TryBeginEnemyAttack(this))
+            return;
+
+        if (!firstPersonController.HasWeapon)
         {
-            attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
+            firstPersonController.HitByEnemyAttack(this);
+            return;
         }
 
+        attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
     }
 
     private IEnumerator AttackVisualSequence()
