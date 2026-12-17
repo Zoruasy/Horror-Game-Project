@@ -67,9 +67,7 @@ public class Lever : Interactable
         if (IsDragging) Drag();
 
         Vector3 target = handleStartPos + slideDirection.normalized * stepDistance * CurrentStep;
-        handle.localPosition = slideSpeed <= 0f
-            ? target
-            : Vector3.Lerp(handle.localPosition, target, 1f - Mathf.Exp(-slideSpeed * Time.deltaTime));
+        handle.localPosition = Easing.Ease(handle.localPosition, target, slideSpeed);
     }
 
     void Drag()
