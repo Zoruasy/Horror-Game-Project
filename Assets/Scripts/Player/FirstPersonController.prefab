@@ -198,7 +198,6 @@ GameObject:
   - component: {fileID: 3775464793137032759}
   - component: {fileID: 3775464793137032760}
   - component: {fileID: 3775464793137032761}
-  - component: {fileID: 3775464793137032762}
   m_Layer: 6
   m_Name: FirstPersonController
   m_TagString: Untagged
@@ -467,21 +466,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c35ad0a790de4806b3aff3ed982c0474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
---- !u!114 &3775464793137032762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9156347144040445547}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3885f0a74b694d9b9ea00f52317038d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CharacterController.PlayerLegs
-  body: {fileID: 9156347144755971336}
-  baseStepLength: 0.7
-  stepLengthPerSpeed: 0.25
 --- !u!1 &9156347144365898844
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,8 +524,8 @@ Transform:
   m_GameObject: {fileID: 9156347144755971339}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.35, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.45, z: 0.7}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 0.7, y: 1, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9156347144040445546}
