@@ -13,7 +13,7 @@ public class ElectrocuteMachineButton : Interactable
     [SerializeField, Min(0f)] float cableGlowWidth = 0.012f;
     [SerializeField] UnityEvent onPressed = new UnityEvent();
 
-    const float PressDepth = 0.075f;
+    const float PressDepth = 0.032f;
     const float PressDuration = 0.18f;
 
     static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
