@@ -36,11 +36,7 @@ namespace CharacterController
             ctx.targetCameraY = ctx.standingCameraHeight;
 
             // Check whether the player is sprinting
-            bool isSprinting =
-                ctx.input.sprint &&
-                ctx.input.moveInput.y > 0f &&
-                ctx.staminaSystem != null &&
-                ctx.staminaSystem.CanSprint;
+            bool isSprinting = ctx.IsSprinting;
 
            
             float speed = isSprinting

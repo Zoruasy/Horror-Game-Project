@@ -21,6 +21,7 @@ namespace CharacterController
         [Header("Stamina Reference")]
         public PlayerStamina staminaSystem;
         public bool CanSprint => staminaSystem != null && staminaSystem.CanSprint;
+        public bool IsSprinting => input != null && input.sprint && input.moveInput.y > 0f && CanSprint;
         public float crouchSpeed = 1.5f;
         public float jumpSpeed = 4f;
         public float gravity = 9.81f;
@@ -68,15 +69,16 @@ namespace CharacterController
         [SerializeField] private SoundID clothesRufflingSound;
 
         [Header("Footstep Audio")]
-        [Tooltip("Played every stride on floors without a FootstepSurface.")]
+        [Tooltip("Played each time a foot lands (PlayerLegs) on floors without a FootstepSurface.")]
         [SerializeField] private SoundID footstepSound;
         [Tooltip("Played when landing after being in the air for a bit.")]
         [SerializeField] private SoundID landingSound;
-        [Tooltip("Meters walked between two footsteps.")]
-        [SerializeField, Min(0.1f)] private float footstepStride = 1.6f;
         [Tooltip("Seconds in the air before touching the ground plays the landing sound (so small bumps stay silent).")]
         [SerializeField, Min(0f)] private float minAirTimeForLanding = 0.25f;
-        private float strideProgress;
+        [Tooltip("Footstep volume per movement mode (1 = volume set in BroAudio).")]
+        [SerializeField, Range(0f, 2f)] private float crouchFootstepVolume = 0.35f;
+        [SerializeField, Range(0f, 2f)] private float walkFootstepVolume = 1f;
+        [SerializeField, Range(0f, 2f)] private float sprintFootstepVolume = 1.5f;
         private float airTime;
 
         [Header("Movement polish")]
@@ -291,7 +293,7 @@ namespace CharacterController
             if (currentState != null)
                 currentState.UpdateState();
 
-            PlayFootsteps();
+            PlayLanding();
 
 
             HandleRotation();
@@ -654,7 +656,7 @@ namespace CharacterController
 
         private void PlayPlayerSound(SoundID sound) => BroAudio.Play(sound);
 
-        private void PlayFootsteps()
+        private void PlayLanding()
         {
             if (!isGrounded)
             {
@@ -666,22 +668,20 @@ namespace CharacterController
             {
                 FootstepSurface surface = SurfaceBelow();
                 PlayIfValid(surface && surface.landing.IsValid() ? surface.landing : landingSound);
-                strideProgress = 0f;
             }
             airTime = 0f;
+        }
 
-            if (currentState is PlayerSlidingState)
-                return;
-
-            Vector3 velocity = characterController.velocity;
-            velocity.y = 0f;
-            strideProgress += velocity.magnitude * Time.deltaTime;
-            if (strideProgress < footstepStride)
-                return;
-
-            strideProgress = 0f;
+        public void PlayFootstep()
+        {
             FootstepSurface floor = SurfaceBelow();
-            PlayIfValid(floor && floor.footstep.IsValid() ? floor.footstep : footstepSound);
+            SoundID sound = floor && floor.footstep.IsValid() ? floor.footstep : footstepSound;
+            if (!sound.IsValid()) return;
+
+            float volume = currentState is PlayerCrouchingState ? crouchFootstepVolume
+                : IsSprinting ? sprintFootstepVolume
+                : walkFootstepVolume;
+            BroAudio.Play(sound).SetVolume(volume);
         }
 
         private FootstepSurface SurfaceBelow()
