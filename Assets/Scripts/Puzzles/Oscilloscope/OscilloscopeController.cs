@@ -28,6 +28,8 @@ public class OscilloscopeController : MonoBehaviour
     [Range(0f, 1f)] public float maxAmplitude = 1f;
     public float minFrequency = 1.0f;
     public float maxFrequency = 10.0f;
+    [Tooltip("How fast the wave follows the levers. 0 = instant jump")]
+    [SerializeField] float lineTransitionSpeed = 0f;
 
     [Serializable]
     public class Target
@@ -67,6 +69,8 @@ public class OscilloscopeController : MonoBehaviour
     private LineRenderer lineRenderer;
     private Rect lastRect;
     private Matrix4x4 lastMatrix;
+    private float displayedAmplitudeRatio;
+    private float displayedFrequencyRatio;
 
     private void OnValidate()
     {
@@ -99,12 +103,22 @@ public class OscilloscopeController : MonoBehaviour
 
     void Start()
     {
+        displayedAmplitudeRatio = amplitudeLever ? amplitudeLever.Ratio : 0f;
+        displayedFrequencyRatio = frequencyLever ? frequencyLever.Ratio : 0f;
+
         for (int i = 0; i < targets.Count; i++)
         {
             if (targets[i].line) targets[i].line.sortingOrder = i;
             if (targets[i].glitchLine) targets[i].line.sortingOrder = -i;
         }
         lineRenderer.sortingOrder = targets.Count;
+    }
+
+    float Ease(float current, float target)
+    {
+        return lineTransitionSpeed <= 0f
+            ? target
+            : Mathf.Lerp(current, target, 1f - Mathf.Exp(-lineTransitionSpeed * Time.deltaTime));
     }
 
     void Update()
@@ -123,7 +137,10 @@ public class OscilloscopeController : MonoBehaviour
             return;
         }
 
-        DrawWave(amplitudeRatio, frequencyRatio, lineRenderer);
+        displayedAmplitudeRatio = Ease(displayedAmplitudeRatio, amplitudeRatio);
+        displayedFrequencyRatio = Ease(displayedFrequencyRatio, frequencyRatio);
+
+        DrawWave(displayedAmplitudeRatio, displayedFrequencyRatio, lineRenderer);
         DrawTargets();
 
         foreach (Target target in targets)
