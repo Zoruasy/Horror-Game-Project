@@ -10,7 +10,7 @@ public abstract class Interactable : MonoBehaviour
 
     public virtual bool AcceptsCollider(Collider col) => true;
 
-    public virtual bool ShowHandWhenUnavailable => true;
+    public virtual bool ShowHandWhenUnavailable => false;
 
     public virtual bool KeepActiveWhileInteracting => false;
 
