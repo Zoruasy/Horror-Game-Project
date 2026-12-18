@@ -734,9 +734,9 @@ MonoBehaviour:
   player: {fileID: 1082238698148290200}
   detectionSphere: {fileID: 1496943566556254242}
   idleRadius: 0
-  walkingRadius: 6
+  walkingRadius: 2
   crouchingRadius: 0
-  sprintingRadius: 9
+  sprintingRadius: 7
   minLandingVelocity: 0
   landingRadius: 9
   landingNoiseDuration: 1
@@ -784,6 +784,7 @@ MonoBehaviour:
   staminaFillImage: {fileID: 0}
   staminaBar: {fileID: 0}
   staminaBarUI: {fileID: 0}
+  keepBarVisible: 1
   hideAfterFullSeconds: 1
 --- !u!114 &1557997175369367108
 MonoBehaviour:

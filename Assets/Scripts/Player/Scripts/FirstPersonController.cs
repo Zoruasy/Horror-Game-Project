@@ -586,7 +586,9 @@ namespace CharacterController
                             blood.SpawnBlood(hit.point, hit.normal);
 
                         enemy.KillEnemy();
-                        inventory.Consume(inventory.Get<WeaponPickup>());
+                        // Keep the dagger available until the player completes their first parry.
+                        if (parryTutorialCompleted)
+                            inventory.Consume(inventory.Get<WeaponPickup>());
                         RefreshParryHud();
                     }
                     else

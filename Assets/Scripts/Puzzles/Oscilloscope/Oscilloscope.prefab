@@ -349,6 +349,7 @@ MonoBehaviour:
   maxAmplitude: 1
   minFrequency: 1
   maxFrequency: 10
+  lineTransitionSpeed: 10
   targets:
   - line: {fileID: 5854611388398364593}
     glitchLine: {fileID: 0}

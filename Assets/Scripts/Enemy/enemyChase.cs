@@ -247,11 +247,16 @@ public class enemyChase : MonoBehaviour
 
     private void StartAttackVisual()
     {
-        if (!isAttacking && firstPersonController && firstPersonController.TryBeginEnemyAttack(this))
+        if (isAttacking || !firstPersonController || !firstPersonController.TryBeginEnemyAttack(this))
+            return;
+
+        if (!firstPersonController.HasWeapon)
         {
-            attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
+            firstPersonController.HitByEnemyAttack(this);
+            return;
         }
 
+        attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
     }
 
     private IEnumerator AttackVisualSequence()
@@ -335,8 +340,6 @@ public class enemyChase : MonoBehaviour
         wasSuspicious = suspiciousNow;
     }
 
-    private Transform VoicePoint => eyePoint != null ? eyePoint : transform;
-
     //one shot, 3D and following the enemy (BroAudio picks the random clip / pitch set in the Library)
     private void PlayFootsteps()
     {
@@ -352,9 +355,10 @@ public class enemyChase : MonoBehaviour
             BroAudio.Play(footstepSound, transform.position);
     }
 
+    //one shot, played 2D (not in 3D space, like it's at the player) (BroAudio picks the random clip / pitch set in the Library)
     private void PlayAlertSoundOnce(SoundID sound)
     {
-        BroAudio.Play(sound, VoicePoint);
+        BroAudio.Play(sound);
     }
 
     //fades the suspicious loop in while the enemy is suspicious/aggro, and slowly out when it calms down
@@ -364,7 +368,7 @@ public class enemyChase : MonoBehaviour
 
         if (shouldPlay && !playing)
         {
-            suspiciousLoopPlayer = BroAudio.Play(suspiciousLoopSound, VoicePoint, suspiciousLoopFadeInTime);
+            suspiciousLoopPlayer = BroAudio.Play(suspiciousLoopSound, suspiciousLoopFadeInTime); //2D, like the alert sounds
         }
         else if (!shouldPlay && playing)
         {

@@ -14,7 +14,18 @@ public class Inspectable : Interactable
 
     void Reset() => prompt = "Inspect";
 
-    public override bool CanInteract(GameObject interactor) => ObjectInspector.Instance && !ObjectInspector.Instance.IsOpen;
+    // false while all renderers are off, e.g. a RealityObject that only shows during the reality flash
+    public bool IsVisible
+    {
+        get
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>())
+                if (r.enabled) return true;
+            return false;
+        }
+    }
+
+    public override bool CanInteract(GameObject interactor) => ObjectInspector.Instance && !ObjectInspector.Instance.IsOpen && IsVisible;
 
     public override void Interact(GameObject interactor)
     {

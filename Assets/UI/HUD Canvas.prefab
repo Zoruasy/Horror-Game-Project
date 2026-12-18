@@ -65,6 +65,7 @@ MonoBehaviour:
     fadeInDuration: 1
   - hudParts:
     - {fileID: 2515489361805037339}
+    keepVisible: 1
     afterFlashDelay: 1.4
     glitchDuration: 0.7
     fadeInDuration: 1
@@ -674,13 +675,13 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5834208433469456342}
-  m_Father: {fileID: 4083971946995695038}
+  m_Father: {fileID: 763913501165110787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 50, y: 50}
-  m_SizeDelta: {x: 400, y: 25}
-  m_Pivot: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -93.3, y: 75.9}
+  m_SizeDelta: {x: 277.7, y: 18.5688}
+  m_Pivot: {x: 1, y: 0}
 --- !u!222 &6823557892978707358
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1455,6 +1456,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 551967689739457366}
+  - {fileID: 4183167326821882563}
   m_Father: {fileID: 4246649646425801312}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
@@ -2669,7 +2671,6 @@ RectTransform:
   m_Children:
   - {fileID: 2997747732077767559}
   - {fileID: 1119039789477994805}
-  - {fileID: 4183167326821882563}
   m_Father: {fileID: 5599251138983035092}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
