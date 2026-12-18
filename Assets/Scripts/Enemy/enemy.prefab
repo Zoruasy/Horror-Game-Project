@@ -453,6 +453,7 @@ GameObject:
   - component: {fileID: 6459915021856764591}
   - component: {fileID: 4611535094917764238}
   - component: {fileID: 8832034888149158102}
+  - component: {fileID: 6083215448988998664}
   m_Layer: 7
   m_Name: enemy
   m_TagString: Enemy
@@ -560,6 +561,11 @@ MonoBehaviour:
     _entity: {fileID: 11400000, guid: eb868932a2b48d9458ddcd8bda372f6a, type: 2}
     ID: 0
     <DebugObject>k__BackingField: {fileID: 4121942676374554951}
+  footstepSound:
+    _entity: {fileID: 11400000, guid: eed98e1100fc6ec42ab2059abab8e3e1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 4121942676374554951}
+  footstepStride: 1.2
   caughtVoiceLine:
     _entity: {fileID: 0}
     ID: 0
@@ -592,10 +598,6 @@ MonoBehaviour:
   watchTurnInterval: 4
   blockHearingThroughClosedDoors: 1
   hearingNavMeshSearchRadius: 1
-  footstepSound:
-    _entity: {fileID: 11400000, guid: eed98e1100fc6ec42ab2059abab8e3e1, type: 2}
-    ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!114 &4611535094917764238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -642,6 +644,33 @@ MonoBehaviour:
     m_Bits: 4294967295
   skyCheckDistance: 100
   skyCheckStartHeight: 1.8
+--- !u!54 &6083215448988998664
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4121942676374554951}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &7337153452319529870
 GameObject:
   m_ObjectHideFlags: 0
