@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: footstep_snow
   m_EditorClassIdentifier: BroAudio::Ami.BroAudio.Data.AudioEntity
   <ID>k__BackingField: 0
-  MulticlipsPlayMode: 2
+  MulticlipsPlayMode: 3
   _group: {fileID: 0}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 29d3b5f048b9c2542aaae82228f9e0ff, type: 3}
-    Volume: 1
+    Volume: 0.72
     Delay: 0
     StartPosition: 0
     EndPosition: 0
@@ -33,7 +33,7 @@ MonoBehaviour:
     FadeOut: 0
     Weight: 0
   - AudioClip: {fileID: 8300000, guid: 2d17e9e696aa2ab4d821eae3d9abde1e, type: 3}
-    Volume: 1
+    Volume: 0.41
     Delay: 0
     StartPosition: 0
     EndPosition: 0
@@ -65,9 +65,9 @@ MonoBehaviour:
   <SpatialSetting>k__BackingField: {fileID: 0}
   <Priority>k__BackingField: 128
   <Pitch>k__BackingField: 1
-  <PitchRandomRange>k__BackingField: 0
-  <VolumeRandomRange>k__BackingField: 0
-  <RandomFlags>k__BackingField: 0
+  <PitchRandomRange>k__BackingField: 0.12
+  <VolumeRandomRange>k__BackingField: 0.3
+  <RandomFlags>k__BackingField: 3
   <Flags>k__BackingField: 0
   SeamlessTransitionType: 0
   TransitionTempo:

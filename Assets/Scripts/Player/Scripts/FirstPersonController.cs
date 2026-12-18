@@ -21,6 +21,7 @@ namespace CharacterController
         [Header("Stamina Reference")]
         public PlayerStamina staminaSystem;
         public bool CanSprint => staminaSystem != null && staminaSystem.CanSprint;
+        public bool IsSprinting => input != null && input.sprint && input.moveInput.y > 0f && CanSprint;
         public float crouchSpeed = 1.5f;
         public float jumpSpeed = 4f;
         public float gravity = 9.81f;
@@ -68,16 +69,23 @@ namespace CharacterController
         [SerializeField] private SoundID clothesRufflingSound;
 
         [Header("Footstep Audio")]
-        [Tooltip("Played every stride on floors without a FootstepSurface.")]
+        [Tooltip("Played every step on floors without a FootstepSurface.")]
         [SerializeField] private SoundID footstepSound;
         [Tooltip("Played when landing after being in the air for a bit.")]
         [SerializeField] private SoundID landingSound;
-        [Tooltip("Meters walked between two footsteps.")]
-        [SerializeField, Min(0.1f)] private float footstepStride = 1.6f;
         [Tooltip("Seconds in the air before touching the ground plays the landing sound (so small bumps stay silent).")]
         [SerializeField, Min(0f)] private float minAirTimeForLanding = 0.25f;
-        private float strideProgress;
+        [Tooltip("Footstep volume per movement mode (1 = volume set in BroAudio).")]
+        [SerializeField, Range(0f, 2f)] private float crouchFootstepVolume = 0.35f;
+        [SerializeField, Range(0f, 2f)] private float walkFootstepVolume = 1f;
+        [SerializeField, Range(0f, 2f)] private float sprintFootstepVolume = 1.5f;
+        [Tooltip("Meters per step = base + perSpeed * speed. Crouch 1.5 m/s ~ 1.1 m (1.4 steps/s), walk 3 m/s ~ 1.45 m (2 steps/s), sprint 5 m/s ~ 1.95 m (2.6 steps/s).")]
+        [SerializeField, Min(0.1f)] private float baseStepLength = 0.7f;
+        [SerializeField, Min(0f)] private float stepLengthPerSpeed = 0.25f;
         private float airTime;
+        private float strideProgress;
+        private bool leftFoot;
+        private SnowFootprints snowFootprints;
 
         [Header("Movement polish")]
         public float groundAcceleration = 50f;
@@ -215,6 +223,10 @@ namespace CharacterController
             inventory = GetComponent<Inventory>();
             standingCharacterControllerHeight = characterController.height;
             standingCharacterControllerCenter = characterController.center;
+
+            snowFootprints = GetComponent<SnowFootprints>();
+            if (snowFootprints)
+                snowFootprints.useAnimationEvents = true; // steps are timed here, so sound and footprint match
 
             if (staminaSystem == null)
                 staminaSystem = GetComponent<PlayerStamina>();
@@ -675,13 +687,28 @@ namespace CharacterController
 
             Vector3 velocity = characterController.velocity;
             velocity.y = 0f;
-            strideProgress += velocity.magnitude * Time.deltaTime;
-            if (strideProgress < footstepStride)
+            float speed = velocity.magnitude;
+            strideProgress += speed * Time.deltaTime;
+            if (strideProgress < baseStepLength + stepLengthPerSpeed * speed)
                 return;
 
             strideProgress = 0f;
+            leftFoot = !leftFoot;
+            PlayFootstep();
+            if (snowFootprints)
+                snowFootprints.Footstep(leftFoot ? "Left" : "Right");
+        }
+
+        private void PlayFootstep()
+        {
             FootstepSurface floor = SurfaceBelow();
-            PlayIfValid(floor && floor.footstep.IsValid() ? floor.footstep : footstepSound);
+            SoundID sound = floor && floor.footstep.IsValid() ? floor.footstep : footstepSound;
+            if (!sound.IsValid()) return;
+
+            float volume = currentState is PlayerCrouchingState ? crouchFootstepVolume
+                : IsSprinting ? sprintFootstepVolume
+                : walkFootstepVolume;
+            BroAudio.Play(sound).SetVolume(volume);
         }
 
         private FootstepSurface SurfaceBelow()
