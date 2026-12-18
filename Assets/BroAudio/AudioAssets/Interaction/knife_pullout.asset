@@ -19,10 +19,10 @@ MonoBehaviour:
   - AudioClip: {fileID: 8300000, guid: 75adb5361dd270a4993aef6de2cd0550, type: 3}
     Volume: 1
     Delay: 0
-    StartPosition: 0
-    EndPosition: 0
+    StartPosition: 0.08
+    EndPosition: 0.265
     FadeIn: 0
-    FadeOut: 0
+    FadeOut: 0.02
     Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: a19c3b32c6a8edc41b3fc0f2f32a7d61, type: 2}
   <AudioType>k__BackingField: 8
