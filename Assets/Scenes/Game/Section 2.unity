@@ -22890,6 +22890,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1373522048}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -45.5
@@ -22997,14 +23005,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32037,7 +32037,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2786271665765526723, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
   m_PrefabInstance: {fileID: 696844667}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 696844669}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf7025222dc83d2409102fdd22327f7e, type: 3}
@@ -34540,6 +34540,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1373522048}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -53.5
@@ -34590,14 +34598,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -35602,6 +35602,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1347060376}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -14
@@ -35709,14 +35717,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45642,6 +45642,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 864747081}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -32.25
@@ -45749,14 +45757,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50552,6 +50552,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1946728065}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -71.067
@@ -50659,14 +50667,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50905,7 +50905,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.5
+      value: -2.99
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -50913,7 +50913,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 3.87
       objectReference: {fileID: 0}
     - target: {fileID: 1028991571080914912, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: m_LocalRotation.w
@@ -50963,6 +50963,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2216407486465404766, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
+      propertyPath: putdownSound.<DebugObject>k__BackingField
+      value: 
+      objectReference: {fileID: 696844669}
     - target: {fileID: 4432470138040653303, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
       propertyPath: screenGlitchMaterial
       value: 
@@ -51011,6 +51015,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b608804b4052b784e9c6015685a915c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterController.PlayerStamina
+--- !u!1 &696844669 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8242538248253717077, guid: 23dfd3c722a9b7c4589323f6d5353cd2, type: 3}
+  m_PrefabInstance: {fileID: 696844667}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &697034158 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7640558969779515294, guid: 40d259aa34ec4e6478a06ee2f44b08be, type: 3}
@@ -68732,6 +68741,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1270519542}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -31.976
@@ -68839,14 +68856,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -78790,6 +78799,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1946728065}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -56.25
@@ -78897,14 +78914,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -87797,6 +87806,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1347060376}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.269
@@ -87908,14 +87925,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -93300,6 +93309,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 95243325}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -66
@@ -93408,14 +93425,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Light Source
       objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -93434,6 +93443,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1347060376}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.269
@@ -93545,14 +93562,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122520,6 +122529,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 95243325}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -58
@@ -122627,14 +122644,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -127120,6 +127129,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 864747081}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -41.75
@@ -127227,14 +127244,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -134059,6 +134068,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1270519542}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -34.575
@@ -134166,14 +134183,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -141452,6 +141461,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1373522048}
     m_Modifications:
+    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2841456077510124189, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
       value: -49.5
@@ -141559,14 +141576,6 @@ PrefabInstance:
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
       value: Light Source
-      objectReference: {fileID: 0}
-    - target: {fileID: 2966617008566605915, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5667144819498186573, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
