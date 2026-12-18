@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class EndScreen : MonoBehaviour
 {
@@ -16,9 +15,5 @@ public class EndScreen : MonoBehaviour
     public void OpenInstagram() => Application.OpenURL(instagramUrl);
     public void OpenTikTok() => Application.OpenURL(tiktokUrl);
 
-    public void BackToMenu()
-    {
-        if (LevelLoading.Instance) LevelLoading.Instance.LoadLevel(MainMenu.SceneName);
-        else SceneManager.LoadScene(MainMenu.SceneName);
-    }
+    public void BackToMenu() => MainMenu.Load(MainMenu.SceneName);
 }

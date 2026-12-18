@@ -40,7 +40,7 @@ public class MainMenu : MonoBehaviour
         Load(firstScene);
     }
 
-    static void Load(string scene)
+    public static void Load(string scene)
     {
         if (LevelLoading.Instance) LevelLoading.Instance.LoadLevel(scene);
         else
