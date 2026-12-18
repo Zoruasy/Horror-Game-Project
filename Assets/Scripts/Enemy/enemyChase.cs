@@ -164,7 +164,6 @@ public class enemyChase : MonoBehaviour
     public void isHearingPlayer(Transform playerTransform)
     {
         
-        Debug.Log("HEARING HEARING HEARING");
         player = playerTransform;
 
         if (isPinged && CanHear(playerTransform.position))
