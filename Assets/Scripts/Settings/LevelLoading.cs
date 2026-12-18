@@ -18,6 +18,8 @@ public class LevelLoading : MonoBehaviour
     {
         if (Instance != null)
         {
+            Instance.player = player;
+            Instance.gameUI = gameUI;
             Destroy(gameObject);
             return;
         }
@@ -47,7 +49,6 @@ public class LevelLoading : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        yield return new WaitForSecondsRealtime(3f);
         yield return SceneManager.LoadSceneAsync(sceneName);
 
         Time.timeScale = 1f;
