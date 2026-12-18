@@ -1,4 +1,5 @@
 using System.Collections;
+using Ami.BroAudio;
 using UnityEngine;
 
 public class DoorSlide : Interactable, ILockableDoor
@@ -25,6 +26,11 @@ public class DoorSlide : Interactable, ILockableDoor
     [SerializeField] Key requiredKey; //only for item locks
     [SerializeField] string lockedPrompt = "locked";
 
+    [Header("Audio")]
+    [SerializeField] SoundID openSound;
+    [SerializeField] SoundID closeSound;
+    const float MoveSoundFadeOut = 0.15f;
+
     bool locked;
 
     public string RequiredCode => requiredCode;
@@ -32,6 +38,7 @@ public class DoorSlide : Interactable, ILockableDoor
 
     bool isOpen;
     new Coroutine animation;
+    IAudioPlayer moveSound;
     DoorNavBlocker navBlocker;
 
     void Awake()
@@ -83,6 +90,7 @@ public class DoorSlide : Interactable, ILockableDoor
         navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(MoveAll(isOpen));
+        PlaySound(isOpen ? openSound : closeSound);
     }
 
     public void Unlock() => locked = false;
@@ -96,8 +104,16 @@ public class DoorSlide : Interactable, ILockableDoor
             navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(MoveAll(false));
+            PlaySound(closeSound);
         }
         locked = true;
+    }
+
+    //stopped when the door stops (MoveAll): the sound lasts as long as the movement
+    void PlaySound(SoundID sound)
+    {
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = sound.IsValid() ? BroAudio.Play(sound, transform.position) : null;
     }
 
     bool HasKey(GameObject interactor)
@@ -128,6 +144,8 @@ public class DoorSlide : Interactable, ILockableDoor
         foreach (Leaf leaf in leaves)
             leaf.hinge.localPosition = open ? leaf.openPosition : leaf.closedPosition;
 
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = null;
         animation = null;
     }
 

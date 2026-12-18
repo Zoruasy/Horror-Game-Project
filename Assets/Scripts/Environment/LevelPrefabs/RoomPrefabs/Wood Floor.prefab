@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3471891346355684328}
   - component: {fileID: 779454144021368230}
   - component: {fileID: 6765735151670231665}
+  - component: {fileID: 703719488291902076}
   m_Layer: 0
   m_Name: Wood Floor
   m_TagString: Untagged
@@ -318,3 +319,23 @@ MonoBehaviour:
   material: {fileID: 11400000, guid: 2a011bab5de11df4c81c68931509f73a, type: 2}
   exportAllChildren: 0
   terrainSimplificationLevel: 0
+--- !u!114 &703719488291902076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23639838921273621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ed16c8c5d4786aa6d3e7b89c1d4cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  footstep:
+    _entity: {fileID: 11400000, guid: 5c8baf30caac23546b48422c0f32f779, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  landing:
+    _entity: {fileID: 11400000, guid: a50f7037ed6c1424bb36ec2ce60654b8, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}

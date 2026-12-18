@@ -32,6 +32,11 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private SoundID aggroSound;
     [Tooltip("Played once when the enemy loses all aggro/suspicion and goes back to patrolling.")]
     [SerializeField] private SoundID lostSuspicionSound;
+    [Tooltip("Played every stride while the enemy walks.")]
+    [SerializeField] private SoundID footstepSound;
+    [Tooltip("Meters walked between two footsteps.")]
+    [SerializeField, Min(0.1f)] private float footstepStride = 1.2f;
+    private float footstepProgress;
     [Tooltip("HUD voice line when the player gets caught (optional).")]
     [SerializeField] private SoundID caughtVoiceLine;
     private IAudioPlayer suspiciousLoopPlayer;
@@ -227,6 +232,7 @@ public class enemyChase : MonoBehaviour
     {
         TryKillPlayerAtCloseRange();
         PlayAlertSounds();
+        PlayFootsteps();
 
         if (visionLight == null)
             return;
@@ -332,6 +338,21 @@ public class enemyChase : MonoBehaviour
 
         wasAggro = isAggro;
         wasSuspicious = suspiciousNow;
+    }
+
+    //one shot, 3D and following the enemy (BroAudio picks the random clip / pitch set in the Library)
+    private void PlayFootsteps()
+    {
+        if (navMeshAgent == null)
+            return;
+
+        footstepProgress += navMeshAgent.velocity.magnitude * Time.deltaTime;
+        if (footstepProgress < footstepStride)
+            return;
+
+        footstepProgress = 0f;
+        if (footstepSound.IsValid())
+            BroAudio.Play(footstepSound, transform.position);
     }
 
     //one shot, played 2D (not in 3D space, like it's at the player) (BroAudio picks the random clip / pitch set in the Library)

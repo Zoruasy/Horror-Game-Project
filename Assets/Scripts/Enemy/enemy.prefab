@@ -592,6 +592,10 @@ MonoBehaviour:
   watchTurnInterval: 4
   blockHearingThroughClosedDoors: 1
   hearingNavMeshSearchRadius: 1
+  footstepSound:
+    _entity: {fileID: 11400000, guid: eed98e1100fc6ec42ab2059abab8e3e1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!114 &4611535094917764238
 MonoBehaviour:
   m_ObjectHideFlags: 0

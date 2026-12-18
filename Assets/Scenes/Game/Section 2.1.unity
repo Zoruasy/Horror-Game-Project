@@ -9097,6 +9097,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 261115407}
+  - component: {fileID: 330323129903966562}
   m_Layer: 0
   m_Name: Vent
   m_TagString: Untagged
@@ -16142,6 +16143,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 538964886}
+  - component: {fileID: 643064347945084137}
   m_Layer: 0
   m_Name: Vent (1)
   m_TagString: Untagged
@@ -96561,6 +96563,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &330323129903966562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 261115406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ed16c8c5d4786aa6d3e7b89c1d4cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  footstep:
+    _entity: {fileID: 11400000, guid: 22f23429f772bdb4a80345163afe5cfb, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!4 &474587694577308157
 Transform:
   m_ObjectHideFlags: 0
@@ -96652,6 +96674,26 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &643064347945084137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538964885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3ed16c8c5d4786aa6d3e7b89c1d4cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  footstep:
+    _entity: {fileID: 11400000, guid: 22f23429f772bdb4a80345163afe5cfb, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  landing:
+    _entity: {fileID: 0}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!23 &890485322564013478
 MeshRenderer:
   m_ObjectHideFlags: 0

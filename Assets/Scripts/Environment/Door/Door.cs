@@ -31,6 +31,7 @@ public class Door : Interactable, ILockableDoor
     [SerializeField] SoundID closeSound;
     [SerializeField] SoundID lockedSound;
     [SerializeField] float lockedSoundCooldown = 0.5f;
+    const float MoveSoundFadeOut = 0.15f;
 
     bool locked;
     float lastLockedSoundTime = -999f;
@@ -40,6 +41,7 @@ public class Door : Interactable, ILockableDoor
 
     bool isOpen;
     new Coroutine animation;
+    IAudioPlayer moveSound;
     DoorNavBlocker navBlocker;
 
     void Awake()
@@ -107,6 +109,7 @@ public class Door : Interactable, ILockableDoor
         navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(RotateAll(isOpen));
+        PlayMoveSound(isOpen ? openSound : closeSound);
     }
 
     public void Unlock() => locked = false;
@@ -120,6 +123,7 @@ public class Door : Interactable, ILockableDoor
             navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(RotateAll(false));   // DoorSlide: MoveAll(false)
+            PlayMoveSound(closeSound);
         }
         locked = true;
     }
@@ -131,7 +135,14 @@ public class Door : Interactable, ILockableDoor
         PlaySound(lockedSound);
     }
 
-    void PlaySound(SoundID sound) => BroAudio.Play(sound, transform.position);
+    //stopped when the door stops (RotateAll): the sound lasts as long as the movement
+    void PlayMoveSound(SoundID sound)
+    {
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = PlaySound(sound);
+    }
+
+    IAudioPlayer PlaySound(SoundID sound) => sound.IsValid() ? BroAudio.Play(sound, transform.position) : null;
 
     bool HasKey(GameObject interactor)
     {
@@ -160,6 +171,8 @@ public class Door : Interactable, ILockableDoor
         foreach (Leaf leaf in leaves)
             leaf.hinge.localRotation = open ? leaf.openRotation : leaf.closedRotation;
 
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = null;
         animation = null;
     }
 

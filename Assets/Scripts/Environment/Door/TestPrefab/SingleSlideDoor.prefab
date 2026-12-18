@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4324190078257727945}
   - component: {fileID: 533041554036799791}
   - component: {fileID: 3897658939309334381}
+  - component: {fileID: 5805503703774833060}
   m_Layer: 0
   m_Name: frame
   m_TagString: Untagged
@@ -90,6 +91,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &5805503703774833060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1393014134900492578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &1559178371350860821
 GameObject:
   m_ObjectHideFlags: 0
@@ -672,6 +688,7 @@ GameObject:
   - component: {fileID: 3032794139382753018}
   - component: {fileID: 6618967685892926387}
   - component: {fileID: 4492312674129705941}
+  - component: {fileID: 4369834948563293612}
   m_Layer: 8
   m_Name: frame.004
   m_TagString: Untagged
@@ -751,6 +768,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &4369834948563293612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6363905216225211056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e829c87dc2a2ed2419c5f67848317fe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SteamAudioUnity::SteamAudio.SteamAudioGeometry
+  material: {fileID: 11400000, guid: 5272c55b882edd34a9d80b11bd6f240c, type: 2}
+  exportAllChildren: 0
+  terrainSimplificationLevel: 0
 --- !u!1 &7167212735906118757
 GameObject:
   m_ObjectHideFlags: 0
@@ -1468,13 +1500,21 @@ MonoBehaviour:
     openMove: {x: 1.1, y: 0, z: 0}
     closedPosition: {x: 0, y: 0, z: 0}
     openPosition: {x: 0, y: 0, z: 0}
-  metersPerSecond: 4
+  metersPerSecond: 2.2
   requireHold: 0
   holdTime: 3
   lockType: 0
   requiredCode: 1234
   requiredKey: {fileID: 0}
   lockedPrompt: locked
+  openSound:
+    _entity: {fileID: 11400000, guid: 612f14dfbd2ad6b40a11fe5ac9032711, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 11400000, guid: af18eac5bc18ab44fa5f7c193c6a437c, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!114 &3576566685206283827
 MonoBehaviour:
   m_ObjectHideFlags: 0
