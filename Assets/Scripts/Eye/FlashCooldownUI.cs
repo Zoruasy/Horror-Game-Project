@@ -7,7 +7,6 @@ using TMPro;
 public class HUDPart
 {
     public GameObject[] hudParts;
-    public bool keepVisible;
     public float afterFlashDelay = 1;
     public float glitchDuration = 0.25f;
     public float fadeInDuration = 0.25f;
@@ -80,12 +79,9 @@ public class FlashCooldownUI : MonoBehaviour
         for (int i = 0; i < hudParts.Length; i++)
         {
             HUDPart group = hudParts[i];
-            if (!group.keepVisible)
-            {
-                foreach (GameObject part in group.hudParts)
-                    if (part)
-                        part.SetActive(false);
-            }
+            foreach (GameObject part in group.hudParts)
+                if (part)
+                    part.SetActive(false);
             ResetPositions(i);
         }
 
@@ -106,7 +102,7 @@ public class FlashCooldownUI : MonoBehaviour
             if (obj)
                 obj.SetActive(true);
 
-        float fadeDuration = part.keepVisible ? 0f : part.fadeInDuration;
+        float fadeDuration = part.fadeInDuration;
         float elapsed = 0f;
         while (elapsed < part.glitchDuration || elapsed < fadeDuration)
         {
@@ -134,8 +130,7 @@ public class FlashCooldownUI : MonoBehaviour
         }
 
         ResetPositions(index);
-        if (!part.keepVisible)
-            SetAlpha(part, 1);
+        SetAlpha(part, 1);
     }
 
     private void SetAlpha(HUDPart part, float alpha)
