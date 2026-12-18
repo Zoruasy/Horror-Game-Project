@@ -35,6 +35,13 @@ public class CodeLockUI : MonoBehaviour
 
     void Awake()
     {
+        if (!panel || !display || !enterButton || !clearButton || !closeButton ||
+            digitButtons == null || digitButtons.Length != 10 || System.Array.Exists(digitButtons, button => !button))
+        {
+            enabled = false;
+            return;
+        }
+
         Instance = this;
 
         for (int i = 0; i < digitButtons.Length; i++)
@@ -47,6 +54,12 @@ public class CodeLockUI : MonoBehaviour
         closeButton.onClick.AddListener(Close);
 
         panel.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     void Update()

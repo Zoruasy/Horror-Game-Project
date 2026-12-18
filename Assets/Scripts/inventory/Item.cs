@@ -5,6 +5,9 @@ public abstract class Item : Interactable, ISaveable<Item.State>
 {
     bool pickedUp;
 
+    protected bool IsPickedUp => pickedUp;
+    public virtual bool PersistsAcrossSceneLoads => true;
+
     public string SaveId => TryGetComponent(out SaveableEntity entity) ? entity.Id : null;
 
     public override string GetPrompt(GameObject interactor) => "pick up";
@@ -42,10 +45,12 @@ public abstract class Item : Interactable, ISaveable<Item.State>
     //     return data;
     // }
 
-    public State CaptureState() => new State { pickedUp = pickedUp };
+    public State CaptureState() => new State { pickedUp = PersistsAcrossSceneLoads && pickedUp };
 
     public void RestoreState(State state)
     {
+        if (!PersistsAcrossSceneLoads) return;
+
         pickedUp = state.pickedUp;
         if (pickedUp) gameObject.SetActive(false);
     }

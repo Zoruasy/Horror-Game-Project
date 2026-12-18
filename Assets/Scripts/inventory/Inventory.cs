@@ -1,11 +1,17 @@
 using System;
 using System.Collections.Generic;
+using Ami.BroAudio;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(SaveableEntity))]
 public class Inventory : MonoBehaviour, ISaveable<Inventory.State>
 {
+    [Header("Audio")]
+    [SerializeField] SoundID pickupSound;
+    [Tooltip("Played instead of the pickup sound when the item is the weapon.")]
+    [SerializeField] SoundID weaponPickupSound;
+
     readonly List<Item> items = new();
 
     public IReadOnlyList<Item> GetItems() => items;
@@ -17,6 +23,8 @@ public class Inventory : MonoBehaviour, ISaveable<Inventory.State>
     {
         if (!item || items.Contains(item)) return;
         items.Add(item);
+        SoundID sound = item is WeaponPickup ? weaponPickupSound : pickupSound;
+        if (sound.IsValid()) BroAudio.Play(sound);
         Changed?.Invoke();
     }
 
@@ -51,6 +59,8 @@ public class Inventory : MonoBehaviour, ISaveable<Inventory.State>
         var state = new State();
         foreach (Item item in items)
         {
+            if (!item.PersistsAcrossSceneLoads) continue;
+
             string id = item.SaveId;
             if (string.IsNullOrEmpty(id)) Debug.LogWarning($"[Save] item {item.name} has no SaveableEntity id, not saved", item);
             else state.items.Add(id);
@@ -67,8 +77,10 @@ public class Inventory : MonoBehaviour, ISaveable<Inventory.State>
         {
             SaveableEntity entity = SaveSystem.FindEntity(id);
             Item item = entity ? entity.GetComponent<Item>() : null;
-            if (item) items.Add(item);
-            else unresolvedItemIds.Add(id);
+            if (!item)
+                unresolvedItemIds.Add(id);
+            else if (item.PersistsAcrossSceneLoads)
+                items.Add(item);
         }
         Changed?.Invoke();
     }

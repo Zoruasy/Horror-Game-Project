@@ -1,9 +1,11 @@
+using Ami.BroAudio;
 using CharacterController;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using Volume = UnityEngine.Rendering.Volume; // Ami.BroAudio has a Volume type too
 
 public class ObjectInspector : MonoBehaviour
 {
@@ -42,6 +44,10 @@ public class ObjectInspector : MonoBehaviour
     [Tooltip("Exposure removed from the world behind the object.")]
     [SerializeField, Range(0f, 4f)] float darken = 1.5f;
     [SerializeField, Range(0f, 1f)] float vignette = 0.4f;
+
+    [Header("Audio")]
+    [Tooltip("Played when the inspected object is put back.")]
+    [SerializeField] SoundID putdownSound;
 
     Inspectable target;
     bool inspecting;
@@ -170,6 +176,7 @@ public class ObjectInspector : MonoBehaviour
         returning = true;
         if (root) root.SetActive(false);
         if (target) target.transform.SetParent(originalParent, true);
+        if (putdownSound.IsValid()) BroAudio.Play(putdownSound);
 
         if (controller) controller.enabled = true;
         if (interactor) interactor.enabled = true;
@@ -198,6 +205,7 @@ public class ObjectInspector : MonoBehaviour
         }
 
         if (Time.frameCount != openedFrame) HandleInput();
+        if (!target.IsVisible) Close(); // the reality flash ended while inspecting
         if (returning) return;
 
         float distance = Mathf.Max(baseDistance * zoom, minDistance);

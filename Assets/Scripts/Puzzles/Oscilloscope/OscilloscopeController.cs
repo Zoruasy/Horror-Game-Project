@@ -28,12 +28,15 @@ public class OscilloscopeController : MonoBehaviour
     [Range(0f, 1f)] public float maxAmplitude = 1f;
     public float minFrequency = 1.0f;
     public float maxFrequency = 10.0f;
+    [Tooltip("How fast the wave follows the levers. 0 = instant jump")]
+    [SerializeField] float lineTransitionSpeed = 0f;
 
     [Serializable]
     public class Target
     {
         [Tooltip("Own GameObject: Unity allows only one LineRenderer per GameObject")]
         public LineRenderer line;
+        public LineRenderer glitchLine;
         [Range(0f, 1f)] public float amplitudeRatio = 0.5f;
         [Range(0f, 1f)] public float frequencyRatio = 0.5f;
         [Tooltip("Shown on the screen instead of the waves while this target is reached")]
@@ -66,6 +69,8 @@ public class OscilloscopeController : MonoBehaviour
     private LineRenderer lineRenderer;
     private Rect lastRect;
     private Matrix4x4 lastMatrix;
+    private float displayedAmplitudeRatio;
+    private float displayedFrequencyRatio;
 
     private void OnValidate()
     {
@@ -98,8 +103,14 @@ public class OscilloscopeController : MonoBehaviour
 
     void Start()
     {
+        displayedAmplitudeRatio = amplitudeLever ? amplitudeLever.Ratio : 0f;
+        displayedFrequencyRatio = frequencyLever ? frequencyLever.Ratio : 0f;
+
         for (int i = 0; i < targets.Count; i++)
+        {
             if (targets[i].line) targets[i].line.sortingOrder = i;
+            if (targets[i].glitchLine) targets[i].line.sortingOrder = -i;
+        }
         lineRenderer.sortingOrder = targets.Count;
     }
 
@@ -119,7 +130,10 @@ public class OscilloscopeController : MonoBehaviour
             return;
         }
 
-        DrawWave(amplitudeRatio, frequencyRatio, lineRenderer);
+        displayedAmplitudeRatio = Easing.Ease(displayedAmplitudeRatio, amplitudeRatio, lineTransitionSpeed);
+        displayedFrequencyRatio = Easing.Ease(displayedFrequencyRatio, frequencyRatio, lineTransitionSpeed);
+
+        DrawWave(displayedAmplitudeRatio, displayedFrequencyRatio, lineRenderer);
         DrawTargets();
 
         foreach (Target target in targets)
@@ -160,16 +174,29 @@ public class OscilloscopeController : MonoBehaviour
 
         lineRenderer.enabled = !showText;
         foreach (Target target in targets)
-            if (target.line) target.line.gameObject.SetActive(!showText && !target.issueFixed);
+        {
+            bool isShow = !showText && !target.issueFixed;
+            if (target.line) target.line.gameObject.SetActive(isShow);
+            if (target.glitchLine) target.glitchLine.gameObject.SetActive(isShow);
+        }
     }
 
     void CheckSolved(Target target, float amplitudeRatio, float frequencyRatio)
     {
         bool matched = Mathf.Abs(amplitudeRatio - target.amplitudeRatio) <= tolerance
                     && Mathf.Abs(frequencyRatio - target.frequencyRatio) <= tolerance;
-        if (target.solved && !matched && target.correctButton == null) Fix(target);
+
         target.matchTimer = matched ? target.matchTimer + Time.deltaTime : 0f;
         target.solved = target.matchTimer >= holdDuration;
+
+        if (target.solved && target.correctButton == null)
+            Fix(target);
+    }
+
+    internal void CompleteForDebug()
+    {
+        foreach (Target target in targets)
+            if (!target.issueFixed) Fix(target);
     }
 
     void Fix(Target target)

@@ -108,6 +108,7 @@ public class SettingsMenu : MonoBehaviour
         previousTimeScale = Time.timeScale;
         Time.timeScale = 0f;
         AudioListener.pause = true;
+        GameSettings.SetGameAudioPaused(true);
 
         previousLockState = Cursor.lockState;
         previousCursorVisible = Cursor.visible;
@@ -130,6 +131,7 @@ public class SettingsMenu : MonoBehaviour
 
         Time.timeScale = previousTimeScale;
         AudioListener.pause = false;
+        GameSettings.SetGameAudioPaused(false);
 
         bool inGameplay = false;
         foreach (Behaviour b in disabledWhileOpen)

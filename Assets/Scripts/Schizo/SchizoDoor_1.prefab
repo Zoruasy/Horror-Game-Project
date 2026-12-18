@@ -670,12 +670,20 @@ MonoBehaviour:
     openMove: {x: 1.1, y: 0, z: 0}
     closedPosition: {x: 0, y: 0, z: 0}
     openPosition: {x: 0, y: 0, z: 0}
-  metersPerSecond: 4
+  metersPerSecond: 2.2
   requireHold: 0
   holdTime: 3
   locked: 0
   lockedPrompt: locked
   requiredKey: {fileID: 0}
+  openSound:
+    _entity: {fileID: 11400000, guid: 612f14dfbd2ad6b40a11fe5ac9032711, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 11400000, guid: af18eac5bc18ab44fa5f7c193c6a437c, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!114 &6277434506231220134
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -690,12 +698,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DoorSlide
   prompt: Interact
   leaves: []
-  metersPerSecond: 4
+  metersPerSecond: 2.4
   requireHold: 0
   holdTime: 3
   locked: 0
   lockedPrompt: locked
   requiredKey: {fileID: 0}
+  openSound:
+    _entity: {fileID: 11400000, guid: 612f14dfbd2ad6b40a11fe5ac9032711, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  closeSound:
+    _entity: {fileID: 11400000, guid: af18eac5bc18ab44fa5f7c193c6a437c, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
 --- !u!1 &3729595358191992708
 GameObject:
   m_ObjectHideFlags: 0

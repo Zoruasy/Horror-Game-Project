@@ -48,6 +48,7 @@ public class Lever : Interactable
 
     Vector3 handleStartPos;
     float dragAccumulator;
+    float gazeOffset;
     Camera cam;
     FirstPersonController player;
 
@@ -66,9 +67,7 @@ public class Lever : Interactable
         if (IsDragging) Drag();
 
         Vector3 target = handleStartPos + slideDirection.normalized * stepDistance * CurrentStep;
-        handle.localPosition = slideSpeed <= 0f
-            ? target
-            : Vector3.Lerp(handle.localPosition, target, 1f - Mathf.Exp(-slideSpeed * Time.deltaTime));
+        handle.localPosition = Easing.Ease(handle.localPosition, target, slideSpeed);
     }
 
     void Drag()
@@ -77,9 +76,10 @@ public class Lever : Interactable
         else DragWithGaze();
     }
 
-    void DragWithGaze()
+    bool TryGetGazeSteps(out float steps)
     {
-        if (!cam) return;
+        steps = 0f;
+        if (!cam) return false;
 
         Transform parent = handle.parent;
         Vector3 origin = parent ? parent.TransformPoint(handleStartPos) : handleStartPos;
@@ -91,10 +91,16 @@ public class Lever : Interactable
         float a = Vector3.Dot(stepVec, stepVec);
         float b = Vector3.Dot(stepVec, dir);
         float denom = a - b * b;
-        if (denom < 1e-6f * a) return;
+        if (denom < 1e-6f * a) return false;
 
-        float steps = (b * Vector3.Dot(dir, w) - Vector3.Dot(stepVec, w)) / denom;
-        SetStep(Mathf.RoundToInt(steps));
+        steps = (b * Vector3.Dot(dir, w) - Vector3.Dot(stepVec, w)) / denom;
+        return true;
+    }
+
+    void DragWithGaze()
+    {
+        if (!TryGetGazeSteps(out float steps)) return;
+        SetStep(Mathf.RoundToInt(steps + gazeOffset));
     }
 
     void DragWithoutGaze()
@@ -121,8 +127,17 @@ public class Lever : Interactable
     {
         if (interactionLocked || IsDragging) return;
         IsDragging = true;
-        if (isGazeLock) dragAccumulator = 0f;
-        else cam = Camera.main;
+        gazeOffset = 0f;
+        if (isGazeLock)
+        {
+            dragAccumulator = 0f;
+        }
+        else
+        {
+            cam = Camera.main;
+            if (TryGetGazeSteps(out float steps))
+                gazeOffset = CurrentStep - steps;
+        }
 
         player = interactor.GetComponentInParent<FirstPersonController>();
         if (!player) player = interactor.GetComponentInChildren<FirstPersonController>();

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Threading;
+using Ami.BroAudio;
 using CharacterController;
 using Unity.Mathematics;
 using UnityEngine;
@@ -21,19 +22,24 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private Color aggroVisionColor = Color.red;
 
     [Header("Sound Effects")]
-    [Tooltip("Plays the alert sounds. Auto-found (or added) on this enemy if left empty.")]
-    [SerializeField] private AudioSource alertAudioSource;
-    [Tooltip("Loops while the enemy is suspicious (and keeps looping while it is aggro). Slowly fades out when the enemy loses its suspicion.")]
-    [SerializeField] private SoundCue suspiciousLoopSound;
+    [Tooltip("Loops while the enemy is suspicious (and keeps looping while it is aggro). Slowly fades out when the enemy loses its suspicion. Tick Loop on the entity in the BroAudio Library.")]
+    [SerializeField] private SoundID suspiciousLoopSound;
     [Tooltip("Seconds the suspicious loop takes to fade in.")]
     [SerializeField] private float suspiciousLoopFadeInTime = 0.5f;
     [Tooltip("Seconds the suspicious loop takes to fade out after the enemy loses its suspicion.")]
     [SerializeField] private float suspiciousLoopFadeOutTime = 3f;
     [Tooltip("Played once when the enemy becomes aggro, on top of the suspicious loop.")]
-    [SerializeField] private SoundCue aggroSound;
+    [SerializeField] private SoundID aggroSound;
     [Tooltip("Played once when the enemy loses all aggro/suspicion and goes back to patrolling.")]
-    [SerializeField] private SoundCue lostSuspicionSound;
-    private AudioSource suspiciousLoopSource; //separate source, so the loop never gets cut off by the other sounds
+    [SerializeField] private SoundID lostSuspicionSound;
+    [Tooltip("Played every stride while the enemy walks.")]
+    [SerializeField] private SoundID footstepSound;
+    [Tooltip("Meters walked between two footsteps.")]
+    [SerializeField, Min(0.1f)] private float footstepStride = 1.2f;
+    private float footstepProgress;
+    [Tooltip("HUD voice line when the player gets caught (optional).")]
+    [SerializeField] private SoundID caughtVoiceLine;
+    private IAudioPlayer suspiciousLoopPlayer;
     private bool wasAggro = false;
     private bool wasSuspicious = false;
 
@@ -54,7 +60,8 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private float alertedMoveSpeed = 3f;
 
     [Header("Parry")]
-    [SerializeField] private float staggerTime = 5f;
+    [SerializeField] private float staggerTime = 3f;
+    public float StaggerDuration => staggerTime;
     private bool isStaggered;
     private Coroutine staggerCoroutine;
 
@@ -66,10 +73,22 @@ public class enemyChase : MonoBehaviour
     [SerializeField] private float attackReachMargin = 0.3f;
     private bool isHoldingNearPlayer = false;
     private Coroutine attackVisualCoroutine;
+    private float? timeScaleBeforeParryTutorial;
     [SerializeField] private GameObject enemyAttackVisual;
+    [SerializeField] private Transform attackBody;
+    [SerializeField] private Transform attackGlitchBody;
+    private Pose attackBodyRestPose;
+    private Pose attackGlitchRestPose;
+    private bool attackBodyPosed;
     private bool isAttacking = false;
 
-
+    [Header("Ping")]
+    [Tooltip("Seconds that the enemy stays at the ping point while suspicious. 0 = immediately back to patrouilleren/post.")]
+    [SerializeField] private float suspiciousTimeAfterPing = 3f;
+    private bool pingRequested = false;
+    private Vector3 pingPosition;
+    private bool isPinged = false;
+    private float pingSearchTimer = 0f;
 
     private void StopEnemyMovementForStagger()
     {
@@ -93,7 +112,7 @@ public class enemyChase : MonoBehaviour
     [Header("Detection Points")]
     [Tooltip("Parent object on the player whose children are the body points. Auto-found as a child of the player named 'DetectionPoints' if left empty.")]
     [SerializeField] private Transform detectionPoints;
-    [Tooltip("The enemy only builds up aggro while it sees at least this many detection points. Fewer = it can only get suspicious (unless the player is in the vision box, that is always instant aggro).")]
+    [Tooltip("The enemy has to see at least this many detection points in its view cone to get suspicious or aggro at all. Fewer = it doesn't notice the player. Exception: the player in the vision box is always instant aggro, as long as at least 1 point is in clear line of sight (so not through walls). Once aggro, any visible point keeps the chase going.")]
     [SerializeField] private int pointsNeededForAggro = 4;
     private Transform detectionPointsOwner; //the player the detection points were looked up for
 
@@ -127,10 +146,15 @@ public class enemyChase : MonoBehaviour
     float aggroTimer = 5f;
 
     bool isAggro = false;
-    bool isSuspicious = false;
 
     private bool heardPlayer = false;
     private Vector3 lastHeardPlayerPosition;
+
+    [Header("Hearing")]
+    [Tooltip("Sound only reaches the enemy if there's a walkable route on the navmesh, so it can't hear through closed doors.")]
+    [SerializeField] private bool blockHearingThroughClosedDoors = true;
+    [Tooltip("How far the player/noise may be from the navmesh for the door check. Further away (e.g. mid-jump) = heard as usual.")]
+    [SerializeField] private float hearingNavMeshSearchRadius = 1f;
 
 
 
@@ -139,8 +163,17 @@ public class enemyChase : MonoBehaviour
     //when detected form the sphere, this function is called by the sphere
     public void isHearingPlayer(Transform playerTransform)
     {
+        
         Debug.Log("HEARING HEARING HEARING");
         player = playerTransform;
+
+        if (isPinged && CanHear(playerTransform.position))
+        {
+            isPinged = false; //normal aggro logic takes over
+            heardPlayer = true;
+            lastHeardPlayerPosition = playerTransform.position;
+            return;
+        }
 
         //already investigating (suspicious or aggro)? then ignore new sounds, so it walks to where it
         //first heard/last saw the player instead of tracking the player's live position through walls.
@@ -148,11 +181,24 @@ public class enemyChase : MonoBehaviour
         if (keepsSuspiciousForABit || isAggro)
             return;
 
+        if (!CanHear(playerTransform.position))
+            return;
+
         heardPlayer = true;
         lastHeardPlayerPosition = playerTransform.position;
 
 
 
+    }
+
+    //called by the player's ping: the enemy goes aggro towards that position
+    public void PingAt(Vector3 position)
+    {
+        if (isStaggered)
+            return;
+
+        pingRequested = true;
+        pingPosition = position;
     }
 
     //called by a noise in the world (e.g. glass shards): the enemy gets suspicious and walks to that spot.
@@ -163,8 +209,21 @@ public class enemyChase : MonoBehaviour
         if (isAggro)
             return;
 
+        if (!CanHear(noisePosition))
+            return;
+
         heardPlayer = true;
         lastHeardPlayerPosition = noisePosition;
+    }
+
+    //sound travels along the navmesh,
+    //so it goes around walls but not through a closed door. noisePosition should be at floor height.
+    private bool CanHear(Vector3 noisePosition)
+    {
+        if (!blockHearingThroughClosedDoors)
+            return true;
+
+        return SoundPropagation.Check(transform.position, noisePosition, hearingNavMeshSearchRadius) != SoundRoute.Blocked;
     }
 
 
@@ -173,6 +232,7 @@ public class enemyChase : MonoBehaviour
     {
         TryKillPlayerAtCloseRange();
         PlayAlertSounds();
+        PlayFootsteps();
 
         if (visionLight == null)
             return;
@@ -187,33 +247,70 @@ public class enemyChase : MonoBehaviour
 
     private void StartAttackVisual()
     {
-        if (isAttacking == false)
+        if (isAttacking || !firstPersonController || !firstPersonController.TryBeginEnemyAttack(this))
+            return;
+
+        if (!firstPersonController.HasWeapon)
         {
-            attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
+            firstPersonController.HitByEnemyAttack(this);
+            return;
         }
 
+        attackVisualCoroutine = StartCoroutine(AttackVisualSequence());
     }
 
     private IEnumerator AttackVisualSequence()
     {
         isAttacking = true;
-        enemyAttackVisual.SetActive(true);
-        enemyAttackVisual.GetComponent<Renderer>().material.color = Color.blue;
-        yield return new WaitForSeconds(0.4f);
-        enemyAttackVisual.GetComponent<Renderer>().material.color = new Color(1f, 0.5f, 0f);
-        yield return new WaitForSeconds(0.4f);
-        enemyAttackVisual.GetComponent<Renderer>().material.color = Color.red;
+        if (firstPersonController.HasWeapon) SetParryReveal(true);
+        bool tutorial = firstPersonController.NeedsParryTutorialTime;
+        yield return new WaitForSeconds(0.35f);
+        if (tutorial)
+        {
+            timeScaleBeforeParryTutorial = Time.timeScale;
+            Time.timeScale *= 0.35f;
+        }
+        firstPersonController?.FaceAttacker(this);
+        Renderer attackRenderer = enemyAttackVisual ? enemyAttackVisual.GetComponent<Renderer>() : null;
+        if (enemyAttackVisual) enemyAttackVisual.SetActive(true);
+        if (attackRenderer) attackRenderer.material.color = new Color(0.1f, 0.65f, 1f);
+        yield return AnimateAttackWindup(0.55f);
+        if (tutorial) yield return new WaitForSeconds(0.55f);
+
+        if (attackRenderer) attackRenderer.material.color = new Color(1f, 0.72f, 0.05f);
+        if (firstPersonController) firstPersonController.OpenParryInput(this);
+
+        if (tutorial && firstPersonController)
+        {
+            Time.timeScale = 0f;
+            yield return new WaitUntil(() => !isActiveAndEnabled || !firstPersonController
+                || !firstPersonController.IsWaitingForTutorialParry(this));
+        }
+        else
+        {
+            yield return new WaitForSeconds(2.2f);
+        }
+        RestoreParryTutorialTime();
+        if (!isActiveAndEnabled) yield break;
 
         yield return new WaitForSeconds(0.02f);
         firstPersonController?.HitByEnemyAttack(this);
+        if (attackRenderer) attackRenderer.material.color = isStaggered ? new Color(0.2f, 1f, 0.25f) : new Color(1f, 0.12f, 0.12f);
         yield return new WaitForSeconds(0.02f);
 
-        enemyAttackVisual.GetComponent<Renderer>().material.color = Color.green;
-        yield return new WaitForSeconds(1.5f);
-        enemyAttackVisual.SetActive(false);
+        if (caughtSequence != null)
+        {
+            yield return caughtSequence;
+        }
+        else
+        {
+            yield return new WaitForSeconds(1.5f);
+        }
+        if (enemyAttackVisual) enemyAttackVisual.SetActive(false);
 
         attackVisualCoroutine = null;
         isAttacking = false;
+        if (!isStaggered) SetParryReveal(false);
 
 
 
@@ -243,70 +340,113 @@ public class enemyChase : MonoBehaviour
         wasSuspicious = suspiciousNow;
     }
 
-    //one shot: doesn't replace the clip that is already playing on the alert source (e.g. the enemy's close sound)
-    private void PlayAlertSoundOnce(SoundCue cue)
+    //one shot, 3D and following the enemy (BroAudio picks the random clip / pitch set in the Library)
+    private void PlayFootsteps()
     {
-        if (cue == null || alertAudioSource == null)
+        if (navMeshAgent == null)
             return;
 
-        cue.PlayOneShot(alertAudioSource);
+        footstepProgress += navMeshAgent.velocity.magnitude * Time.deltaTime;
+        if (footstepProgress < footstepStride)
+            return;
+
+        footstepProgress = 0f;
+        if (footstepSound.IsValid())
+            BroAudio.Play(footstepSound, transform.position);
+    }
+
+    //one shot, played 2D (not in 3D space, like it's at the player) (BroAudio picks the random clip / pitch set in the Library)
+    private void PlayAlertSoundOnce(SoundID sound)
+    {
+        BroAudio.Play(sound);
     }
 
     //fades the suspicious loop in while the enemy is suspicious/aggro, and slowly out when it calms down
     private void UpdateSuspiciousLoop(bool shouldPlay)
     {
-        if (suspiciousLoopSound == null || suspiciousLoopSource == null)
-            return;
+        bool playing = suspiciousLoopPlayer != null && suspiciousLoopPlayer.IsActive;
 
-        float fullVolume = suspiciousLoopSound.volume;
-
-        if (shouldPlay && !suspiciousLoopSource.isPlaying)
+        if (shouldPlay && !playing)
         {
-            suspiciousLoopSound.Play(suspiciousLoopSource); //sets the clip, mixer group and pitch from the cue
-            suspiciousLoopSource.volume = 0f; //start silent, then fade in
+            suspiciousLoopPlayer = BroAudio.Play(suspiciousLoopSound, suspiciousLoopFadeInTime); //2D, like the alert sounds
         }
-
-        if (!suspiciousLoopSource.isPlaying)
-            return;
-
-        float targetVolume = shouldPlay ? fullVolume : 0f;
-        float fadeTime = shouldPlay ? suspiciousLoopFadeInTime : suspiciousLoopFadeOutTime;
-        float step = fullVolume / Mathf.Max(fadeTime, 0.01f) * Time.deltaTime;
-        suspiciousLoopSource.volume = Mathf.MoveTowards(suspiciousLoopSource.volume, targetVolume, step);
-
-        if (!shouldPlay && suspiciousLoopSource.volume <= 0f)
-            suspiciousLoopSource.Stop(); //fully faded out
+        else if (!shouldPlay && playing)
+        {
+            suspiciousLoopPlayer.Stop(suspiciousLoopFadeOutTime);
+            suspiciousLoopPlayer = null;
+        }
     }
 
-    //a second audio source with the same 3D settings as the alert source, used for the suspicious loop
-    private void CreateSuspiciousLoopSource()
+    private IEnumerator AnimateAttackWindup(float phaseDuration)
     {
-        suspiciousLoopSource = gameObject.AddComponent<AudioSource>();
-        suspiciousLoopSource.playOnAwake = false;
-        suspiciousLoopSource.loop = true;
-        suspiciousLoopSource.volume = 0f;
-
-        if (alertAudioSource == null)
-            return;
-
-        suspiciousLoopSource.spatialBlend = alertAudioSource.spatialBlend;
-        suspiciousLoopSource.rolloffMode = alertAudioSource.rolloffMode;
-        suspiciousLoopSource.minDistance = alertAudioSource.minDistance;
-        suspiciousLoopSource.maxDistance = alertAudioSource.maxDistance;
-        suspiciousLoopSource.dopplerLevel = alertAudioSource.dopplerLevel;
-        suspiciousLoopSource.spread = alertAudioSource.spread;
-        suspiciousLoopSource.priority = alertAudioSource.priority;
-        suspiciousLoopSource.outputAudioMixerGroup = alertAudioSource.outputAudioMixerGroup;
-        if (alertAudioSource.rolloffMode == AudioRolloffMode.Custom)
+        if (!attackBody && !attackGlitchBody)
         {
-            suspiciousLoopSource.SetCustomCurve(AudioSourceCurveType.CustomRolloff,
-                alertAudioSource.GetCustomCurve(AudioSourceCurveType.CustomRolloff));
+            yield return new WaitForSeconds(phaseDuration);
+            yield break;
         }
+
+        if (attackBody) attackBodyRestPose = new Pose(attackBody.localPosition, attackBody.localRotation);
+        if (attackGlitchBody) attackGlitchRestPose = new Pose(attackGlitchBody.localPosition, attackGlitchBody.localRotation);
+        attackBodyPosed = true;
+
+        for (float elapsed = 0f; elapsed < phaseDuration && isActiveAndEnabled; elapsed += Time.deltaTime)
+        {
+            float progress = Mathf.Clamp01(elapsed / phaseDuration);
+            float lean = Mathf.Sin(progress * Mathf.PI);
+            ApplyAttackWindupPose(attackBody, attackBodyRestPose, lean);
+            ApplyAttackWindupPose(attackGlitchBody, attackGlitchRestPose, lean);
+            yield return null;
+        }
+
+        ResetAttackWindupPose();
+    }
+
+    private void ResetAttackWindupPose()
+    {
+        if (!attackBodyPosed) return;
+        attackBodyPosed = false;
+        ApplyAttackWindupPose(attackBody, attackBodyRestPose, 0f);
+        ApplyAttackWindupPose(attackGlitchBody, attackGlitchRestPose, 0f);
+    }
+
+    private static void ApplyAttackWindupPose(Transform body, Pose restPose, float lean)
+    {
+        if (!body) return;
+
+        body.localPosition = restPose.position + new Vector3(0f, -0.035f, -0.06f) * lean;
+        body.localRotation = Quaternion.Euler(-8f * lean, 0f, 0f) * restPose.rotation;
+    }
+
+    private void RestoreParryTutorialTime()
+    {
+        if (timeScaleBeforeParryTutorial is not float previousTimeScale) return;
+        Time.timeScale = previousTimeScale;
+        timeScaleBeforeParryTutorial = null;
+    }
+
+    //the loop follows this enemy, so it must not outlive it
+    private void OnDisable()
+    {
+        ResetAttackWindupPose();
+        RestoreParryTutorialTime();
+        SetAttackReveal(false);
+        SetParryReveal(false);
+
+        if (timeScaleBeforeCaught is float previousTimeScale)
+        {
+            Time.timeScale = previousTimeScale;
+            if (firstPersonController) firstPersonController.SetCaughtControlsLocked(false);
+            timeScaleBeforeCaught = null;
+        }
+
+        if (suspiciousLoopPlayer != null && suspiciousLoopPlayer.IsActive)
+            suspiciousLoopPlayer.Stop();
+        suspiciousLoopPlayer = null;
     }
 
     private void TryKillPlayerAtCloseRange()
     {
-        if (player == null || eyePoint == null)
+        if (player == null || eyePoint == null || isStaggered)
             return;
 
         const float killRange = 0.5f;
@@ -323,15 +463,13 @@ public class enemyChase : MonoBehaviour
 
         DebugRay.DrawSphereCastResult(eyePoint.position, eyePoint.forward, killRayRadius, killRange, didHit, hit);
 
-        if (didHit && isPlayerHit(hit))
-        {
-            StartAttackVisual();
-            return;
-        }
-
         //the straight-forward cast goes over the head of a crouched (smaller) player,
         //so also cast towards the center of the player's (shrunken) controller when the player is close and in front
-        if (TryAttackCastTowardsPlayer(killRayRadius, sightMask))
+        bool playerInReach = (didHit && isPlayerHit(hit)) || TryAttackCastTowardsPlayer(killRayRadius, sightMask);
+
+        //the thick sphere casts can slip around a corner or past a thin object, so only attack when
+        //a plain ray can reach at least 1 detection point (no wall or object in between)
+        if (playerInReach && hasClearRayToAnyDetectionPoint())
             StartAttackVisual();
     }
 
@@ -376,27 +514,69 @@ public class enemyChase : MonoBehaviour
                (playerDetectMask.value & (1 << hit.transform.gameObject.layer)) != 0;
     }
 
+    private Coroutine caughtSequence;
+    private float? timeScaleBeforeCaught;
+
+    public void SetParryReveal(bool active)
+    {
+        if (TryGetComponent(out RealityObject reality))
+            reality.SetParryReveal(active);
+    }
+
+    private void SetAttackReveal(bool reveal)
+    {
+        if (TryGetComponent(out RealityObject reality))
+            reality.SetRevealedWithoutGlitch(reveal);
+    }
+
     public void PlayerDies()
     {
+        if (caughtSequence != null) return;
+
+        if (firstPersonController) firstPersonController.SetCaughtControlsLocked(true);
+        timeScaleBeforeCaught = Time.timeScale;
+        SetAttackReveal(true);
+        if (caughtVoiceLine.IsValid()) NarrativeTrigger.Say(new[] { caughtVoiceLine }, interrupt: true);
+        caughtSequence = StartCoroutine(ShowCaughtThenReset());
+    }
+
+    private IEnumerator ShowCaughtThenReset() // overlay of getting caught
+    {
+        yield return new WaitForSecondsRealtime(0.35f);
+
+        var overlay = new GameObject("Caught Overlay", typeof(RectTransform), typeof(Canvas));
+        overlay.transform.SetParent(transform, false);
+        Canvas canvas = overlay.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+
+        var message = new GameObject("Caught Message", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI));
+        message.transform.SetParent(overlay.transform, false);
+        var label = message.GetComponent<TMPro.TextMeshProUGUI>();
+        label.text = "You got caught.."; // text when you get caught with the enemy
+        label.alignment = TMPro.TextAlignmentOptions.Center;
+        label.fontSize = 42f;
+        label.color = Color.white;
+        label.raycastTarget = false;
+        label.rectTransform.sizeDelta = new Vector2(420f, 90f);
+
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(2f);
+
+        Time.timeScale = 1f;
+        timeScaleBeforeCaught = null;
         SaveSystem.ResetLevel();
+        Destroy(overlay);
+        caughtSequence = null;
     }
 
     private void Start()
     {
+        findScenePlayer();
+
         navMeshAgent = GetComponent<NavMeshAgent>();
         navMeshAgent.stoppingDistance = stoppingDistance; //set the stopping distance to the serialized value
 
-        if (alertAudioSource == null)
-            alertAudioSource = GetComponent<AudioSource>();
-        if (alertAudioSource == null)
-        {
-            alertAudioSource = gameObject.AddComponent<AudioSource>();
-            alertAudioSource.playOnAwake = false;
-            alertAudioSource.spatialBlend = 1f; //3D sound, so the player can hear where the enemy is
-            alertAudioSource.rolloffMode = AudioRolloffMode.Linear;
-            alertAudioSource.maxDistance = 25f;
-        }
-        CreateSuspiciousLoopSource();
 
 
 
@@ -465,15 +645,24 @@ public class enemyChase : MonoBehaviour
             else
                 navMeshAgent.speed = passiveMoveSpeed;
 
+            int pointsNeeded = getPointsNeededForAggro();
             int visiblePoints = countVisibleDetectionPoints();
-            bool seenInVisionBox = isPlayerInVisionBox() && hasLineOfSightToPlayer();
-            bool seesPlayer = visiblePoints > 0 || seenInVisionBox;
+            //player in the vision box + at least 1 point in clear line of sight = always instant aggro
+            bool seenInVisionBox = isSeenInVisionBox();
 
-            //only builds up aggro when it sees enough of the body, otherwise it can only get suspicious
-            bool seesWholePlayer = visiblePoints >= pointsNeededForAggro;
+            //in the view cone it has to see at least pointsNeededForAggro points to get suspicious or aggro at all
+            bool seesEnoughInCone = visiblePoints >= pointsNeeded;
+            bool seesPlayer = seesEnoughInCone || seenInVisionBox;
+
+            //already chasing: any visible point is enough to keep tracking the player (it can't lose them just by them half hiding)
+            if (isAggro && !seesPlayer)
+                seesPlayer = visiblePoints > 0;
 
             if (seesPlayer)
             {
+                isPinged = false;
+                pingSearchTimer = 0f;
+                aggroTimer = aggroTimerInit;
                 lastSeenPlayerPosition = player.position;
                 hasLastSeenPlayerPosition = true;
             }
@@ -488,6 +677,20 @@ public class enemyChase : MonoBehaviour
                 keepSuspicionTimer = keepSuspicionTimerInit;
             }
 
+            if (pingRequested)
+            {
+                pingRequested = false;
+                isPinged = true;
+                pingSearchTimer = 0f;
+                lastSeenPlayerPosition = pingPosition;
+                hasLastSeenPlayerPosition = true;
+                isAggro = true;
+                aggroBuildUp = 1f;
+                aggroTimer = aggroTimerInit;
+                keepsSuspiciousForABit = true;
+                keepSuspicionTimer = keepSuspicionTimerInit;
+                navMeshAgent.speed = alertedMoveSpeed;
+            }
 
             if (keepWatch || (hasPatrolPoint && patrolPointsArray[i] != null)) //just a check
             {
@@ -501,8 +704,8 @@ public class enemyChase : MonoBehaviour
                     {
                         aggroTimer = aggroTimerInit;
 
-                        //slowly becomes aggro while seeing the whole player: faster up close, slower far away
-                        if (seesWholePlayer)
+                        //slowly becomes aggro while seeing enough of the player: faster up close, slower far away
+                        if (seesEnoughInCone)
                             aggroBuildUp += Time.deltaTime / getTimeToAggro();
 
                         //player in the vision box with a clear line of sight = INSTANTLY aggro
@@ -519,7 +722,24 @@ public class enemyChase : MonoBehaviour
                     else
                     {
                         //lose suspicion when it has reached the location of the spotted player
-                        if (isAggro)
+                        if (isAggro && isPinged)
+                        {
+                            //pinged: stay aggro until the spot is reached (the aggro timer doesn't run out on the way)
+                            bool arrivedAtPing = !navMeshAgent.pathPending &&
+                                                 navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance;
+                            if (arrivedAtPing)
+                            {
+                                //nobody found: aggro ends, stays suspicious for a bit, then back to normal
+                                isPinged = false;
+                                isAggro = false;
+                                aggroBuildUp = 0f;
+                                navMeshAgent.speed = passiveMoveSpeed;
+                                pingSearchTimer = suspiciousTimeAfterPing;
+                            }
+                            keepsSuspiciousForABit = true;
+                            keepSuspicionTimer = keepSuspicionTimerInit;
+                        }
+                        else if (isAggro)
                         {
                             aggroTimer = Mathf.Max(0f, aggroTimer - Time.deltaTime);
                             if (aggroTimer <= 0f)
@@ -531,6 +751,11 @@ public class enemyChase : MonoBehaviour
                             keepSuspicionTimer = keepSuspicionTimerInit; //reset the sus timer so it stays sus when ending aggro
 
 
+                        }
+                        else if (pingSearchTimer > 0f)
+                        {
+                            pingSearchTimer -= Time.deltaTime; //looking around at the pinged spot
+                            keepsSuspiciousForABit = true;
                         }
                         else if ((navMeshAgent.remainingDistance <= navMeshAgent.stoppingDistance && !navMeshAgent.pathPending) || keepSuspicionTimer <= 0)
                         {
@@ -719,7 +944,7 @@ public class enemyChase : MonoBehaviour
         Debug.Log("Enemy killed");
     }
 
-    public bool IsPlayerDetected => isSeeingPlayer() || (isPlayerInVisionBox() && hasLineOfSightToPlayer());
+    public bool IsPlayerDetected => isSeeingPlayer();
     public bool IsStaggered => isStaggered;
 
 
@@ -749,9 +974,73 @@ public class enemyChase : MonoBehaviour
         return false;
     }
 
-    bool isSeeingPlayer()
+    bool isSeeingPlayer() //same rule as the enemy uses to get suspicious: enough points in the view cone, or in the vision box
     {
-        return countVisibleDetectionPoints() > 0;
+        if (countVisibleDetectionPoints() >= getPointsNeededForAggro())
+            return true;
+
+        return isSeenInVisionBox();
+    }
+
+    //the player is in the vision box AND the enemy has a clear line of sight to at least 1 detection point,
+    //so it can't spot the player through a wall. the box sits next to/around the enemy, outside its view cone,
+    //so the view cone is ignored here, only the line of sight counts
+    private bool isSeenInVisionBox()
+    {
+        if (!isPlayerInVisionBox())
+            return false;
+
+        return hasClearRayToAnyDetectionPoint();
+    }
+
+    //true if a ray from the eye point reaches at least 1 of the player's detection points without hitting a wall or object
+    //(the view cone is ignored, only the line of sight counts)
+    private bool hasClearRayToAnyDetectionPoint()
+    {
+        if (player == null || eyePoint == null)
+            return false;
+
+        Transform points = getDetectionPoints();
+        if (points == null || points.childCount == 0)
+            return hasLineOfSightToPlayer(); //fallback: only the center
+
+        foreach (Transform point in points)
+        {
+            if (point.gameObject.activeInHierarchy && hasClearRayTo(point.position))
+                return true;
+        }
+
+        return false;
+    }
+
+    //never more than the player actually has, otherwise the enemy could never see the player
+    private int getPointsNeededForAggro()
+    {
+        Transform points = getDetectionPoints();
+        int pointCount = points != null && points.childCount > 0 ? points.childCount : 1; //fallback = only the center
+        return Mathf.Clamp(pointsNeededForAggro, 1, pointCount);
+    }
+
+    //the references can be empty or point to the player prefab asset instead of the player in the scene
+    //(a prefab asset has no valid scene), so look up the real player in the scene in that case
+    private void findScenePlayer()
+    {
+        bool playerValid = player != null && player.gameObject.scene.IsValid();
+        bool controllerValid = firstPersonController != null && firstPersonController.gameObject.scene.IsValid();
+        if (playerValid && controllerValid)
+            return;
+
+        FirstPersonController scenePlayer = FindFirstObjectByType<FirstPersonController>();
+        if (scenePlayer == null)
+        {
+            Debug.LogWarning("No FirstPersonController found in the scene for the enemy to target.", this);
+            return;
+        }
+
+        if (!playerValid)
+            player = scenePlayer.transform;
+        if (!controllerValid)
+            firstPersonController = scenePlayer;
     }
 
     private Transform getDetectionPoints() //finds the DetectionPoints object on the current player
@@ -791,7 +1080,7 @@ public class enemyChase : MonoBehaviour
 
         Transform points = getDetectionPoints();
         if (points == null || points.childCount == 0)
-            return isPointInViewCone(getPlayerTarget()) && hasLineOfSightToPlayer() ? 1 : 0; //fallback: only the center, never instant aggro
+            return isPointInViewCone(getPlayerTarget()) && hasLineOfSightToPlayer() ? 1 : 0; //fallback: only the center
 
         int visibleCount = 0;
         foreach (Transform point in points)
@@ -818,24 +1107,46 @@ public class enemyChase : MonoBehaviour
         return angle <= viewAngle / 2f; //outside the view angle? not visible.
     }
 
-    private bool hasClearRayTo(Vector3 point) //true if no level geometry is between the eye point and the point
+    private readonly RaycastHit[] sightHits = new RaycastHit[32];
+
+    //true if no level geometry is between the eye point and the point.
+    //casts both ways: one-sided mesh colliders (planes, quads, single-sided walls) are only hit from their front side
+    //(Physics.queriesHitBackfaces is off in this project), so a single ray could slip through them from behind
+    private bool hasClearRayTo(Vector3 point)
     {
-        Vector3 directionToPoint = point - eyePoint.position;
+        Vector3 eye = eyePoint.position;
+        return !isSightBlocked(eye, point) && !isSightBlocked(point, eye);
+    }
+
+    //checks EVERY hit along the line, not only the first one: anything that is not the player or this enemy blocks the view
+    private bool isSightBlocked(Vector3 from, Vector3 to)
+    {
+        Vector3 direction = to - from;
+        float distance = direction.magnitude;
+        if (distance < 0.0001f)
+            return false;
 
         int sightMask = Physics.DefaultRaycastLayers & ~(1 << gameObject.layer);
-        if (Physics.Raycast(
-                eyePoint.position,
-                directionToPoint.normalized,
-                out RaycastHit hit,
-                directionToPoint.magnitude,
-                sightMask,
-                QueryTriggerInteraction.Ignore))
+        int hitCount = Physics.RaycastNonAlloc(
+            from,
+            direction / distance,
+            sightHits,
+            distance,
+            sightMask,
+            QueryTriggerInteraction.Ignore);
+
+        for (int i = 0; i < hitCount; i++)
         {
-            //hitting the player's own body on the way to the point still counts as seeing it
-            return hit.transform == player || hit.transform.IsChildOf(player);
+            Transform hitTransform = sightHits[i].transform;
+            if (player != null && (hitTransform == player || hitTransform.IsChildOf(player)))
+                continue; //the player's own body doesn't block its own points
+            if (hitTransform == transform || hitTransform.IsChildOf(transform))
+                continue; //neither does the enemy's own body
+
+            return true;
         }
 
-        return true; //nothing in the way
+        return false;
     }
 
     private void OnDrawGizmosSelected() //green = visible point, red = blocked/outside the cone
@@ -866,23 +1177,7 @@ public class enemyChase : MonoBehaviour
         if (player == null || eyePoint == null)
             return false;
 
-        Vector3 directionToPlayer = getPlayerTarget() - eyePoint.position;
-
-        int sightMask = Physics.DefaultRaycastLayers & ~(1 << gameObject.layer);
-        if (Physics.Raycast(
-                eyePoint.position,
-                directionToPlayer.normalized,
-                out RaycastHit hit,
-                directionToPlayer.magnitude,
-                sightMask,
-                QueryTriggerInteraction.Ignore))
-        {
-            bool hitPlayer = hit.transform == player.transform || hit.transform.IsChildOf(player);
-            bool isOnPlayerLayer = (playerDetectMask.value & (1 << hit.transform.gameObject.layer)) != 0;
-            return hitPlayer && isOnPlayerLayer;
-        }
-
-        return false;
+        return hasClearRayTo(getPlayerTarget());
     }
 
 
@@ -905,6 +1200,7 @@ public class enemyChase : MonoBehaviour
         yield return new WaitForSeconds(staggerTime);
 
         isStaggered = false;
+        SetParryReveal(false);
         ResumeEnemyMovementAfterStagger();
         staggerCoroutine = null;
     }

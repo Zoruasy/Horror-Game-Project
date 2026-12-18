@@ -49,13 +49,15 @@ public class CrosshairUI : MonoBehaviour
     void LateUpdate()
     {
         Interactable target = interactor ? interactor.Current : null;
-        bool hand = target && IsVisible(target);
+        bool visible = target && IsVisible(target);
+        bool available = visible && target.CanInteract(interactor.gameObject);
+        bool hand = visible && (available || target.ShowHandWhenUnavailable);
 
         if (hand != showingHand) SetHand(hand);
 
         if (hand)
         {
-            image.color = target.CanInteract(interactor.gameObject) ? availableColor : unavailableColor;
+            image.color = available ? availableColor : unavailableColor;
             // small "pop" effect from small to big
             float t = 1f - Mathf.Exp(-popSpeed * Time.unscaledDeltaTime);
             rect.sizeDelta = Vector2.Lerp(rect.sizeDelta, interactSize, t);

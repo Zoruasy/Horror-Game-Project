@@ -2266,6 +2266,16 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1138043325}
   m_SourcePrefab: {fileID: 100100000, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
+--- !u!23 &140513975 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3897658939309334381, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
+  m_PrefabInstance: {fileID: 140513974}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &140513976 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4492312674129705941, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
+  m_PrefabInstance: {fileID: 140513974}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &149082375
 GameObject:
   m_ObjectHideFlags: 0
@@ -7027,6 +7037,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c769be02dfb512459beb3db9d8da6bf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1330506949}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c769be02dfb512459beb3db9d8da6bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1330506950}
   m_SourcePrefab: {fileID: 100100000, guid: 6c769be02dfb512459beb3db9d8da6bf, type: 3}
 --- !u!1 &740620825
 GameObject:
@@ -7156,22 +7169,52 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemyChase
   player: {fileID: 2104777742}
   eyePoint: {fileID: 1075994161}
-  respawnPoint: {fileID: 583122931}
+  firstPersonController: {fileID: 0}
   visionLight: {fileID: 970675016}
   normalVisionColor: {r: 1, g: 1, b: 1, a: 1}
   spottedVisionColor: {r: 1, g: 0.9841288, b: 0.3254717, a: 1}
   aggroVisionColor: {r: 1, g: 0, b: 0, a: 1}
+  suspiciousLoopSound:
+    _entity: {fileID: 11400000, guid: 58656e7af5c3279e590114b92b8f1cd1, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  suspiciousLoopFadeInTime: 0.5
+  suspiciousLoopFadeOutTime: 3
+  aggroSound:
+    _entity: {fileID: 11400000, guid: eeefba73c2ee73d2b90d235f6e9f76ce, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  lostSuspicionSound:
+    _entity: {fileID: 11400000, guid: eb868932a2b48d9458ddcd8bda372f6a, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
   viewDistance: 20
   viewAngle: 90
   playerDetectMask:
     serializedVersion: 2
     m_Bits: 64
   keepSuspicionTimerInit: 8
-  timeBeforeAlertedInit: 2
+  timeToAggroAtZeroRange: 0.5
+  timeToAggroAtMaxRange: 3
   aggroTimerInit: 3
   passiveMoveSpeed: 1
   alertedMoveSpeed: 3
+  staggerTime: 3
+  stoppingDistance: 5
+  personalSpaceDistance: 1.5
+  attackReachMargin: 0.3
+  enemyAttackVisual: {fileID: 0}
+  attackBody: {fileID: 0}
+  attackGlitchBody: {fileID: 0}
+  detectionPoints: {fileID: 0}
+  pointsNeededForAggro: 4
   patrolPoints: {fileID: 149082376}
+  visionBox: {fileID: 0}
+  keepWatch: 0
+  watchRotationSpeed: 45
+  watchTurnInterval: 4
+  blockHearingThroughClosedDoors: 1
+  hearingNavMeshSearchRadius: 1
 --- !u!195 &741472329
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -7311,7 +7354,7 @@ MonoBehaviour:
   - {fileID: 741472331}
   - {fileID: 1483914387}
   - {fileID: 1866194166}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects:
@@ -7816,6 +7859,7 @@ GameObject:
   - component: {fileID: 813025684}
   - component: {fileID: 813025683}
   - component: {fileID: 813025688}
+  - component: {fileID: 813025689}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -7836,6 +7880,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPickup
   prompt: Interact
+  resetOnSceneReload: 0
 --- !u!136 &813025684
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -7946,10 +7991,25 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 813025685}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects: []
+--- !u!114 &813025689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813025682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bf197e106fcb5aab72166f60bfebfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveableEntity
+  id: 9017f833d49e407bbf8669e7fbe67e56
+  file: level_{scene}
+  saveActiveState: 1
 --- !u!23 &817392587 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7202271454713460447, guid: 6c769be02dfb512459beb3db9d8da6bf, type: 3}
@@ -8379,7 +8439,7 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 873905408}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -8612,7 +8672,7 @@ MonoBehaviour:
   mode: 0
   realObjectRenderers:
   - {fileID: 916087678}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -10748,6 +10808,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeController
   defaultEyeIn: 1
+  switchDuration: 3
+  cooldownMultiplier: 2
 --- !u!4 &1001191485
 Transform:
   m_ObjectHideFlags: 0
@@ -11196,11 +11258,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3289967070579599611, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
   m_PrefabInstance: {fileID: 140513974}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &1138043322 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 8759734924533164651, guid: 5983680de450bc438b75033d5d9c19cc, type: 3}
-  m_PrefabInstance: {fileID: 140513974}
-  m_PrefabAsset: {fileID: 0}
 --- !u!208 &1138043325
 NavMeshObstacle:
   m_ObjectHideFlags: 0
@@ -11628,8 +11685,9 @@ MonoBehaviour:
   mode: 1
   realObjectRenderers:
   - {fileID: 1286088755}
-  - {fileID: 1138043322}
-  collidersToToggle: []
+  - {fileID: 140513976}
+  - {fileID: 140513975}
+  realLights: []
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -11832,7 +11890,7 @@ MonoBehaviour:
   realObjectRenderers:
   - {fileID: 1931028810}
   - {fileID: 817392587}
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 1
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -11870,6 +11928,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.055844, y: 4.272777, z: 4.13245}
   m_Center: {x: -0.5279213, y: -0.19342886, z: 0.5034407}
+--- !u!114 &1330506950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1330506945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38bf197e106fcb5aab72166f60bfebfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveableEntity
+  id: f794ad7923e04e97a7b11124cafe7bd6
+  file: level_{scene}
+  saveActiveState: 1
 --- !u!1 &1345219240
 GameObject:
   m_ObjectHideFlags: 0
@@ -16040,7 +16113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RealityObject
   mode: 1
   realObjectRenderers: []
-  collidersToToggle: []
+  realLights: []
   triggersUIGlitch: 0
   glitchRadius: 6
   glitchOverRealObjects: []
@@ -25019,10 +25092,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterController.DetectionSphere
   player: {fileID: 2104777741}
   detectionSphere: {fileID: 740620826}
-  standingRadius: 10
+  idleRadius: 0
+  walkingRadius: 10
   crouchingRadius: 4
   sprintingRadius: 15
+  minLandingVelocity: 1
+  landingRadius: 15
+  landingNoiseDuration: 1
+  enemyMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   transitionSpeed: 8
+  spawnSilenceDuration: 2
 --- !u!114 &2104777748
 MonoBehaviour:
   m_ObjectHideFlags: 0

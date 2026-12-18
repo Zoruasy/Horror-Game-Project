@@ -27,6 +27,9 @@ public class VisionTurningSE : MonoBehaviour
         new Keyframe(1f, 1f, 0f, 0f));
 
     private bool isTurning;
+    private bool startedByTrigger;
+    private float activeDuration;
+    private float activeZoomAmount;
     private bool isReturning;
     private float turnTimer;
     private float startPitch;
@@ -63,9 +66,12 @@ public class VisionTurningSE : MonoBehaviour
         }
 
         TurnTo(lookTarget.position);
+        startedByTrigger = isTurning;
     }
 
-    public void TurnTo(Vector3 worldPoint)
+    public void TurnTo(Vector3 worldPoint) => TurnTo(worldPoint, turnDuration);
+
+    public void TurnTo(Vector3 worldPoint, float duration, bool adjustPitch = true, float zoomMultiplier = 1f)
     {
         if (playerController == null || isTurning)
             return;
@@ -95,9 +101,12 @@ public class VisionTurningSE : MonoBehaviour
         startBodyRotation = playerController.transform.rotation;
         targetBodyRotation = startBodyRotation * Quaternion.Euler(0f, yaw, 0f);
         startCameraRotation = playerCamera.localRotation;
-        targetCameraRotation = Quaternion.Euler(targetPitch, 0f, 0f);
+        targetCameraRotation = adjustPitch ? Quaternion.Euler(targetPitch, 0f, 0f) : startCameraRotation;
         startPitch = Mathf.DeltaAngle(0f, startCameraRotation.eulerAngles.x);
         turnTimer = 0f;
+        activeDuration = duration;
+        activeZoomAmount = zoomAmount * zoomMultiplier;
+        startedByTrigger = false;
         isReturning = false;
         isTurning = true;
         playerController.SetControlsLocked(true);
@@ -114,7 +123,7 @@ public class VisionTurningSE : MonoBehaviour
 
         if (!isReturning)
         {
-            float normalizedTime = turnDuration <= 0f ? 1f : Mathf.Clamp01(turnTimer / turnDuration);
+            float normalizedTime = activeDuration <= 0f ? 1f : Mathf.Clamp01(turnTimer / activeDuration);
             ApplyProgress(
                 Mathf.Clamp01(turnCurve.Evaluate(normalizedTime)),
                 Mathf.Clamp01(zoomCurve.Evaluate(normalizedTime)));
@@ -135,7 +144,7 @@ public class VisionTurningSE : MonoBehaviour
             return;
         }
 
-        float returnTime = turnDuration <= 0f ? 1f : Mathf.Clamp01(turnTimer / turnDuration);
+        float returnTime = activeDuration <= 0f ? 1f : Mathf.Clamp01(turnTimer / activeDuration);
         ApplyProgress(
             Mathf.Clamp01(turnCurve.Evaluate(1f - returnTime)),
             Mathf.Clamp01(zoomCurve.Evaluate(1f - returnTime)));
@@ -150,9 +159,24 @@ public class VisionTurningSE : MonoBehaviour
             isReturning = false;
             isTurning = false;
 
-            if (turnTrigger != null)
-            turnTrigger.enabled = false;
+            if (startedByTrigger && turnTrigger != null)
+                turnTrigger.enabled = false;
         }
+    }
+
+    public void EndTurnNow()
+    {
+        if (!isTurning)
+            return;
+
+        playerController.SetPitchFromExternal(
+            Mathf.DeltaAngle(0f, playerController.playerCamera.localEulerAngles.x));
+        playerController.SetVisionZoom(0f);
+        playerController.SetControlsLocked(false);
+        if (playerInteractor != null)
+            playerInteractor.SetControlsLocked(false);
+        isReturning = false;
+        isTurning = false;
     }
 
     private void ApplyProgress(float turnProgress, float zoomProgress)
@@ -161,6 +185,6 @@ public class VisionTurningSE : MonoBehaviour
             Quaternion.Slerp(startBodyRotation, targetBodyRotation, turnProgress);
         playerController.playerCamera.localRotation =
             Quaternion.Slerp(startCameraRotation, targetCameraRotation, turnProgress);
-        playerController.SetVisionZoom(zoomAmount * zoomProgress);
+        playerController.SetVisionZoom(activeZoomAmount * zoomProgress);
     }
 }

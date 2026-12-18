@@ -35,6 +35,13 @@ public class CodeLock : Interactable
 
     public override float GetHoldTime() => 0f;
 
+    internal bool CompleteForDebug()
+    {
+        if (solved) return true;
+        string code = door?.RequiredCode;
+        return !string.IsNullOrEmpty(code) && TrySubmit(code);
+    }
+
     public bool TrySubmit(string code)
     {
         if (door == null || code != door.RequiredCode) return false;

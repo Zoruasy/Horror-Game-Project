@@ -1,4 +1,5 @@
 using System.Collections;
+using Ami.BroAudio;
 using UnityEngine;
 
 public class Door : Interactable, ILockableDoor
@@ -13,7 +14,7 @@ public class Door : Interactable, ILockableDoor
     }
 
     [SerializeField] Leaf[] leaves;
-    [SerializeField] float degreesPerSecond = 180f;
+    const float transitionSpeed = 6f;
 
     [Header("Hold")]
     [SerializeField] bool requireHold;
@@ -26,11 +27,11 @@ public class Door : Interactable, ILockableDoor
     [SerializeField] string lockedPrompt = "locked";
 
     [Header("Audio")]
-    [SerializeField] AudioSource audioSource;
-    [SerializeField] AudioClip openSound;
-    [SerializeField] AudioClip closeSound;
-    [SerializeField] AudioClip lockedSound;
+    [SerializeField] SoundID openSound;
+    [SerializeField] SoundID closeSound;
+    [SerializeField] SoundID lockedSound;
     [SerializeField] float lockedSoundCooldown = 0.5f;
+    const float MoveSoundFadeOut = 0.15f;
 
     bool locked;
     float lastLockedSoundTime = -999f;
@@ -40,6 +41,8 @@ public class Door : Interactable, ILockableDoor
 
     bool isOpen;
     new Coroutine animation;
+    IAudioPlayer moveSound;
+    DoorNavBlocker navBlocker;
 
     void Awake()
     {
@@ -56,6 +59,13 @@ public class Door : Interactable, ILockableDoor
         }
     }
 
+    void Start()
+    {
+        // in Start so ProBuilder has built the leaf meshes
+        navBlocker = new DoorNavBlocker(System.Array.ConvertAll(leaves, l => l.hinge));
+        navBlocker.SetClosed(!isOpen);
+    }
+
     public override string GetPrompt(GameObject interactor)
     {
         if (locked)
@@ -66,6 +76,8 @@ public class Door : Interactable, ILockableDoor
     }
 
     public override bool CanInteract(GameObject interactor) => !locked || (lockType == LockType.Item && HasKey(interactor));
+
+    public override bool AcceptsCollider(Collider col) => System.Array.Exists(leaves, l => col.transform.IsChildOf(l.hinge));
 
     public override void Interact(GameObject interactor)
     {
@@ -94,8 +106,10 @@ public class Door : Interactable, ILockableDoor
     void SetOpen(bool open)
     {
         isOpen = open;
+        navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(RotateAll(isOpen));
+        PlayMoveSound(isOpen ? openSound : closeSound);
     }
 
     public void Unlock() => locked = false;
@@ -106,8 +120,10 @@ public class Door : Interactable, ILockableDoor
         if (isOpen)
         {
             isOpen = false;
+            navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(RotateAll(false));   // DoorSlide: MoveAll(false)
+            PlayMoveSound(closeSound);
         }
         locked = true;
     }
@@ -119,15 +135,14 @@ public class Door : Interactable, ILockableDoor
         PlaySound(lockedSound);
     }
 
-    void PlaySound(AudioClip clip)
+    //stopped when the door stops (RotateAll): the sound lasts as long as the movement
+    void PlayMoveSound(SoundID sound)
     {
-        if (!clip) return;
-
-        if (audioSource)
-            audioSource.PlayOneShot(clip);
-        else
-            AudioSource.PlayClipAtPoint(clip, transform.position);
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = PlaySound(sound);
     }
+
+    IAudioPlayer PlaySound(SoundID sound) => sound.IsValid() ? BroAudio.Play(sound, transform.position) : null;
 
     bool HasKey(GameObject interactor)
     {
@@ -146,8 +161,7 @@ public class Door : Interactable, ILockableDoor
                 Quaternion target = open ? leaf.openRotation : leaf.closedRotation;
                 if (Quaternion.Angle(leaf.hinge.localRotation, target) > 0.01f)
                 {
-                    leaf.hinge.localRotation = Quaternion.RotateTowards(
-                        leaf.hinge.localRotation, target, degreesPerSecond * Time.deltaTime);
+                    leaf.hinge.localRotation = Easing.Ease(leaf.hinge.localRotation, target, transitionSpeed);
                     moving = true;
                 }
             }
@@ -157,6 +171,8 @@ public class Door : Interactable, ILockableDoor
         foreach (Leaf leaf in leaves)
             leaf.hinge.localRotation = open ? leaf.openRotation : leaf.closedRotation;
 
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = null;
         animation = null;
     }
 

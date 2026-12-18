@@ -1,4 +1,5 @@
 using System.Collections;
+using Ami.BroAudio;
 using UnityEngine;
 
 public class DoorSlide : Interactable, ILockableDoor
@@ -25,6 +26,11 @@ public class DoorSlide : Interactable, ILockableDoor
     [SerializeField] Key requiredKey; //only for item locks
     [SerializeField] string lockedPrompt = "locked";
 
+    [Header("Audio")]
+    [SerializeField] SoundID openSound;
+    [SerializeField] SoundID closeSound;
+    const float MoveSoundFadeOut = 0.15f;
+
     bool locked;
 
     public string RequiredCode => requiredCode;
@@ -32,6 +38,8 @@ public class DoorSlide : Interactable, ILockableDoor
 
     bool isOpen;
     new Coroutine animation;
+    IAudioPlayer moveSound;
+    DoorNavBlocker navBlocker;
 
     void Awake()
     {
@@ -48,6 +56,13 @@ public class DoorSlide : Interactable, ILockableDoor
         }
     }
 
+    void Start()
+    {
+        // in Start so ProBuilder has built the leaf meshes
+        navBlocker = new DoorNavBlocker(System.Array.ConvertAll(leaves, l => l.hinge));
+        navBlocker.SetClosed(!isOpen);
+    }
+
     public override string GetPrompt(GameObject interactor)
     {
         if (locked)
@@ -58,6 +73,8 @@ public class DoorSlide : Interactable, ILockableDoor
     }
 
     public override bool CanInteract(GameObject interactor) => !locked || (lockType == LockType.Item && HasKey(interactor));
+
+    public override bool AcceptsCollider(Collider col) => System.Array.Exists(leaves, l => col.transform.IsChildOf(l.hinge));
 
     public override void Interact(GameObject interactor)
     {
@@ -70,8 +87,10 @@ public class DoorSlide : Interactable, ILockableDoor
         }
 
         isOpen = !isOpen;
+        navBlocker?.SetClosed(!isOpen);
         if (animation != null) StopCoroutine(animation);
         animation = StartCoroutine(MoveAll(isOpen));
+        PlaySound(isOpen ? openSound : closeSound);
     }
 
     public void Unlock() => locked = false;
@@ -82,10 +101,19 @@ public class DoorSlide : Interactable, ILockableDoor
         if (isOpen)
         {
             isOpen = false;
+            navBlocker?.SetClosed(true);
             if (animation != null) StopCoroutine(animation);
             animation = StartCoroutine(MoveAll(false));
+            PlaySound(closeSound);
         }
         locked = true;
+    }
+
+    //stopped when the door stops (MoveAll): the sound lasts as long as the movement
+    void PlaySound(SoundID sound)
+    {
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = sound.IsValid() ? BroAudio.Play(sound, transform.position) : null;
     }
 
     bool HasKey(GameObject interactor)
@@ -116,6 +144,8 @@ public class DoorSlide : Interactable, ILockableDoor
         foreach (Leaf leaf in leaves)
             leaf.hinge.localPosition = open ? leaf.openPosition : leaf.closedPosition;
 
+        moveSound?.Stop(MoveSoundFadeOut);
+        moveSound = null;
         animation = null;
     }
 
