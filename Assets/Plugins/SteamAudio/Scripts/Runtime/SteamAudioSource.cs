@@ -144,6 +144,9 @@ namespace SteamAudio
         [Header("Pathing Settings")]
         public bool pathing = false;
         public SteamAudioProbeBatch pathingProbeBatch = null;
+        // PROJECT PATCH: set by SteamAudioPathingBinder, which gives the scene's batch (or turns pathing off) in its LateUpdate,
+        // after SetInputs on a new pooled player or after a scene change (old batch destroyed): no warning for that frame
+        [NonSerialized] public bool pathingProbeBatchFromScript = false;
         public bool pathValidation = true;
         public bool findAlternatePaths = true;
         public float[] pathingEQ = new float[3] { 1.0f, 1.0f, 1.0f };
@@ -438,7 +441,8 @@ namespace SteamAudio
                 if (pathingProbeBatch == null)
                 {
                     pathing = false;
-                    Debug.LogWarningFormat("Pathing probe batch not set, disabling pathing for source {0}.", gameObject.name);
+                    if (!pathingProbeBatchFromScript) // PROJECT PATCH, see pathingProbeBatchFromScript
+                        Debug.LogWarningFormat("Pathing probe batch not set, disabling pathing for source {0}.", gameObject.name);
                 }
                 else
                 {

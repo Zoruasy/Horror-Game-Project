@@ -46,6 +46,7 @@ public class SteamAudioPathingBinder : MonoBehaviour
     void Awake()
     {
         source = GetComponent<SteamAudioSource>();
+        source.pathingProbeBatchFromScript = true; //batch given in LateUpdate: no "batch not set" warning before
         player = GetComponent<AudioPlayer>();
     }
 
