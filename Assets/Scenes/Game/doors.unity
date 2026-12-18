@@ -9678,12 +9678,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3204895}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 61.46817, y: 0, z: -45.157887}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 62165505}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &3531368
 Mesh:
@@ -10081,6 +10081,40 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5551368274654980849, guid: bbdffec9273cddc4298d16697173d766, type: 3}
   m_PrefabInstance: {fileID: 7507390}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8316232
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8316233}
+  m_Layer: 0
+  m_Name: Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8316233
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8316232}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.44351, y: 1.46577, z: 2.7096}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 780767033}
+  - {fileID: 1567336877}
+  - {fileID: 1483724579}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &9582795 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6656296741439432518, guid: 56c5147d6f24bbf4493f4094ff8beded, type: 3}
@@ -10791,7 +10825,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 403434120003349059, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_Name
-      value: CEILINGLAMP
+      value: CeilingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 1068084962565173497, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12828,7 +12862,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 689862957}
     m_Modifications:
     - target: {fileID: 4311804295533818329, guid: 3314d837cbe170b4bbffe03cf53d76dc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12877,9 +12911,17 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2201896988301976232, guid: 3314d837cbe170b4bbffe03cf53d76dc, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 4311804295533818329, guid: 3314d837cbe170b4bbffe03cf53d76dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3204897}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3314d837cbe170b4bbffe03cf53d76dc, type: 3}
+--- !u!4 &62165505 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4311804295533818329, guid: 3314d837cbe170b4bbffe03cf53d76dc, type: 3}
+  m_PrefabInstance: {fileID: 62165504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &68255424
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12890,7 +12932,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4902918019816505392, guid: 9b3a928eb53dacd44bbf362ea88e388a, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS (2)
+      value: StraightPipe (2)
       objectReference: {fileID: 0}
     - target: {fileID: 5710979233371003530, guid: 9b3a928eb53dacd44bbf362ea88e388a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20834,7 +20876,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1373522048}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 7e3fc3dba3379b24caf68502bcb77ffa, type: 3}
       propertyPath: m_LocalScale.x
@@ -21410,7 +21452,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (9)
+      value: LabTable (9)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22960,7 +23002,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (1)
+      value: HangingLamp (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -28248,7 +28290,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4902918019816505392, guid: 9b3a928eb53dacd44bbf362ea88e388a, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS (4)
+      value: StraightPipe (4)
       objectReference: {fileID: 0}
     - target: {fileID: 5710979233371003530, guid: 9b3a928eb53dacd44bbf362ea88e388a, type: 3}
       propertyPath: m_LocalScale.y
@@ -31073,7 +31115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551252669063421444, guid: bf51f6ddc3cfd4f4589eacb06af98f7c, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS (3)
+      value: StraightPipe (3)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31268,7 +31310,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 403434120003349059, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_Name
-      value: CEILINGLAMP
+      value: CeilingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 1068084962565173497, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -31600,7 +31642,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (3)
+      value: HangingLamp (3)
       objectReference: {fileID: 0}
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_IsActive
@@ -32753,7 +32795,7 @@ PrefabInstance:
     - target: {fileID: 4847567202836494017, guid: f375724fdcfdb5746a827aa96dcfd090, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1903385565}
     - target: {fileID: 6483779230783824616, guid: f375724fdcfdb5746a827aa96dcfd090, type: 3}
       propertyPath: m_Name
       value: Concrete Floor
@@ -32761,7 +32803,7 @@ PrefabInstance:
     - target: {fileID: 8124824057968041144, guid: f375724fdcfdb5746a827aa96dcfd090, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1903385565}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32782,7 +32824,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8432372981794301191, guid: 485acb13e7677ba41bb89754adff42e7, type: 3}
       propertyPath: m_Name
-      value: PREFAB_PodVile_noWires_FIXED (1)
+      value: VialPod (1)
       objectReference: {fileID: 0}
     - target: {fileID: 9101245021826531261, guid: 485acb13e7677ba41bb89754adff42e7, type: 3}
       propertyPath: m_LocalScale.x
@@ -34602,7 +34644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 8567128232395673826, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_IsActive
@@ -35680,7 +35722,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (1)
+      value: HangingLamp (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -37352,7 +37394,7 @@ Transform:
   m_LocalScale: {x: 2.0020812, y: 1.9434044, z: 0.5828}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 689862957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &422866782
 MonoBehaviour:
@@ -38474,7 +38516,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 403434120003349059, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_Name
-      value: CEILINGLAMP
+      value: CeilingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 1068084962565173497, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -39052,7 +39094,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4902918019816505392, guid: 9b3a928eb53dacd44bbf362ea88e388a, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS (3)
+      value: StraightPipe (3)
       objectReference: {fileID: 0}
     - target: {fileID: 5710979233371003530, guid: 9b3a928eb53dacd44bbf362ea88e388a, type: 3}
       propertyPath: m_LocalScale.y
@@ -39162,7 +39204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (8)
+      value: LabTable (8)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39244,7 +39286,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: Hanging Lamp
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -44996,7 +45038,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 403434120003349059, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_Name
-      value: CEILINGLAMP
+      value: CeilingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 1068084962565173497, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45612,7 +45654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (6)
+      value: LabTable (6)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45697,7 +45739,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -49674,7 +49716,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8432372981794301191, guid: 485acb13e7677ba41bb89754adff42e7, type: 3}
       propertyPath: m_Name
-      value: PREFAB_PodVile_noWires_FIXED (2)
+      value: VialPod (2)
       objectReference: {fileID: 0}
     - target: {fileID: 9101245021826531261, guid: 485acb13e7677ba41bb89754adff42e7, type: 3}
       propertyPath: m_LocalScale.x
@@ -50527,7 +50569,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (1)
+      value: HangingLamp (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -50692,6 +50734,9 @@ Transform:
   - {fileID: 1817555888}
   - {fileID: 7602000000000000001}
   - {fileID: 1271483937}
+  - {fileID: 62165505}
+  - {fileID: 422866781}
+  - {fileID: 1936567427}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &690973230
@@ -53044,7 +53089,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5227638257930598267, guid: af38bc428071f5d40b9e506e3260223d, type: 3}
       propertyPath: m_Name
-      value: PREFAB_FirehoseBOX_FIXED (1)
+      value: FireHoseBox (1)
       objectReference: {fileID: 0}
     - target: {fileID: 6020381674563327662, guid: af38bc428071f5d40b9e506e3260223d, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -56613,12 +56658,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 780767031}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.44351, y: -1.46577, z: -2.7096}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 8316233}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &783234339
 GameObject:
@@ -59554,7 +59599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551252669063421444, guid: bf51f6ddc3cfd4f4589eacb06af98f7c, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS (1)
+      value: StraightPipe (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68549,7 +68594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (4)
+      value: LabTable (4)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68716,7 +68761,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -70997,7 +71042,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8432372981794301191, guid: 485acb13e7677ba41bb89754adff42e7, type: 3}
       propertyPath: m_Name
-      value: PREFAB_PodVile_noWires_FIXED
+      value: VialPod
       objectReference: {fileID: 0}
     - target: {fileID: 9101245021826531261, guid: 485acb13e7677ba41bb89754adff42e7, type: 3}
       propertyPath: m_LocalScale.x
@@ -78774,7 +78819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -87785,7 +87830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (2)
+      value: HangingLamp (2)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -92632,6 +92677,8 @@ Transform:
   - {fileID: 4311804293687475592}
   - {fileID: 1163500187}
   - {fileID: 546283168}
+  - {fileID: 7602200000000000000}
+  - {fileID: 7602200000000000001}
   m_Father: {fileID: 689862957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1374943576
@@ -93257,7 +93304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (1)
+      value: HangingLamp (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -93395,7 +93442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -97114,7 +97161,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (11)
+      value: LabTable (11)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -97826,7 +97873,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1373522048}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: f7dc939099f089042b7eae8ff6ed114c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -99125,12 +99172,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1483724578}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.44351, y: -1.46577, z: -2.7096}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 8316233}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1483724580
 MonoBehaviour:
@@ -100540,7 +100587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (3)
+      value: LabTable (3)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -102786,7 +102833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: Hanging Lamp
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -103236,7 +103283,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (6)
+      value: LabTable (6)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -103613,7 +103660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: Hanging Lamp
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -113425,12 +113472,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1567336875}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -39.053715, y: 1.5250001, z: 22.5}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -33.610207, y: 0.05923009, z: 19.7904}
   m_LocalScale: {x: 80.207436, y: 11.05, z: 49.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 8316233}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1567899526
 GameObject:
@@ -119356,7 +119403,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (5)
+      value: LabTable (5)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122152,7 +122199,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (2)
+      value: LabTable (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122477,7 +122524,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit
+      value: HangingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -122587,7 +122634,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551252669063421444, guid: bf51f6ddc3cfd4f4589eacb06af98f7c, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS
+      value: StraightPipe
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122831,7 +122878,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (3)
+      value: LabTable (3)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -124637,7 +124684,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6551252669063421444, guid: bf51f6ddc3cfd4f4589eacb06af98f7c, type: 3}
       propertyPath: m_Name
-      value: PREFAB_STRAIGHTPipeTESTS (2)
+      value: StraightPipe (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -127050,7 +127097,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (1)
+      value: HangingLamp (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -133989,7 +134036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (1)
+      value: HangingLamp (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -134551,7 +134598,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 403434120003349059, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_Name
-      value: CEILINGLAMP
+      value: CeilingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 1068084962565173497, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -134896,7 +134943,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (7)
+      value: LabTable (7)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -141394,7 +141441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3181003223170152487, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_Name
-      value: HANGINGLAMPedit (2)
+      value: HangingLamp (2)
       objectReference: {fileID: 0}
     - target: {fileID: 5128843015380958505, guid: 3bf9a33f47530984ba43f7acc5140bbc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -141820,7 +141867,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 689862957}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1946187406 stripped
 Transform:
@@ -142331,7 +142378,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (4)
+      value: LabTable (4)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -146070,7 +146117,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 403434120003349059, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_Name
-      value: CEILINGLAMP
+      value: CeilingLamp
       objectReference: {fileID: 0}
     - target: {fileID: 1068084962565173497, guid: ed183914f9a82ac44a690318efe6283e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -146761,7 +146808,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (10)
+      value: LabTable (10)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -153140,7 +153187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1906193233915342408, guid: d8882927b5c0ab04e92dbfde8d9d6b38, type: 3}
       propertyPath: m_Name
-      value: PREFAB_table (2)
+      value: LabTable (2)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -153937,11 +153984,11 @@ MonoBehaviour:
   footstep:
     _entity: {fileID: 11400000, guid: 22f23429f772bdb4a80345163afe5cfb, type: 2}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
+    <DebugObject>k__BackingField: {fileID: 2053491001}
   landing:
     _entity: {fileID: 0}
     ID: 0
-    <DebugObject>k__BackingField: {fileID: 0}
+    <DebugObject>k__BackingField: {fileID: 2053491001}
 --- !u!1 &832149486069512348
 GameObject:
   m_ObjectHideFlags: 0
@@ -158183,6 +158230,16 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 878259818400090707, guid: f37a50ecd0dde8e489863ae4d7c62bd1, type: 3}
   m_PrefabInstance: {fileID: 1696762459}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &7602200000000000000 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7e3fc3dba3379b24caf68502bcb77ffa, type: 3}
+  m_PrefabInstance: {fileID: 106417566}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7602200000000000001 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f7dc939099f089042b7eae8ff6ed114c, type: 3}
+  m_PrefabInstance: {fileID: 1468598436}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7623266811242055935
 Transform:
   m_ObjectHideFlags: 0
@@ -158884,14 +158941,6 @@ SceneRoots:
   - {fileID: 696844667}
   - {fileID: 1226299760}
   - {fileID: 689862957}
-  - {fileID: 3204897}
-  - {fileID: 106417566}
-  - {fileID: 62165504}
-  - {fileID: 780767033}
-  - {fileID: 1567336877}
-  - {fileID: 1483724579}
+  - {fileID: 8316233}
   - {fileID: 1572115913}
   - {fileID: 476676070}
-  - {fileID: 422866781}
-  - {fileID: 1468598436}
-  - {fileID: 1936567427}
